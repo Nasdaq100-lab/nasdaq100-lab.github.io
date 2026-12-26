@@ -3,7 +3,7 @@
 
   // Relative paths for direct GitHub Pages deployment
   const APP_BASE = '';
-  const LOCAL_APPS = new Set(['leverage', 'dca', 'calculators', 'tax', 'option-calc']);
+  const LOCAL_APPS = new Set(['leverage', 'dca', 'calculators', 'tax', 'option-calc', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
 
   const TOOLS = [
     // 계산기 (3)
@@ -122,8 +122,30 @@
       keywords: ['예측', '확률', '브라이어', '기록', '캘리브레이션', '보정'],
       icon: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'
     },
+    {
+      id: 'fiscal-model',
+      name: '재정준칙·국민연금 모델',
+      desc: '보험료율·소득대체율·기금수익률을 바꿔 국민연금 소진 시점과 Aaron 조건을 실험합니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '시뮬레이션',
+      href: 'apps/fiscal-model/',
+      keywords: ['국민연금', '재정준칙', '기금', '소득대체율', '출산율', '거시경제', '연금'],
+      icon: '<path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="8"/>'
+    },
+    {
+      id: 'ecos-rg',
+      name: '거시 r−g 국가채무 시뮬레이터',
+      desc: '국채금리(r)와 명목성장률(g) 차이로 20년 국가채무 비율 몬테카를로 팬차트를 봅니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '시뮬레이션',
+      href: 'apps/ecos-rg/',
+      keywords: ['국가채무', '금리', 'GDP', 'ECOS', '몬테카를로', '재정수지', 'r-g'],
+      icon: '<path d="M3 3v18h18"/><path d="M7 15c3-5 6-2 10-9"/><path d="M7 18c3-3 6 0 10-4" opacity="0.5"/>'
+    },
 
-    // 게임 (2)
+    // 게임 (4)
     {
       id: 'market12',
       name: '시장 12',
@@ -145,6 +167,28 @@
       href: 'apps/fed-game/',
       keywords: ['연준', 'FOMC', '금리', '물가', '실업률', '테일러 룰', '거시경제', '게임'],
       icon: '<path d="M3 21h18"/><path d="M4 18h16"/><path d="M6 18V9"/><path d="M10 18V9"/><path d="M14 18V9"/><path d="M18 18V9"/><path d="M2 9l10-6 10 6Z"/>'
+    },
+    {
+      id: 'kr-policy',
+      name: '한국 경제정책 시뮬레이션',
+      desc: '16분기 동안 한국은행·기재부·금융위 3대 정책축을 조율해 물가·환율·가계부채를 관리합니다.',
+      category: 'game',
+      categoryLabel: '게임',
+      kind: '게임',
+      href: 'apps/kr-policy/',
+      keywords: ['한국은행', '기재부', '금융위', '기준금리', '환율', '가계부채', '부동산', '게임'],
+      icon: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>'
+    },
+    {
+      id: 'empire',
+      name: '금융제국',
+      desc: '한강 금융가에서 작은 투자사로 시작해 자산 배분과 경영으로 금융 제국을 키우는 게임입니다.',
+      category: 'game',
+      categoryLabel: '게임',
+      kind: '게임',
+      href: 'apps/empire/',
+      keywords: ['금융제국', '경영', '시뮬레이션', '자산 배분', '빌딩', '게임'],
+      icon: '<path d="M3 21h18"/><path d="M6 21V7l6-4 6 4v14"/><path d="M10 11h4M10 15h4"/>'
     }
   ];
 

@@ -1,44 +1,44 @@
 :root {
-  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  --bg: #f5f7fa;
+  --bg: #f6f7f9;
   --surface: #ffffff;
-  --surface-subtle: #eef1f5;
-  --text: #111827;
-  --text-muted: #4b5563;
-  --text-soft: #6b7280;
-  --border: #dfe4ec;
+  --surface-subtle: #f1f4f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-soft: #64748b;
+  --border: rgba(15, 23, 42, 0.09);
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
-  --accent-soft: #e8efff;
-  --good: #15803d;
-  --good-bg: #dcfce7;
-  --warn: #92400e;
-  --warn-bg: #fef3c7;
-  --bad: #b91c1c;
-  --bad-bg: #fee2e2;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --good: #059669;
+  --good-bg: rgba(5, 150, 105, 0.12);
+  --warn: #b45309;
+  --warn-bg: rgba(217, 119, 6, 0.12);
+  --bad: #dc2626;
+  --bad-bg: rgba(220, 38, 38, 0.11);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
 }
 [data-theme="dark"] {
-  --bg: #0e131a;
-  --surface: #151c25;
-  --surface-subtle: #1e2733;
-  --text: #f3f4f6;
-  --text-muted: #cbd5e1;
-  --text-soft: #94a3b8;
-  --border: #283240;
+  --bg: #090d12;
+  --surface: #131b26;
+  --surface-subtle: #182230;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-soft: #64748b;
+  --border: rgba(255, 255, 255, 0.09);
   --accent: #60a5fa;
   --accent-hover: #93c5fd;
-  --accent-soft: rgba(96, 165, 250, 0.16);
-  --good: #86efac;
-  --good-bg: rgba(34, 197, 94, 0.18);
-  --warn: #fcd34d;
-  --warn-bg: rgba(245, 158, 11, 0.2);
-  --bad: #fca5a5;
-  --bad-bg: rgba(239, 68, 68, 0.2);
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --accent-soft: rgba(96, 165, 250, 0.15);
+  --good: #34d399;
+  --good-bg: rgba(52, 211, 153, 0.16);
+  --warn: #fbbf24;
+  --warn-bg: rgba(251, 191, 36, 0.16);
+  --bad: #f87171;
+  --bad-bg: rgba(248, 113, 113, 0.16);
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body {

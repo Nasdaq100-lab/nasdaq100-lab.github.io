@@ -11,10 +11,14 @@
 
   const REDESIGNED_APPS = [
     { id: 'leverage', name: '레버리지 ETF 실험', href: '../leverage/', tag: '실제 지수 백테스트' },
+    { id: 'tax', name: '절세 계좌 찾기', href: '../tax/', tag: '2027 세법 조문' },
     { id: 'dca', name: '적립식 투자 비교', href: '../dca/', tag: '시뮬레이션' },
     { id: 'calculators', name: '주식 계산기 5종', href: '../calculators/', tag: '직접 입력' },
-    { id: 'tax', name: '절세 계좌 찾기', href: '../tax/', tag: '직접 입력' },
-    { id: 'option-calc', name: '옵션 계산기', href: '../option-calc/', tag: '그릭스·손익' }
+    { id: 'option-calc', name: '옵션 계산기', href: '../option-calc/', tag: '그릭스·손익' },
+    { id: 'kr-policy', name: '한국 경제정책 시뮬', href: '../kr-policy/', tag: '게임' },
+    { id: 'fiscal-model', name: '재정준칙·국민연금', href: '../fiscal-model/', tag: '거시 분석' },
+    { id: 'ecos-rg', name: '거시 r−g 국가채무', href: '../ecos-rg/', tag: '몬테카를로' },
+    { id: 'empire', name: '금융제국', href: '../empire/', tag: '게임' }
   ];
 
   window.StockLabShell = {

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>주식 실험실 — 브라우저에서 바로 쓰는 주식·옵션 연습 도구 12개</title>
-  <meta name="description" content="설치하지 않고 브라우저에서 바로 쓰는 주식·옵션 연습 도구 12개. 절세 계좌 비교, 백테스트, 포트폴리오 점검, 옵션 계산기, 투자 시뮬레이션 게임까지 광고·로그인 없이 100% 로컬로 실행합니다.">
+  <title>주식 실험실 — 브라우저에서 바로 쓰는 주식·옵션·거시경제 도구 16개</title>
+  <meta name="description" content="설치하지 않고 브라우저에서 바로 쓰는 주식·옵션·거시경제 연습 도구 16개. 절세 계좌 비교, 실제 지수 레버리지 백테스트, 포트폴리오 점검, 한국 경제정책·연준 시뮬레이션 게임까지 광고·로그인 없이 100% 로컬로 실행합니다.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -43,7 +43,7 @@
 
       <nav class="desktop-nav" aria-label="주요 메뉴">
         <a href="#highlights">하이라이트</a>
-        <a href="#tools">12개 도구</a>
+        <a href="#tools">16개 도구</a>
         <a href="#mini-lab">빠른 체험</a>
         <a href="#workflows">추천 코스</a>
         <a href="#notice">알아 두세요</a>
@@ -84,7 +84,7 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-nav container" aria-label="모바일 메뉴">
         <a href="#highlights">카테고리 하이라이트</a>
-        <a href="#tools">12개 전체 도구</a>
+        <a href="#tools">16개 전체 도구</a>
         <a href="#mini-lab">변동성 끌림 빠른 체험</a>
         <a href="#workflows">목적별 추천 코스</a>
         <a href="#notice">알아 두세요</a>
@@ -109,13 +109,13 @@
           </h1>
 
           <p class="hero-lead">
-            절세 계좌 비교부터 0DTE 옵션 손익, 전략 백테스트, 연준 금리 시뮬레이션까지.
-            회원가입이나 외부 전송 없이 내 브라우저에서 바로 연습하는 12가지 금융 도구입니다.
+            절세 계좌 비교부터 실제 지수 레버리지 백테스트, 0DTE 옵션 손익, 한국 경제정책·연준 금리 시뮬레이션까지.
+            회원가입이나 외부 전송 없이 내 브라우저에서 바로 연습하는 16가지 금융 도구입니다.
           </p>
 
           <div class="hero-cta">
             <a class="btn btn-primary" href="#tools">
-              <span>12개 도구 둘러보기</span>
+              <span>16개 도구 둘러보기</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 5v14M19 12l-7 7-7-7"></path>
               </svg>
@@ -128,7 +128,7 @@
           <dl class="hero-stats" aria-label="주요 특징">
             <div class="stat-item">
               <dt>실전 연습 도구</dt>
-              <dd class="mono-num">12<span>종</span></dd>
+              <dd class="mono-num">16<span>종</span></dd>
             </div>
             <div class="stat-item">
               <dt>광고 · 로그인 · 추적</dt>
@@ -169,7 +169,7 @@
             <div class="float-chip float-chip-bottom" aria-hidden="true">
               <div class="chip-spark-head">
                 <span class="chip-label">실전 퀀트 · 절세 · 매크로</span>
-                <span class="chip-pill">12 Apps Ready</span>
+                <span class="chip-pill">16 Apps Ready</span>
               </div>
               <svg class="mini-spark" viewBox="0 0 220 42" fill="none">
                 <defs>
@@ -249,7 +249,7 @@
           <article class="bento-card bento-ui bento-medium">
             <div class="bento-ui-body">
               <div class="bento-top">
-                <span class="bento-tag emerald">연습과 분석 · 7종</span>
+                <span class="bento-tag emerald">연습과 분석 · 9종</span>
                 <span class="bento-meta">실제 지수 · 내 CSV</span>
               </div>
               <h3>실제 지수 백테스트 &amp; 리스크 진단</h3>
@@ -282,7 +282,7 @@
           <article class="bento-card bento-wide">
             <div class="bento-wide-copy">
               <div class="bento-top">
-                <span class="bento-tag amber">게임 · 2종</span>
+                <span class="bento-tag amber">게임 · 4종</span>
                 <span class="bento-meta">인터랙티브 시뮬레이션</span>
               </div>
               <h3>뉴스와 금리 결정으로 체득하는 시장 감각</h3>
@@ -292,8 +292,10 @@
                 거시경제의 인과관계를 직접 체험해 보세요.
               </p>
               <div class="bento-wide-actions">
-                <a class="btn btn-primary btn-sm" href="apps/market12/">시장 12 플레이 →</a>
-                <a class="btn btn-secondary btn-sm" href="apps/fed-game/">연준 시뮬레이션 시작 →</a>
+                <a class="btn btn-primary btn-sm" href="apps/kr-policy/">한국 경제정책 시뮬 →</a>
+                <a class="btn btn-secondary btn-sm" href="apps/fed-game/">연준 시뮬레이션 →</a>
+                <a class="btn btn-secondary btn-sm" href="apps/empire/">금융제국 →</a>
+                <a class="btn btn-secondary btn-sm" href="apps/market12/">시장 12 →</a>
               </div>
             </div>
             <div class="bento-wide-ui" aria-hidden="true">
@@ -336,16 +338,16 @@
         <div class="explorer-toolbar">
           <div class="category-tabs" role="tablist" aria-label="도구 카테고리">
             <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-category="all">
-              전체 <span class="tab-count">12</span>
+              전체 <span class="tab-count">16</span>
             </button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="calc">
               계산기 <span class="tab-count">3</span>
             </button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="analysis">
-              연습과 분석 <span class="tab-count">7</span>
+              연습과 분석 <span class="tab-count">9</span>
             </button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="game">
-              게임 <span class="tab-count">2</span>
+              게임 <span class="tab-count">4</span>
             </button>
           </div>
 
@@ -374,7 +376,7 @@
             <button type="button" class="kind-chip" data-kind="내 기록">내 기록</button>
             <button type="button" class="kind-chip" data-kind="게임">게임</button>
           </div>
-          <p class="result-meta" id="result-meta" aria-live="polite">총 12개 도구 표시 중</p>
+          <p class="result-meta" id="result-meta" aria-live="polite">총 16개 도구 표시 중</p>
         </div>
 
         <!-- Tool Cards Grid (populated cleanly via JS with semantic fallback) -->
@@ -618,7 +620,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="brand-title">주식 실험실</span>
-        <p>설치하지 않고 브라우저에서 바로 쓰는 주식·옵션 연습 도구 12개</p>
+        <p>설치하지 않고 브라우저에서 바로 쓰는 주식·옵션·거시경제 연습 도구 16개</p>
       </div>
       <div class="footer-meta">
         <span class="footer-pill">No Ads</span>
