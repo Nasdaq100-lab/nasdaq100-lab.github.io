@@ -1,52 +1,213 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>적립식 투자 비교 | 주식 실험실</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <link rel="stylesheet" href="../lab.css">
-  <link rel="stylesheet" href="../calc.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="../modern.css">
 </head>
 <body>
-  <div class="container">
-    <a class="home-link" href="../../">‹ 도구 목록</a>
-    <header class="app-header">
+  <header class="app-topbar" id="app-topbar"></header>
+
+  <main class="lab-wrap">
+    <div class="lab-hero">
       <div>
-        <h1>적립식 투자 비교</h1>
-        <p class="subtitle">목돈이 있을 때 한 번에 사는 것과 매달 나눠 사는 것을 여러 시장에서 비교합니다.</p>
+        <div class="lab-kicker">LUMP-SUM VS DOLLAR-COST AVERAGING</div>
+        <h1 class="lab-title">적립식 투자 비교</h1>
+        <p class="lab-sub">목돈을 한 번에 투자(거치식)할 때와 매달 나눠 살 때(적립식)를 5가지 시장 국면에서 비교합니다.</p>
       </div>
-      <div class="header-actions"><button id="theme-btn" type="button">다크</button></div>
-    </header>
-    <section class="card">
-      <h2>조건</h2>
-      <div class="fields">
-        <label>투자할 돈 (만원)<input id="total" type="number" inputmode="decimal" min="1" max="1000000" value="1200"></label>
-        <label>몇 달에 나눠 사기<input id="split" type="number" inputmode="numeric" min="2" max="120" value="12"></label>
-        <label>지켜볼 기간 (년)<input id="years" type="number" inputmode="numeric" min="1" max="30" value="3"></label>
-        <label>기다리는 돈의 이자 (연 %)<input id="cash" type="number" inputmode="decimal" step="any" min="0" max="20" value="2.5"></label>
-        <label>살 때 수수료 (%)<input id="fee" type="number" inputmode="decimal" step="any" min="0" max="5" value="0.05"></label>
+    </div>
+
+    <div class="disclaimer">
+      <strong>참고:</strong> 시장 국면별 원리 이해를 돕기 위한 교육용 시뮬레이션입니다. 실제 투자에서는 대기 자금의 이자, 배당, 세금과 수수료가 추가로 영향을 미칩니다.
+    </div>
+
+    <section class="layout-sidebar">
+      <aside class="card stack">
+        <div>
+          <h2 class="card-title">시장 경로 선택</h2>
+          <p class="card-sub">주가 흐름에 따라 승자가 바뀝니다.</p>
+          <div class="pill-group" id="path-pills">
+            <button type="button" class="pill-btn is-active" data-path="steady">꾸준히 오름</button>
+            <button type="button" class="pill-btn" data-path="vshape">떨어졌다가 회복</button>
+            <button type="button" class="pill-btn" data-path="flat">오르내리다 제자리</button>
+            <button type="button" class="pill-btn" data-path="down">계속 떨어짐</button>
+            <button type="button" class="pill-btn" data-path="crash">올랐다가 폭락</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="field">
+            <div class="field-row">
+              <label for="dca-total">총 투자 원금</label>
+              <span class="field-val mono" id="dca-total-val">1,200만 원</span>
+            </div>
+            <input type="range" id="dca-total" min="600" max="12000" step="600" value="1200">
+          </div>
+          <div class="field">
+            <div class="field-row">
+              <label for="dca-months">분할 투자 기간</label>
+              <span class="field-val mono" id="dca-months-val">24개월</span>
+            </div>
+            <input type="range" id="dca-months" min="6" max="60" step="6" value="24">
+          </div>
+          <div class="field">
+            <div class="field-row">
+              <label for="dca-cash-rate">대기 현금 연 이자율</label>
+              <span class="field-val mono" id="dca-cash-val">3.0%</span>
+            </div>
+            <input type="range" id="dca-cash-rate" min="0" max="6" step="0.5" value="3.0">
+          </div>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <div class="grid-3" id="dca-kpis"></div>
+
+        <div class="card">
+          <h2 class="card-title">평가 자산 추이 비교 (거치식 vs 적립식)</h2>
+          <p class="card-sub" id="dca-desc"></p>
+          <div class="chart-legend">
+            <span><span class="legend-dot" style="background:var(--accent)"></span>거치식 (목돈 일시)</span>
+            <span><span class="legend-dot" style="background:var(--good)"></span>적립식 (매월 분할 + 대기현금)</span>
+          </div>
+          <div class="chart-box">
+            <svg class="chart-svg" id="dca-svg" viewBox="0 0 760 290" role="img" aria-label="거치식과 적립식 자산 비교 차트"></svg>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="card">
-      <h2>시장이 이렇게 움직인다면</h2>
-      <div class="chips" id="shapes" role="group" aria-label="시장 모양 고르기"></div>
-      <div id="shape-out" aria-live="polite"></div>
-      <div class="wide" id="chart"></div>
-    </section>
-    <section class="card">
-      <h2>앞날을 모를 때: 무작위 시장 2,000번</h2>
-      <p class="about">평균 수익률과 변동성만 정하고 시장을 2,000번 새로 만들어 비교합니다. 실제 시장의 예측이 아닙니다.</p>
-      <div class="fields">
-        <label>평균 수익률 (연 %)<input id="mean" type="number" inputmode="decimal" step="any" min="-50" max="50" value="7"></label>
-        <label>변동성 (연 %)<input id="vol" type="number" inputmode="decimal" step="any" min="1" max="150" value="18"></label>
-      </div>
-      <div id="trials" aria-live="polite"></div>
-      <p class="about">한 번에 사면 돈이 시장에 오래 있어서, 평균적으로 오르는 시장에서는 유리한 때가 더 많습니다. 나눠 사면 사자마자 크게 떨어지는 경우의 손실이 줄어듭니다. 월급에서 매달 떼어 투자하는 경우는 처음부터 목돈이 없으므로 이 비교와 상관없습니다.</p>
-    </section>
-    <footer class="app-footer"><span>교육·연습용이며 투자 권유가 아닙니다.</span></footer>
-  </div>
-  <script type="module" src="app.js"></script>
+  </main>
+
+  <script src="../shell.js"></script>
+  <script>
+    (() => {
+      window.StockLabShell.init('dca', '적립식 투자 비교');
+
+      const PATHS = {
+        steady: {
+          desc: '우상향 장세에서는 모든 자금이 처음부터 시장에 참여하는 거치식이 유리합니다.',
+          fn: (t) => 100 * Math.pow(1.45, t)
+        },
+        vshape: {
+          desc: '초반 급락 후 회복하는 V자 장세에서는 저점에서 더 많은 수량을 모으는 적립식이 거치식을 크게 앞섭니다.',
+          fn: (t) => 100 * (1 - 0.45 * Math.sin(Math.PI * t) + 0.1 * t)
+        },
+        flat: {
+          desc: '지수가 오르내리다 결국 제자리(100)로 돌아와도 적립식은 평균 매입단가가 낮아져 수익이 날 수 있습니다.',
+          fn: (t) => 100 * (1 - 0.25 * Math.sin(2 * Math.PI * t))
+        },
+        down: {
+          desc: '지속 하락장에서는 현금을 나눠 투입하는 적립식이 손실 폭을 크게 줄여 줍니다.',
+          fn: (t) => 100 * (1 - 0.42 * t)
+        },
+        crash: {
+          desc: '후반부에 급락하는 장세에서는 고점에서 매수 비중이 쌓인 적립식도 타격을 받지만 대기 현금 이자가 일부 방어합니다.',
+          fn: (t) => 100 * (1 + 0.45 * Math.sin(Math.PI * t * 0.9) - 0.35 * t * t)
+        }
+      };
+
+      let curPath = 'steady';
+
+      function render() {
+        const totalMan = Number(document.getElementById('dca-total').value);
+        const months = Number(document.getElementById('dca-months').value);
+        const cashRate = Number(document.getElementById('dca-cash-rate').value) / 100;
+
+        document.getElementById('dca-total-val').textContent = `${totalMan.toLocaleString('ko-KR')}만 원`;
+        document.getElementById('dca-months-val').textContent = `${months}개월`;
+        document.getElementById('dca-cash-val').textContent = `${(cashRate * 100).toFixed(1)}%`;
+        document.getElementById('dca-desc').textContent = PATHS[curPath].desc;
+
+        const totalWon = totalMan * 10000;
+        const monthlyWon = totalWon / months;
+        const prices = [];
+        for (let m = 0; m <= months; m++) {
+          prices.push(Math.max(20, PATHS[curPath].fn(m / months)));
+        }
+
+        const lumpShares = totalWon / prices[0];
+        const lumpSeries = prices.map((p) => lumpShares * p);
+
+        let dcaShares = 0;
+        let cash = totalWon;
+        const dcaSeries = [];
+        for (let m = 0; m <= months; m++) {
+          if (m > 0) cash *= (1 + cashRate / 12);
+          if (m < months) {
+            const buy = Math.min(cash, monthlyWon);
+            dcaShares += buy / prices[m];
+            cash -= buy;
+          }
+          dcaSeries.push(dcaShares * prices[m] + cash);
+        }
+
+        const lumpEnd = lumpSeries[months];
+        const dcaEnd = dcaSeries[months];
+        const lumpRet = (lumpEnd / totalWon - 1) * 100;
+        const dcaRet = (dcaEnd / totalWon - 1) * 100;
+        const winner = dcaEnd > lumpEnd ? '적립식 우세' : '거치식 우세';
+        const diffMan = Math.round(Math.abs(dcaEnd - lumpEnd) / 10000);
+
+        document.getElementById('dca-kpis').innerHTML = `
+          <div class="kpi-box">
+            <span class="kpi-label">거치식 최종 자산</span>
+            <strong class="kpi-value ${lumpRet >= 0 ? 'c-good' : 'c-bad'}">${window.StockLabShell.fmtPct(lumpRet)}</strong>
+            <span class="kpi-note mono">${window.StockLabShell.fmtKRW(lumpEnd)}</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">적립식 최종 자산</span>
+            <strong class="kpi-value ${dcaRet >= 0 ? 'c-good' : 'c-bad'}">${window.StockLabShell.fmtPct(dcaRet)}</strong>
+            <span class="kpi-note mono">${window.StockLabShell.fmtKRW(dcaEnd)}</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">비교 결과</span>
+            <strong class="kpi-value c-accent">${winner}</strong>
+            <span class="kpi-note mono">차이 약 ${diffMan.toLocaleString('ko-KR')}만 원</span>
+          </div>
+        `;
+
+        const W = 760, H = 290, pad = { top: 18, right: 20, bottom: 28, left: 68 };
+        const pW = W - pad.left - pad.right, pH = H - pad.top - pad.bottom;
+        const all = [...lumpSeries, ...dcaSeries];
+        const minV = Math.min(...all) * 0.92;
+        const maxV = Math.max(...all) * 1.06;
+        const xOf = (i) => pad.left + (i / months) * pW;
+        const yOf = (v) => pad.top + (1 - (v - minV) / Math.max(1, maxV - minV)) * pH;
+        const isDark = window.StockLabShell.isDark();
+        const grid = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
+        const axis = isDark ? '#94a3b8' : '#64748b';
+        const cLump = isDark ? '#60a5fa' : '#1d4ed8';
+        const cDca = isDark ? '#34d399' : '#059669';
+
+        let parts = [];
+        for (let t = 0; t <= 4; t++) {
+          const v = minV + (t / 4) * (maxV - minV);
+          const y = yOf(v);
+          parts.push(`<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${grid}"/>`);
+          parts.push(`<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="${axis}" font-size="11" font-family="ui-monospace, Menlo, monospace">${Math.round(v / 10000).toLocaleString('ko-KR')}만</text>`);
+        }
+        const dLump = lumpSeries.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+        const dDca = dcaSeries.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+        parts.push(`<path d="${dLump}" fill="none" stroke="${cLump}" stroke-width="2.5"/>`);
+        parts.push(`<path d="${dDca}" fill="none" stroke="${cDca}" stroke-width="2.5"/>`);
+
+        document.getElementById('dca-svg').innerHTML = parts.join('');
+      }
+
+      document.querySelectorAll('#path-pills .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          curPath = btn.dataset.path;
+          document.querySelectorAll('#path-pills .pill-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+          render();
+        });
+      });
+      ['dca-total', 'dca-months', 'dca-cash-rate'].forEach((id) => document.getElementById(id).addEventListener('input', render));
+      window.addEventListener('stocklab:themechange', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

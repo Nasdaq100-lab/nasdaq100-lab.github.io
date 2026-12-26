@@ -1,51 +1,304 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>레버리지 ETF 실험 | 주식 실험실</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>레버리지 ETF 실험 — 실제 지수 백테스트 | 주식 실험실</title>
+  <meta name="description" content="NASDAQ-100, S&P 500, KOSPI 200, 필라델피아 반도체 실제 역사적 지수와 내 CSV로 1배·2배·3배·인버스·곱버스 ETF를 백테스트합니다.">
   <meta name="referrer" content="no-referrer">
-  <link rel="stylesheet" href="../lab.css">
-  <link rel="stylesheet" href="../calc.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="../modern.css">
+  <style>
+    .regime-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .regime-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .regime-btn:hover { border-color: var(--accent); }
+    .regime-btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .regime-btn strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+    .regime-btn span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .series-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .series-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.48;
+      transition: all 0.15s ease;
+    }
+    .series-chip.is-on {
+      opacity: 1;
+      background: var(--surface-subtle);
+      border-color: var(--text-muted);
+    }
+    .insight-banner {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(29, 78, 216, 0.2);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .insight-banner strong { color: var(--accent); }
+    .csv-upload-box {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .csv-upload-box input[type="file"] {
+      width: 100%;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    .chart-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 640px) {
+      .regime-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <a class="home-link" href="../../">‹ 도구 목록</a>
-    <header class="app-header">
+  <header class="app-topbar" id="app-topbar"></header>
+
+  <main class="lab-wrap">
+    <div class="lab-hero">
       <div>
-        <h1>레버리지 ETF 실험</h1>
-        <p class="subtitle">지수가 제자리로 돌아와도 2배·3배 상품은 왜 손해가 나는지 봅니다.</p>
+        <div class="lab-kicker">REAL INDEX BACKTEST &amp; VOLATILITY DRAG LAB</div>
+        <h1 class="lab-title">레버리지 ETF 실험</h1>
+        <p class="lab-sub">
+          실제 역사적 지수(NASDAQ-100, S&amp;P 500, KOSPI 200, 필라델피아 반도체)와 내 가격 CSV로
+          1배·2배·3배·인버스·곱버스 ETF의 수익률, 최대 낙폭(MDD), 변동성 끌림을 직접 백테스트합니다.
+        </p>
       </div>
-      <div class="header-actions"><button id="theme-btn" type="button">다크</button></div>
-    </header>
-    <section class="card">
-      <h2>이틀이면 보입니다</h2>
-      <div id="two"></div>
-    </section>
-    <section class="card">
-      <h2>직접 해 보기</h2>
-      <div class="fields">
-        <label>상품<select id="L"><option value="2">2배</option><option value="3" selected>3배</option><option value="-1">인버스 (−1배)</option><option value="-2">곱버스 (−2배)</option></select></label>
-        <label>기간 (년)<input id="years" type="number" inputmode="decimal" step="any" min="0.1" max="10" value="1"></label>
-        <label>그동안 지수 수익률 (%)<input id="total" type="number" inputmode="decimal" step="any" min="-95" max="1000" value="0"></label>
-        <label>지수 변동성 (연 %)<input id="vol" type="number" inputmode="decimal" step="any" min="1" max="150" value="25"></label>
-        <label>상품 보수 (연 %)<input id="fee" type="number" inputmode="decimal" step="any" min="0" max="10" value="0.9"></label>
-        <label>빌리는 돈의 이자 (연 %)<input id="rate" type="number" inputmode="decimal" step="any" min="0" max="20" value="4"></label>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="export-csv-btn">결과 CSV 다운로드</button>
       </div>
-      <p class="about">변동성이 클수록 많이 출렁입니다. 넓은 시장 지수는 대략 15~25%, 한 종목은 30~80%쯤인 때가 많습니다. 처음 값은 모두 예시입니다.</p>
-      <div id="out" aria-live="polite"></div>
-      <div class="wide" id="chart"></div>
-      <p><button type="button" id="again">다른 길로 다시 그리기</button></p>
+    </div>
+
+    <div class="disclaimer">
+      <strong>참고:</strong> 내장 지수 데이터는 주요 월말 종가 기반의 교육용 역사 데이터이며, 배당·환율·실제 ETF 추적오차는 단순화된 운용보수와 차입금리 모델로 반영됩니다. 투자 권유가 아닙니다.
+    </div>
+
+    <div class="lab-tabs" role="tablist" aria-label="실험 모드">
+      <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" data-mode="real">
+        1. 실제 지수 백테스트
+      </button>
+      <button type="button" class="lab-tab" role="tab" aria-selected="false" data-mode="sim">
+        2. 변동성 끌림 시뮬레이터
+      </button>
+    </div>
+
+    <!-- MODE 1: REAL INDEX BACKTEST -->
+    <section id="panel-real" class="layout-sidebar">
+      <aside class="card stack">
+        <div>
+          <h2 class="card-title">실제 지수 · 기간 선택</h2>
+          <p class="card-sub">역사적 주요 국면을 선택하거나 내 CSV를 불러오세요.</p>
+          <div class="regime-grid" id="regime-grid"></div>
+        </div>
+
+        <div class="csv-upload-box">
+          <strong>내 가격 CSV 직접 백테스트 (100% 로컬)</strong>
+          <div style="margin-top:2px;"><code>Date,Close</code> 형식의 일봉/월봉 CSV를 올리면 바로 계산합니다.</div>
+          <input type="file" id="csv-file-input" accept=".csv,text/csv">
+          <div id="csv-status" style="margin-top:6px; color:var(--good); font-weight:600;"></div>
+        </div>
+
+        <div>
+          <div class="field">
+            <div class="field-row">
+              <label for="init-capital">초기 투자금</label>
+              <span class="field-val mono" id="init-capital-val">1,000만 원</span>
+            </div>
+            <input type="range" id="init-capital" min="100" max="10000" step="100" value="1000">
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="monthly-dca">월 추가 적립금 (선택)</label>
+              <span class="field-val mono" id="monthly-dca-val">0만 원</span>
+            </div>
+            <input type="range" id="monthly-dca" min="0" max="200" step="10" value="0">
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="ter-slider">레버리지 연 운용보수 (TER)</label>
+              <span class="field-val mono" id="ter-val">0.95%</span>
+            </div>
+            <input type="range" id="ter-slider" min="0" max="2.0" step="0.05" value="0.95">
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="borrow-slider">연 차입금리 (SOFR + 스프레드)</label>
+              <span class="field-val mono" id="borrow-val">4.5%</span>
+            </div>
+            <input type="range" id="borrow-slider" min="0" max="8.0" step="0.25" value="4.5">
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block; font-size:13px; font-weight:600; color:var(--text-secondary); margin-bottom:8px;">표시할 상품 선택</label>
+          <div class="series-toggles" id="series-toggles"></div>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <div class="insight-banner" id="regime-insight"></div>
+
+        <!-- KPI Summary -->
+        <div class="grid-4" id="real-kpis"></div>
+
+        <!-- Equity Curve Chart -->
+        <div class="card">
+          <div class="chart-head-row">
+            <div>
+              <h2 class="card-title" id="equity-chart-title">누적 자산 추이</h2>
+              <p class="card-sub" style="margin:0;" id="equity-chart-sub">마우스를 올리면 시점별 자산과 수익률을 확인할 수 있습니다.</p>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="pill-btn is-active" id="scale-linear">선형 축</button>
+              <button type="button" class="pill-btn" id="scale-log">로그 축</button>
+            </div>
+          </div>
+          <div class="chart-box" id="equity-chart-box">
+            <svg class="chart-svg" id="equity-svg" viewBox="0 0 780 310" role="img" aria-label="레버리지 ETF 누적 자산 백테스트 차트"></svg>
+            <div class="chart-tooltip" id="equity-tooltip"></div>
+          </div>
+        </div>
+
+        <!-- Drawdown Underwater Chart -->
+        <div class="card">
+          <div class="chart-head-row">
+            <div>
+              <h2 class="card-title">고점 대비 낙폭 (Drawdown / MDD)</h2>
+              <p class="card-sub" style="margin:0;">전고점 대비 최대 얼마나 하락했다가 회복하는지 비교합니다.</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg class="chart-svg" id="dd-svg" viewBox="0 0 780 180" role="img" aria-label="고점 대비 낙폭 차트"></svg>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="card">
+          <h2 class="card-title">배수별 백테스트 성과 비교표</h2>
+          <p class="card-sub">총 투입 원금 대비 최종 자산, 연평균 수익률(CAGR), 최대 낙폭(MDD), 원금 회복 여부를 비교합니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>상품</th>
+                  <th>최종 자산</th>
+                  <th>총 수익률</th>
+                  <th>연평균 (CAGR)</th>
+                  <th>최대 낙폭 (MDD)</th>
+                  <th>변동성 끌림·비용</th>
+                </tr>
+              </thead>
+              <tbody id="real-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="card">
-      <h2>지수와 변동성에 따라 이렇게 달라집니다</h2>
-      <p class="about" id="grid-about"></p>
-      <div class="scroll" id="grid"></div>
-      <p class="about">지수가 한 방향으로 꾸준히 가면 배수보다 더 벌기도 합니다. 출렁임이 크고 오래 들고 있을수록 불리합니다. 실제 상품은 추적 오차와 환율 때문에 이 값과 다릅니다.</p>
+
+    <!-- MODE 2: SYNTHETIC VOLATILITY DRAG SIMULATOR -->
+    <section id="panel-sim" class="layout-sidebar" hidden>
+      <aside class="card stack">
+        <div>
+          <h2 class="card-title">가상 경로 시뮬레이션 설정</h2>
+          <p class="card-sub">기초 지수가 같은 최종 수익률에 도달해도 변동성에 따라 레버리지 결과가 어떻게 달라지는지 실험합니다.</p>
+        </div>
+        <div class="field">
+          <div class="field-row">
+            <label for="sim-years">투자 기간</label>
+            <span class="field-val mono" id="sim-years-val">3년</span>
+          </div>
+          <input type="range" id="sim-years" min="1" max="10" step="1" value="3">
+        </div>
+        <div class="field">
+          <div class="field-row">
+            <label for="sim-ret">기초 지수 연 기대수익률</label>
+            <span class="field-val mono" id="sim-ret-val">0%</span>
+          </div>
+          <input type="range" id="sim-ret" min="-15" max="25" step="1" value="0">
+        </div>
+        <div class="field">
+          <div class="field-row">
+            <label for="sim-vol">연 변동성 (표준편차)</label>
+            <span class="field-val mono" id="sim-vol-val">30%</span>
+          </div>
+          <input type="range" id="sim-vol" min="5" max="70" step="1" value="30">
+        </div>
+        <div class="field">
+          <div class="field-row">
+            <label for="sim-cost">연 보수 + 차입비용 합계</label>
+            <span class="field-val mono" id="sim-cost-val">4.5%</span>
+          </div>
+          <input type="range" id="sim-cost" min="0" max="10" step="0.5" value="4.5">
+        </div>
+        <button type="button" class="btn btn-primary" id="reroll-sim-btn">다른 경로로 다시 그리기</button>
+      </aside>
+
+      <div class="stack">
+        <div class="grid-4" id="sim-kpis"></div>
+        <div class="card">
+          <h2 class="card-title">일일 리밸런싱 가상 경로 비교 (초기 = 100)</h2>
+          <p class="card-sub">지수가 오르내리는 경로에 따라 2배·3배·인버스·곱버스의 복리 궤적이 갈라집니다.</p>
+          <div class="chart-box">
+            <svg class="chart-svg" id="sim-svg" viewBox="0 0 780 320" role="img" aria-label="변동성 끌림 가상 경로 차트"></svg>
+          </div>
+        </div>
+      </div>
     </section>
-    <footer class="app-footer"><span>교육·연습용이며 투자 권유가 아닙니다.</span></footer>
-  </div>
-  <script type="module" src="app.js"></script>
+  </main>
+
+  <script src="../shell.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,41 +1,180 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>옵션 계산기 | 주식 실험실</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <link rel="stylesheet" href="../lab.css">
-  <link rel="stylesheet" href="../calc.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="../modern.css">
 </head>
 <body>
-  <div class="container">
-    <a class="home-link" href="../../">‹ 도구 목록</a>
-    <header class="app-header">
+  <header class="app-topbar" id="app-topbar"></header>
+
+  <main class="lab-wrap">
+    <div class="lab-hero">
       <div>
-        <h1>옵션 계산기</h1>
-        <p class="subtitle">옵션의 이론 가격과 그릭스를 계산하고, 여러 옵션을 묶었을 때 만기 손익을 그림으로 봅니다.</p>
+        <div class="lab-kicker">BLACK-SCHOLES PRICING &amp; PAYOFF DIAGRAM</div>
+        <h1 class="lab-title">옵션 계산기</h1>
+        <p class="lab-sub">블랙-숄즈(BSM) 모델로 콜·풋 이론가격과 그릭스(Delta, Gamma, Theta, Vega)를 구하고, 전략별 만기 손익 곡선을 시각화합니다.</p>
       </div>
-      <div class="header-actions"><button id="theme-btn" type="button">다크</button></div>
-    </header>
-    <div class="disclaimer"><strong>안내:</strong> 이론 가격은 모형이 계산한 값이라 실제 시장 가격과 다릅니다. 처음 값은 예시이고, 수수료와 세금은 뺐습니다. 투자 권유가 아닙니다.</div>
-    <section class="card">
-      <h2>이론 가격</h2>
-      <div class="fields" id="fields"></div>
-      <p class="about" id="about"></p>
-      <div id="price" aria-live="polite"></div>
+    </div>
+
+    <section class="layout-sidebar">
+      <aside class="card stack">
+        <div>
+          <h2 class="card-title">기초자산 · 옵션 변수</h2>
+          <p class="card-sub">값을 조정하면 이론가와 만기 손익이 즉시 갱신됩니다.</p>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="op-s">기초자산 현재가 (S)</label><input class="input mono" id="op-s" type="number" value="100"></div>
+          <div class="field"><label for="op-k">행사가 (K)</label><input class="input mono" id="op-k" type="number" value="100"></div>
+          <div class="field"><label for="op-dte">잔존 만기 (일)</label><input class="input mono" id="op-dte" type="number" value="30"></div>
+          <div class="field"><label for="op-iv">내재변동성 IV (%)</label><input class="input mono" id="op-iv" type="number" value="25"></div>
+          <div class="field"><label for="op-r">무위험 이자율 (%)</label><input class="input mono" id="op-r" type="number" step="0.1" value="4.5"></div>
+        </div>
+        <div>
+          <label style="display:block; font-size:13px; font-weight:600; color:var(--text-secondary); margin-bottom:8px;">만기 손익 전략 프리셋</label>
+          <div class="pill-group" id="strat-pills">
+            <button type="button" class="pill-btn is-active" data-strat="long_call">롱 콜</button>
+            <button type="button" class="pill-btn" data-strat="straddle">롱 스트래들</button>
+            <button type="button" class="pill-btn" data-strat="bull_spread">콜 상승 스프레드</button>
+            <button type="button" class="pill-btn" data-strat="iron_condor">아이언 콘도르</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <div class="grid-4" id="op-kpis"></div>
+
+        <div class="card">
+          <h2 class="card-title">만기 시점 손익 곡선 (Payoff Diagram)</h2>
+          <p class="card-sub" id="strat-desc">기초자산 만기 가격 변화에 따른 순손익을 보여줍니다.</p>
+          <div class="chart-box">
+            <svg class="chart-svg" id="payoff-svg" viewBox="0 0 760 280" role="img" aria-label="옵션 전략 만기 손익 차트"></svg>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="card">
-      <h2>전략 손익</h2>
-      <p class="about">옵션 값은 위에 넣은 가격·금리·변동성으로 블랙–숄즈–머튼 모형이 매깁니다. 금액은 1계약에 곱하는 수(승수)를 곱하기 전입니다.</p>
-      <div class="chips" id="chips" role="group" aria-label="전략 고르기"></div>
-      <div id="legs"></div>
-      <button type="button" id="add">줄 더하기</button>
-      <div class="result"><div id="chart"></div><div id="profile" aria-live="polite"></div></div>
-    </section>
-    <footer class="app-footer"><span>교육·연습용이며 투자 권유가 아닙니다.</span></footer>
-  </div>
-  <script type="module" src="app.js"></script>
+  </main>
+
+  <script src="../shell.js"></script>
+  <script>
+    (() => {
+      window.StockLabShell.init('option-calc', '옵션 계산기');
+
+      function erf(x) {
+        const s = x >= 0 ? 1 : -1;
+        x = Math.abs(x);
+        const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+        const t = 1 / (1 + p * x);
+        const y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+        return s * y;
+      }
+      const normCDF = (x) => 0.5 * (1 + erf(x / Math.SQRT2));
+      const normPDF = (x) => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+
+      function bsm(S, K, T, r, sigma) {
+        const sqT = Math.sqrt(Math.max(1e-6, T));
+        const d1 = (Math.log(S / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * sqT);
+        const d2 = d1 - sigma * sqT;
+        const call = S * normCDF(d1) - K * Math.exp(-r * T) * normCDF(d2);
+        const put = K * Math.exp(-r * T) * normCDF(-d2) - S * normCDF(-d1);
+        const deltaC = normCDF(d1);
+        const gamma = normPDF(d1) / (S * sigma * sqT);
+        const vega = (S * normPDF(d1) * sqT) / 100;
+        const thetaC = (-(S * normPDF(d1) * sigma) / (2 * sqT) - r * K * Math.exp(-r * T) * normCDF(d2)) / 365;
+        return { call, put, deltaC, gamma, vega, thetaC };
+      }
+
+      let curStrat = 'long_call';
+
+      function render() {
+        const S = Math.max(1, +document.getElementById('op-s').value || 100);
+        const K = Math.max(1, +document.getElementById('op-k').value || 100);
+        const T = Math.max(1, +document.getElementById('op-dte').value || 30) / 365;
+        const iv = Math.max(0.01, (+document.getElementById('op-iv').value || 25) / 100);
+        const r = (+document.getElementById('op-r').value || 4.5) / 100;
+
+        const g = bsm(S, K, T, r, iv);
+        document.getElementById('op-kpis').innerHTML = `
+          <div class="kpi-box"><span class="kpi-label">콜 이론가</span><strong class="kpi-value c-accent">${g.call.toFixed(2)}</strong><span class="kpi-note mono">Delta ${g.deltaC.toFixed(3)}</span></div>
+          <div class="kpi-box"><span class="kpi-label">풋 이론가</span><strong class="kpi-value">${g.put.toFixed(2)}</strong><span class="kpi-note mono">Delta ${(g.deltaC - 1).toFixed(3)}</span></div>
+          <div class="kpi-box"><span class="kpi-label">Gamma / Vega</span><strong class="kpi-value c-good">${g.gamma.toFixed(4)}</strong><span class="kpi-note mono">Vega ${g.vega.toFixed(3)} (1%p)</span></div>
+          <div class="kpi-box"><span class="kpi-label">일일 Theta (콜)</span><strong class="kpi-value c-bad">${g.thetaC.toFixed(3)}</strong><span class="kpi-note">하루 경과 시 시간가치</span></div>
+        `;
+
+        const prices = [];
+        for (let i = 0; i <= 80; i++) prices.push(S * (0.7 + 0.6 * (i / 80)));
+
+        const kUp = K * 1.08, kDn = K * 0.92, kUp2 = K * 1.15, kDn2 = K * 0.85;
+        const cUp = bsm(S, kUp, T, r, iv).call;
+        const pDn = bsm(S, kDn, T, r, iv).put;
+        const cUp2 = bsm(S, kUp2, T, r, iv).call;
+        const pDn2 = bsm(S, kDn2, T, r, iv).put;
+
+        const descMap = {
+          long_call: '콜 옵션 1계약 매수: 하락 손실은 프리미엄으로 제한되고 상승 시 수익이 열려 있습니다.',
+          straddle: '동일 행사가 콜+풋 동시 매수: 어느 방향이든 큰 변동성이 터지면 수익이 발생합니다.',
+          bull_spread: 'ATM 콜 매수 + OTM 콜(+8%) 매도: 프리미엄 비용을 줄이는 대신 최대 수익을 제한합니다.',
+          iron_condor: '횡보장 수익 전략: 기초자산이 중앙 구간 안에 머물면 순 프리미엄을 수취합니다.'
+        };
+        document.getElementById('strat-desc').textContent = descMap[curStrat];
+
+        const payoffs = prices.map((st) => {
+          if (curStrat === 'long_call') return Math.max(0, st - K) - g.call;
+          if (curStrat === 'straddle') return Math.max(0, st - K) + Math.max(0, K - st) - (g.call + g.put);
+          if (curStrat === 'bull_spread') return (Math.max(0, st - K) - g.call) - (Math.max(0, st - kUp) - cUp);
+          // iron_condor
+          const shortCall = -(Math.max(0, st - kUp) - cUp);
+          const longCall = Math.max(0, st - kUp2) - cUp2;
+          const shortPut = -(Math.max(0, kDn - st) - pDn);
+          const longPut = Math.max(0, kDn2 - st) - pDn2;
+          return shortCall + longCall + shortPut + longPut;
+        });
+
+        const W = 760, H = 280, pad = { top: 20, right: 20, bottom: 30, left: 56 };
+        const pW = W - pad.left - pad.right, pH = H - pad.top - pad.bottom;
+        const minY = Math.min(-5, ...payoffs) * 1.15;
+        const maxY = Math.max(5, ...payoffs) * 1.15;
+        const xOf = (i) => pad.left + (i / (prices.length - 1)) * pW;
+        const yOf = (v) => pad.top + (1 - (v - minY) / (maxY - minY)) * pH;
+        const isDark = window.StockLabShell.isDark();
+        const grid = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
+        const axis = isDark ? '#94a3b8' : '#64748b';
+        const lineCol = isDark ? '#60a5fa' : '#1d4ed8';
+
+        let parts = [];
+        for (let t = 0; t <= 4; t++) {
+          const v = minY + (t / 4) * (maxY - minY);
+          const y = yOf(v);
+          parts.push(`<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${grid}"/>`);
+          parts.push(`<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="${axis}" font-size="11" font-family="ui-monospace, Menlo, monospace">${v.toFixed(1)}</text>`);
+        }
+        const zeroY = yOf(0);
+        parts.push(`<line x1="${pad.left}" y1="${zeroY}" x2="${W - pad.right}" y2="${zeroY}" stroke="${axis}" stroke-dasharray="4 4"/>`);
+
+        for (let k = 0; k <= 4; k++) {
+          const idx = Math.round((k / 4) * (prices.length - 1));
+          parts.push(`<text x="${xOf(idx)}" y="${H - 8}" text-anchor="middle" fill="${axis}" font-size="11" font-family="ui-monospace, Menlo, monospace">${prices[idx].toFixed(0)}</text>`);
+        }
+
+        const d = payoffs.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+        parts.push(`<path d="${d}" fill="none" stroke="${lineCol}" stroke-width="2.6" stroke-linejoin="round"/>`);
+        document.getElementById('payoff-svg').innerHTML = parts.join('');
+      }
+
+      document.querySelectorAll('#strat-pills .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          curStrat = btn.dataset.strat;
+          document.querySelectorAll('#strat-pills .pill-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+          render();
+        });
+      });
+      ['op-s', 'op-k', 'op-dte', 'op-iv', 'op-r'].forEach((id) => document.getElementById(id).addEventListener('input', render));
+      window.addEventListener('stocklab:themechange', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

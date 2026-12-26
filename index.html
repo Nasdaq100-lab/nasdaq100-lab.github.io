@@ -3,44 +3,632 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>주식 실험실</title>
-  <meta name="description" content="브라우저에서 바로 쓰는 주식·옵션 연습 도구 12개">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>주식 실험실 — 브라우저에서 바로 쓰는 주식·옵션 연습 도구 12개</title>
+  <meta name="description" content="설치하지 않고 브라우저에서 바로 쓰는 주식·옵션 연습 도구 12개. 절세 계좌 비교, 백테스트, 포트폴리오 점검, 옵션 계산기, 투자 시뮬레이션 게임까지 광고·로그인 없이 100% 로컬로 실행합니다.">
   <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('stocklab-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <main>
-    <h1>주식 실험실</h1>
-    <p class="lead">설치하지 않고 브라우저에서 바로 쓰는 주식·옵션 연습 도구 12개입니다.</p>
-    <h2>계산기</h2>
-    <ul class="tools">
-      <li><a href="apps/tax/"><span class="name">절세 계좌 찾기</span><span class="what">ISA, 생산적금융 ISA, 연금저축, IRP에 어떻게 나눠 담으면 세금이 가장 적은지 찾습니다.</span><span class="kind">직접 입력</span></a></li>
-      <li><a href="apps/calculators/"><span class="name">주식 계산기 5종</span><span class="what">물타기 평단가, 세금 뺀 실수익, 환율 손익, 손절 기준 매수 수량, 인증 카드</span><span class="kind">직접 입력</span></a></li>
-      <li><a href="apps/option-calc/"><span class="name">옵션 계산기</span><span class="what">이론 가격과 그릭스를 구하고, 여러 옵션을 묶은 만기 손익을 그림으로 봅니다.</span><span class="kind">직접 입력</span></a></li>
-    </ul>
-    <h2>연습과 분석</h2>
-    <ul class="tools">
-      <li><a href="apps/dca/"><span class="name">적립식 투자 비교</span><span class="what">목돈을 한 번에 살 때와 매달 나눠 살 때를 여러 시장에서 비교합니다.</span><span class="kind">시뮬레이션</span></a></li>
-      <li><a href="apps/leverage/"><span class="name">레버리지 ETF 실험</span><span class="what">지수가 제자리로 돌아와도 2배·3배 상품은 왜 손해가 나는지 봅니다.</span><span class="kind">시뮬레이션</span></a></li>
-      <li><a href="apps/options/"><span class="name">당일 만기 옵션 연습</span><span class="what">SPX 0DTE 크레딧 스프레드를 가상으로 돌려 보고, 계약 수와 손익을 계산합니다.</span><span class="kind">시뮬레이션</span></a></li>
-      <li><a href="apps/backtest/"><span class="name">전략 백테스트</span><span class="what">여섯 가지 전략을 수수료까지 넣어 비교합니다. 가격 CSV를 넣을 수 있습니다.</span><span class="kind">예시 자료 또는 내 CSV</span></a></li>
-      <li><a href="apps/audit/"><span class="name">포트폴리오 점검</span><span class="what">최대 낙폭, 샤프 지수, VaR, 종목 쏠림을 한 번에 봅니다.</span><span class="kind">예시 자료 또는 내 CSV</span></a></li>
-      <li><a href="apps/factors/"><span class="name">팩터 점수표</span><span class="what">가치·모멘텀·퀄리티 같은 기준에 무게를 주고 순위가 어떻게 바뀌는지 봅니다.</span><span class="kind">예시 자료</span></a></li>
-      <li><a href="apps/predict/"><span class="name">예측 연습장</span><span class="what">"70% 확률로 오른다" 같은 예측을 적고, 실제로 얼마나 맞았는지 셉니다.</span><span class="kind">내 기록</span></a></li>
-    </ul>
-    <h2>게임</h2>
-    <ul class="tools">
-      <li><a href="apps/market12/"><span class="name">시장 12</span><span class="what">가상의 1,000만 원으로 뉴스를 읽으며 12개월을 버티는 투자 게임입니다.</span><span class="kind">게임</span></a></li>
-      <li><a href="apps/fed-game/"><span class="name">미국 연준 시뮬레이션 게임</span><span class="what">의장이 되어 4년 동안 금리를 정합니다. 물가와 실업률을 함께 지켜야 합니다.</span><span class="kind">게임</span></a></li>
-    </ul>
-    <section>
-      <h2>알아 두세요</h2>
-      <p>실시간 시세가 아닙니다. 예시 자료는 만들어 낸 숫자라서 실제 종목의 성적이 아닙니다.</p>
-      <p>광고, 회원 가입, 방문 분석 도구가 없습니다. 넣은 CSV와 기록은 내 브라우저 안에서만 쓰고 다른 곳으로 보내지 않습니다.</p>
-      <p>나스닥(Nasdaq, Inc.)이나 다른 거래소와 관계없는 개인 프로젝트입니다.</p>
-      <p>교육·연습용이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+  <!-- Sticky Glassmorphic Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="주식 실험실 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" fill-opacity="0.12"/>
+            <path d="M6.5 15.5L10 11.5L13 13.8L17.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="8.5" r="1.75" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">주식 실험실</span>
+          <span class="brand-sub">STOCK &amp; OPTIONS LAB</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <a href="#highlights">하이라이트</a>
+        <a href="#tools">12개 도구</a>
+        <a href="#mini-lab">빠른 체험</a>
+        <a href="#workflows">추천 코스</a>
+        <a href="#notice">알아 두세요</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill search-trigger" id="header-search-btn" aria-label="도구 검색">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="search-trigger-label">도구 검색</span>
+          <kbd class="kbd-hint">/</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="테마 전환" title="라이트/다크 모드 전환">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav container" aria-label="모바일 메뉴">
+        <a href="#highlights">카테고리 하이라이트</a>
+        <a href="#tools">12개 전체 도구</a>
+        <a href="#mini-lab">변동성 끌림 빠른 체험</a>
+        <a href="#workflows">목적별 추천 코스</a>
+        <a href="#notice">알아 두세요</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>브라우저 즉시 실행 · 무광고 · 100% 로컬 처리</span>
+          </div>
+
+          <h1 class="hero-title">
+            설치 없이 바로 여는<br>
+            <span class="text-gradient">주식·옵션 실험실</span>
+          </h1>
+
+          <p class="hero-lead">
+            절세 계좌 비교부터 0DTE 옵션 손익, 전략 백테스트, 연준 금리 시뮬레이션까지.
+            회원가입이나 외부 전송 없이 내 브라우저에서 바로 연습하는 12가지 금융 도구입니다.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#tools">
+              <span>12개 도구 둘러보기</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M19 12l-7 7-7-7"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#mini-lab">
+              <span>변동성 끌림 빠른 체험</span>
+            </a>
+          </div>
+
+          <dl class="hero-stats" aria-label="주요 특징">
+            <div class="stat-item">
+              <dt>실전 연습 도구</dt>
+              <dd class="mono-num">12<span>종</span></dd>
+            </div>
+            <div class="stat-item">
+              <dt>광고 · 로그인 · 추적</dt>
+              <dd class="mono-num">0<span>건</span></dd>
+            </div>
+            <div class="stat-item">
+              <dt>CSV·기록 로컬 처리</dt>
+              <dd class="mono-num">100<span>%</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="assets/hero-workspace.jpg"
+              alt="금융 차트와 포트폴리오 분석 화면이 열린 미니멀한 투자 분석 워크스페이스"
+              width="1200"
+              height="750"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <div class="hero-frame-scrim" aria-hidden="true"></div>
+
+            <!-- Floating Glass Metric Chips -->
+            <div class="float-chip float-chip-top" aria-hidden="true">
+              <span class="chip-icon emerald">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </span>
+              <div class="chip-copy">
+                <strong>100% Client-Side</strong>
+                <span>내 CSV 외부 전송 없음</span>
+              </div>
+            </div>
+
+            <div class="float-chip float-chip-bottom" aria-hidden="true">
+              <div class="chip-spark-head">
+                <span class="chip-label">실전 퀀트 · 절세 · 매크로</span>
+                <span class="chip-pill">12 Apps Ready</span>
+              </div>
+              <svg class="mini-spark" viewBox="0 0 220 42" fill="none">
+                <defs>
+                  <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M2 34 C24 31, 38 22, 58 25 C78 28, 94 14, 118 16 C142 18, 158 8, 182 10 C198 11, 208 5, 218 4 L218 40 L2 40 Z" fill="url(#sparkFill)"/>
+                <path d="M2 34 C24 31, 38 22, 58 25 C78 28, 94 14, 118 16 C142 18, 158 8, 182 10 C198 11, 208 5, 218 4" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="218" cy="4" r="3" fill="#10b981"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Category Highlights -->
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">CATEGORIES</span>
+            <h2 class="section-title">세 가지 영역으로 완성하는 투자 연습</h2>
+          </div>
+          <p class="section-desc">
+            단순 계산기부터 CSV 기반 포트폴리오 진단, 거시경제 의사결정 게임까지 목적에 맞게 바로 꺼내 쓸 수 있습니다.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Pillar 1: Calculators (UI Preview Card) -->
+          <article class="bento-card bento-ui bento-large">
+            <div class="bento-ui-body">
+              <div class="bento-top">
+                <span class="bento-tag accent">계산기 · 3종</span>
+                <span class="bento-meta">직접 입력</span>
+              </div>
+              <h3>절세 계좌와 실전 매매 계산</h3>
+              <p>ISA·연금저축·IRP 절세 배분, 물타기 평단가·환율 실수익, 옵션 이론가와 만기 손익 곡선을 즉시 계산합니다.</p>
+
+              <!-- Mini Real-UI Preview: Tax Account Comparison -->
+              <div class="ui-preview-box" aria-hidden="true">
+                <div class="ui-preview-head">
+                  <span>절세 계좌 비교 미리보기</span>
+                  <span class="mono-num ui-pill-good">최대 +312만 원 절세</span>
+                </div>
+                <div class="ui-bar-list">
+                  <div class="ui-bar-row">
+                    <span>연금+IRP</span>
+                    <div class="ui-bar-track"><div class="ui-bar-fill accent" style="width:94%"></div></div>
+                    <strong class="mono-num">100%</strong>
+                  </div>
+                  <div class="ui-bar-row">
+                    <span>ISA 서민형</span>
+                    <div class="ui-bar-track"><div class="ui-bar-fill emerald" style="width:81%"></div></div>
+                    <strong class="mono-num">86%</strong>
+                  </div>
+                  <div class="ui-bar-row">
+                    <span>일반 계좌</span>
+                    <div class="ui-bar-track"><div class="ui-bar-fill muted" style="width:68%"></div></div>
+                    <strong class="mono-num">72%</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bento-ui-links">
+                <a href="apps/tax/">절세 계좌 찾기 →</a>
+                <a href="apps/calculators/">주식 계산기 5종 →</a>
+                <a href="apps/option-calc/">옵션 계산기 →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 2: Analysis & Quant (UI Preview Card) -->
+          <article class="bento-card bento-ui bento-medium">
+            <div class="bento-ui-body">
+              <div class="bento-top">
+                <span class="bento-tag emerald">연습과 분석 · 7종</span>
+                <span class="bento-meta">실제 지수 · 내 CSV</span>
+              </div>
+              <h3>실제 지수 백테스트 &amp; 리스크 진단</h3>
+              <p>NASDAQ-100·KOSPI 200 레버리지 백테스트, SPX 0DTE 옵션, 포트폴리오 VaR·MDD를 데이터로 검증합니다.</p>
+
+              <!-- Mini Real-UI Preview: Leverage Backtest Curve -->
+              <div class="ui-preview-box" aria-hidden="true">
+                <div class="ui-preview-head">
+                  <span class="mono-num">NDX 2022–2024</span>
+                  <span class="mono-num ui-pill-warn">3x MDD -79%</span>
+                </div>
+                <svg class="ui-mini-chart" viewBox="0 0 280 76" fill="none">
+                  <line x1="0" y1="20" x2="280" y2="20" stroke="currentColor" stroke-opacity="0.08"/>
+                  <line x1="0" y1="48" x2="280" y2="48" stroke="currentColor" stroke-opacity="0.08"/>
+                  <path d="M4 34 L36 44 L72 52 L112 42 L156 30 L212 20 L276 14" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M4 34 L36 52 L72 64 L112 56 L156 40 L212 24 L276 18" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M4 34 L36 62 L72 72 L112 66 L156 54 L212 36 L276 28" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="bento-ui-links">
+                <a href="apps/leverage/">레버리지 백테스트 →</a>
+                <a href="apps/dca/">적립식 비교 →</a>
+                <a href="apps/backtest/">전략 백테스트 →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 3: Games (Wide UI Preview Card) -->
+          <article class="bento-card bento-wide">
+            <div class="bento-wide-copy">
+              <div class="bento-top">
+                <span class="bento-tag amber">게임 · 2종</span>
+                <span class="bento-meta">인터랙티브 시뮬레이션</span>
+              </div>
+              <h3>뉴스와 금리 결정으로 체득하는 시장 감각</h3>
+              <p>
+                가상의 1,000만 원으로 12개월 뉴스를 읽으며 버티는 <strong>시장 12</strong>와,
+                연준 의장이 되어 4년간 물가와 실업률의 균형을 잡는 <strong>미국 연준 시뮬레이션 게임</strong>으로
+                거시경제의 인과관계를 직접 체험해 보세요.
+              </p>
+              <div class="bento-wide-actions">
+                <a class="btn btn-primary btn-sm" href="apps/market12/">시장 12 플레이 →</a>
+                <a class="btn btn-secondary btn-sm" href="apps/fed-game/">연준 시뮬레이션 시작 →</a>
+              </div>
+            </div>
+            <div class="bento-wide-ui" aria-hidden="true">
+              <div class="ui-preview-box" style="margin:0; width:100%;">
+                <div class="ui-preview-head">
+                  <span class="mono-num">FOMC POLICY SIMULATOR · Q8 / 16</span>
+                  <span class="mono-num ui-pill-good">연착륙 진행 중</span>
+                </div>
+                <div class="fomc-mini-grid">
+                  <div class="fomc-mini-kpi"><span>기준금리</span><strong class="mono-num">4.50%</strong></div>
+                  <div class="fomc-mini-kpi"><span>근원 물가 (PCE)</span><strong class="mono-num">2.4%</strong></div>
+                  <div class="fomc-mini-kpi"><span>실업률</span><strong class="mono-num">4.1%</strong></div>
+                </div>
+                <div class="fomc-mini-pills">
+                  <span>-25bp 인하</span>
+                  <span class="is-active">동결 (Hold)</span>
+                  <span>+25bp 인상</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Interactive 12-Tool Directory -->
+    <section class="section section-alt" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">DIRECTORY</span>
+            <h2 class="section-title">전체 도구 탐색기</h2>
+          </div>
+          <p class="section-desc">
+            카테고리나 데이터 입력 방식으로 필터링하거나 키워드로 원하는 도구를 바로 찾아보세요.
+          </p>
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="explorer-toolbar">
+          <div class="category-tabs" role="tablist" aria-label="도구 카테고리">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-category="all">
+              전체 <span class="tab-count">12</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="calc">
+              계산기 <span class="tab-count">3</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="analysis">
+              연습과 분석 <span class="tab-count">7</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="game">
+              게임 <span class="tab-count">2</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="tool-search"
+              placeholder="키워드 검색 (예: ISA, CSV, 옵션, 레버리지, 연준)"
+              autocomplete="off"
+              aria-label="도구 검색"
+            >
+            <button type="button" class="search-clear" id="search-clear" aria-label="검색어 지우기" hidden>&times;</button>
+          </div>
+        </div>
+
+        <div class="filter-subrow">
+          <div class="kind-chips" role="group" aria-label="사용 방식 필터">
+            <button type="button" class="kind-chip is-active" data-kind="all">모든 방식</button>
+            <button type="button" class="kind-chip" data-kind="직접 입력">직접 입력</button>
+            <button type="button" class="kind-chip" data-kind="시뮬레이션">시뮬레이션</button>
+            <button type="button" class="kind-chip" data-kind="CSV">내 CSV 지원</button>
+            <button type="button" class="kind-chip" data-kind="내 기록">내 기록</button>
+            <button type="button" class="kind-chip" data-kind="게임">게임</button>
+          </div>
+          <p class="result-meta" id="result-meta" aria-live="polite">총 12개 도구 표시 중</p>
+        </div>
+
+        <!-- Tool Cards Grid (populated cleanly via JS with semantic fallback) -->
+        <div class="tools-grid" id="tools-grid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-title">조건에 맞는 도구가 없습니다.</p>
+          <p class="empty-desc">검색어나 필터를 초기화하고 12개 전체 도구를 확인해 보세요.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">필터 초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive On-Page Mini Lab -->
+    <section class="section" id="mini-lab">
+      <div class="container">
+        <div class="mini-lab-shell">
+          <div class="mini-lab-copy">
+            <span class="section-kicker">INTERACTIVE PREVIEW</span>
+            <h2 class="section-title">미리 체험하기: 레버리지 변동성 끌림</h2>
+            <p class="section-desc">
+              기초 지수가 1년 뒤 <strong>정확히 제자리(0%)</strong>로 돌아와도, 변동성이 크면 2배·3배 레버리지 ETF는 복리 구조 때문에 원금이 줄어듭니다.
+              아래 슬라이더를 움직여 바로 확인해 보세요.
+            </p>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="vol-slider">연간 변동성 (표준편차)</label>
+                <output class="mono-num slider-val" id="vol-output" for="vol-slider">30%</output>
+              </div>
+              <input type="range" id="vol-slider" min="10" max="60" step="1" value="30">
+              <div class="slider-ticks">
+                <span>10% (안정)</span>
+                <span>30% (보통)</span>
+                <span>60% (고변동)</span>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="years-slider">보유 기간 (지수 최종 수익률 0% 가정)</label>
+                <output class="mono-num slider-val" id="years-output" for="years-slider">2년</output>
+              </div>
+              <input type="range" id="years-slider" min="1" max="5" step="1" value="2">
+              <div class="slider-ticks">
+                <span>1년</span>
+                <span>3년</span>
+                <span>5년</span>
+              </div>
+            </div>
+
+            <div class="mini-lab-cta">
+              <a class="btn btn-primary btn-sm" href="apps/leverage/">
+                레버리지 ETF 실제 지수 백테스트 열기 →
+              </a>
+              <span class="formula-note">근사식: E ≈ exp(−½ · L(L−1) · σ²T) − 1</span>
+            </div>
+          </div>
+
+          <div class="mini-lab-viz">
+            <div class="kpi-strip">
+              <div class="kpi-card">
+                <span class="kpi-name">1배 기초 지수</span>
+                <strong class="kpi-num neutral mono-num" id="kpi-1x">0.0%</strong>
+                <span class="kpi-sub">기준 원금 1,000만 원</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-name">2배 레버리지</span>
+                <strong class="kpi-num warn mono-num" id="kpi-2x">-16.5%</strong>
+                <span class="kpi-sub mono-num" id="kpi-2x-krw">약 835만 원</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-name">3배 레버리지</span>
+                <strong class="kpi-num bad mono-num" id="kpi-3x">-41.7%</strong>
+                <span class="kpi-sub mono-num" id="kpi-3x-krw">약 583만 원</span>
+              </div>
+            </div>
+
+            <div class="chart-panel">
+              <div class="chart-panel-head">
+                <span>지수 수익률 0% 시 잔존 자산 비율</span>
+                <span class="mono-num chart-tag" id="chart-tag">σ=30% · T=2Y</span>
+              </div>
+              <svg id="drag-chart" class="drag-chart" viewBox="0 0 420 170" role="img" aria-label="레버리지 배수별 잔존 자산 비교 차트"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommended Workflows -->
+    <section class="section section-alt" id="workflows">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">WORKFLOWS</span>
+            <h2 class="section-title">목적별 추천 연습 코스</h2>
+          </div>
+          <p class="section-desc">
+            처음 방문하셨다면 관심 있는 투자 스타일에 맞춰 3단계 순서대로 사용해 보세요.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <div class="workflow-num mono-num">01</div>
+            <h3>세금부터 아끼는 직장인 투자자</h3>
+            <p>절세 계좌 한도를 먼저 설계하고, 적립식 투자 효과와 실제 매매 손익을 점검하는 기본 코스입니다.</p>
+            <ol class="workflow-steps">
+              <li>
+                <a href="apps/tax/">
+                  <span>절세 계좌 찾기</span><small>ISA·연금·IRP 배분</small>
+                </a>
+              </li>
+              <li>
+                <a href="apps/dca/">
+                  <span>적립식 투자 비교</span><small>목돈 vs 분할 매수</small>
+                </a>
+              </li>
+              <li>
+                <a href="apps/calculators/">
+                  <span>주식 계산기 5종</span><small>평단가·세후 수익</small>
+                </a>
+              </li>
+            </ol>
+          </article>
+
+          <article class="workflow-card">
+            <div class="workflow-num mono-num">02</div>
+            <h3>데이터로 검증하는 퀀트·파생 투자자</h3>
+            <p>내 가격 CSV나 예시 데이터로 전략 성과를 검증하고 포트폴리오 리스크와 옵션 그릭스를 분석합니다.</p>
+            <ol class="workflow-steps">
+              <li>
+                <a href="apps/backtest/">
+                  <span>전략 백테스트</span><small>6종 전략·수수료 반영</small>
+                </a>
+              </li>
+              <li>
+                <a href="apps/audit/">
+                  <span>포트폴리오 점검</span><small>MDD·샤프·VaR</small>
+                </a>
+              </li>
+              <li>
+                <a href="apps/option-calc/">
+                  <span>옵션 계산기</span><small>이론가·만기 손익</small>
+                </a>
+              </li>
+            </ol>
+          </article>
+
+          <article class="workflow-card">
+            <div class="workflow-num mono-num">03</div>
+            <h3>감각을 기르는 실전 트레이닝</h3>
+            <p>뉴스 해석, 중앙은행 통화정책, 확률 예측 기록을 통해 의사결정의 정확도를 꾸준히 훈련합니다.</p>
+            <ol class="workflow-steps">
+              <li>
+                <a href="apps/market12/">
+                  <span>시장 12</span><small>1,000만 원 12개월 생존</small>
+                </a>
+              </li>
+              <li>
+                <a href="apps/fed-game/">
+                  <span>미국 연준 시뮬레이션 게임</span><small>4년 금리 결정</small>
+                </a>
+              </li>
+              <li>
+                <a href="apps/predict/">
+                  <span>예측 연습장</span><small>확률 보정·적중 기록</small>
+                </a>
+              </li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notice / Disclaimers -->
+    <section class="section" id="notice">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">TRANSPARENCY</span>
+            <h2 class="section-title">알아 두세요</h2>
+          </div>
+          <p class="section-desc">
+            주식 실험실이 지키는 운영 원칙과 데이터 처리 기준입니다.
+          </p>
+        </div>
+
+        <div class="notice-grid">
+          <div class="notice-card">
+            <div class="notice-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="m19 9-5 5-4-4-3 3"></path>
+              </svg>
+            </div>
+            <h3>실시간 시세가 아닙니다</h3>
+            <p>예시 자료는 만들어 낸 숫자라서 실제 종목의 성적이 아닙니다.</p>
+          </div>
+
+          <div class="notice-card">
+            <div class="notice-icon emerald" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>100% 브라우저 로컬 처리</h3>
+            <p>광고, 회원 가입, 방문 분석 도구가 없습니다. 넣은 CSV와 기록은 내 브라우저 안에서만 쓰고 다른 곳으로 보내지 않습니다.</p>
+          </div>
+
+          <div class="notice-card">
+            <div class="notice-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 16v-4M12 8h.01"></path>
+              </svg>
+            </div>
+            <h3>독립 개인 프로젝트</h3>
+            <p>나스닥(Nasdaq, Inc.)이나 다른 거래소와 관계없는 개인 프로젝트입니다.</p>
+          </div>
+
+          <div class="notice-card">
+            <div class="notice-icon amber" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <path d="M12 9v4M12 17h.01"></path>
+              </svg>
+            </div>
+            <h3>교육·연습 목적</h3>
+            <p>교육·연습용이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-title">주식 실험실</span>
+        <p>설치하지 않고 브라우저에서 바로 쓰는 주식·옵션 연습 도구 12개</p>
+      </div>
+      <div class="footer-meta">
+        <span class="footer-pill">No Ads</span>
+        <span class="footer-pill">No Login</span>
+        <span class="footer-pill">Local Only</span>
+        <a class="back-top" href="#top">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>

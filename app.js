@@ -1,0 +1,417 @@
+(() => {
+  'use strict';
+
+  // Relative paths for direct GitHub Pages deployment
+  const APP_BASE = '';
+  const LOCAL_APPS = new Set(['leverage', 'dca', 'calculators', 'tax', 'option-calc']);
+
+  const TOOLS = [
+    // 계산기 (3)
+    {
+      id: 'tax',
+      name: '절세 계좌 찾기',
+      desc: 'ISA, 생산적금융 ISA, 연금저축, IRP에 어떻게 나눠 담으면 세금이 가장 적은지 찾습니다.',
+      category: 'calc',
+      categoryLabel: '계산기',
+      kind: '직접 입력',
+      href: 'apps/tax/',
+      keywords: ['ISA', '연금저축', 'IRP', '세금', '절세', '계좌', '생산적금융'],
+      icon: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'
+    },
+    {
+      id: 'calculators',
+      name: '주식 계산기 5종',
+      desc: '물타기 평단가, 세금 뺀 실수익, 환율 손익, 손절 기준 매수 수량, 인증 카드',
+      category: 'calc',
+      categoryLabel: '계산기',
+      kind: '직접 입력',
+      href: 'apps/calculators/',
+      keywords: ['물타기', '평단가', '수수료', '환율', '손절', '인증 카드', '계산기'],
+      icon: '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="10" y1="11" y2="11"/><line x1="14" x2="16" y1="11" y2="11"/><line x1="8" x2="10" y1="16" y2="16"/><line x1="14" x2="16" y1="16" y2="16"/>'
+    },
+    {
+      id: 'option-calc',
+      name: '옵션 계산기',
+      desc: '이론 가격과 그릭스를 구하고, 여러 옵션을 묶은 만기 손익을 그림으로 봅니다.',
+      category: 'calc',
+      categoryLabel: '계산기',
+      kind: '직접 입력',
+      href: 'apps/option-calc/',
+      keywords: ['옵션', '그릭스', '블랙숄즈', '만기 손익', '콜', '풋', '스트래들', '아이언 콘도르'],
+      icon: '<path d="M3 17h6l4-10h8"/><circle cx="9" cy="17" r="2"/><circle cx="13" cy="7" r="2"/>'
+    },
+
+    // 연습과 분석 (7)
+    {
+      id: 'dca',
+      name: '적립식 투자 비교',
+      desc: '목돈을 한 번에 살 때와 매달 나눠 살 때를 여러 시장에서 비교합니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '시뮬레이션',
+      href: 'apps/dca/',
+      keywords: ['적립식', 'DCA', '거치식', '목돈', '분할 매수', '몬테카를로'],
+      icon: '<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="9" width="3" height="9" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/>'
+    },
+    {
+      id: 'leverage',
+      name: '레버리지 ETF 실험',
+      desc: 'NASDAQ-100·S&P 500·KOSPI 200·SOX 실제 지수와 내 CSV로 2배·3배·곱버스 ETF를 백테스트합니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '실제 지수 백테스트 · CSV',
+      csv: true,
+      href: 'apps/leverage/',
+      keywords: ['레버리지', 'ETF', '2배', '3배', '인버스', '곱버스', '변동성 끌림', 'TQQQ', 'SOXL', '백테스트', 'NASDAQ', 'KOSPI'],
+      icon: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'
+    },
+    {
+      id: 'options',
+      name: '당일 만기 옵션 연습',
+      desc: 'SPX 0DTE 크레딧 스프레드를 가상으로 돌려 보고, 계약 수와 손익을 계산합니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '시뮬레이션',
+      href: 'apps/options/',
+      keywords: ['SPX', '0DTE', '당일 만기', '크레딧 스프레드', '옵션', '켈리', '백테스트'],
+      icon: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>'
+    },
+    {
+      id: 'backtest',
+      name: '전략 백테스트',
+      desc: '여섯 가지 전략을 수수료까지 넣어 비교합니다. 가격 CSV를 넣을 수 있습니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '예시 자료 또는 내 CSV',
+      csv: true,
+      href: 'apps/backtest/',
+      keywords: ['백테스트', '전략', 'CSV', '수수료', '리스크 패리티', '퀀트', '모멘텀'],
+      icon: '<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>'
+    },
+    {
+      id: 'audit',
+      name: '포트폴리오 점검',
+      desc: '최대 낙폭, 샤프 지수, VaR, 종목 쏠림을 한 번에 봅니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '예시 자료 또는 내 CSV',
+      csv: true,
+      href: 'apps/audit/',
+      keywords: ['포트폴리오', 'MDD', '최대 낙폭', '샤프 지수', 'VaR', 'CSV', '상관관계'],
+      icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'
+    },
+    {
+      id: 'factors',
+      name: '팩터 점수표',
+      desc: '가치·모멘텀·퀄리티 같은 기준에 무게를 주고 순위가 어떻게 바뀌는지 봅니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '예시 자료',
+      href: 'apps/factors/',
+      keywords: ['팩터', '가치', '모멘텀', '퀄리티', '스크리너', '점수표', 'GARP'],
+      icon: '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/>'
+    },
+    {
+      id: 'predict',
+      name: '예측 연습장',
+      desc: '"70% 확률로 오른다" 같은 예측을 적고, 실제로 얼마나 맞았는지 셉니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '내 기록',
+      href: 'apps/predict/',
+      keywords: ['예측', '확률', '브라이어', '기록', '캘리브레이션', '보정'],
+      icon: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'
+    },
+
+    // 게임 (2)
+    {
+      id: 'market12',
+      name: '시장 12',
+      desc: '가상의 1,000만 원으로 뉴스를 읽으며 12개월을 버티는 투자 게임입니다.',
+      category: 'game',
+      categoryLabel: '게임',
+      kind: '게임',
+      href: 'apps/market12/',
+      keywords: ['시장 12', '게임', '뉴스', '12개월', '모의투자', '시나리오'],
+      icon: '<rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="10.5" r="1"/><circle cx="17.5" cy="13.5" r="1"/>'
+    },
+    {
+      id: 'fed-game',
+      name: '미국 연준 시뮬레이션 게임',
+      desc: '의장이 되어 4년 동안 금리를 정합니다. 물가와 실업률을 함께 지켜야 합니다.',
+      category: 'game',
+      categoryLabel: '게임',
+      kind: '게임',
+      href: 'apps/fed-game/',
+      keywords: ['연준', 'FOMC', '금리', '물가', '실업률', '테일러 룰', '거시경제', '게임'],
+      icon: '<path d="M3 21h18"/><path d="M4 18h16"/><path d="M6 18V9"/><path d="M10 18V9"/><path d="M14 18V9"/><path d="M18 18V9"/><path d="M2 9l10-6 10 6Z"/>'
+    }
+  ];
+
+  // State
+  const state = {
+    category: 'all',
+    kind: 'all',
+    query: ''
+  };
+
+  // DOM References
+  const grid = document.getElementById('tools-grid');
+  const emptyState = document.getElementById('empty-state');
+  const resultMeta = document.getElementById('result-meta');
+  const searchInput = document.getElementById('tool-search');
+  const searchClear = document.getElementById('search-clear');
+  const resetBtn = document.getElementById('reset-filters-btn');
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const kindChips = document.querySelectorAll('.kind-chip');
+
+  function renderTools() {
+    const q = state.query.trim().toLowerCase();
+
+    const filtered = TOOLS.filter((tool) => {
+      if (state.category !== 'all' && tool.category !== state.category) return false;
+      if (state.kind !== 'all') {
+        if (state.kind === 'CSV') {
+          if (!tool.csv) return false;
+        } else if (tool.kind !== state.kind) {
+          return false;
+        }
+      }
+      if (q) {
+        const haystack = [tool.name, tool.desc, tool.kind, tool.categoryLabel, ...tool.keywords]
+          .join(' ')
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+
+    resultMeta.textContent = `총 ${filtered.length}개 도구 표시 중`;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '';
+      emptyState.hidden = false;
+      return;
+    }
+
+    emptyState.hidden = true;
+    grid.innerHTML = filtered
+      .map((tool) => {
+        const isLocal = LOCAL_APPS.has(tool.id);
+        const url = APP_BASE + tool.href;
+        const targetAttr = '';
+        const badgeClass = tool.csv ? 'tool-badge csv' : 'tool-badge';
+        const redesignedBadge = isLocal ? '<span class="tool-badge" style="background:var(--accent-soft);color:var(--accent);border-color:transparent;">리디자인</span>' : '';
+        return `
+          <a class="tool-card" href="${url}"${targetAttr}>
+            <div>
+              <div class="tool-card-top">
+                <span class="tool-icon cat-${tool.category}" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    ${tool.icon}
+                  </svg>
+                </span>
+                <div class="tool-badges">
+                  ${redesignedBadge}
+                  <span class="${badgeClass}">${tool.kind}</span>
+                </div>
+              </div>
+              <div class="tool-body" style="margin-top: 16px;">
+                <h3>${tool.name}</h3>
+                <p>${tool.desc}</p>
+              </div>
+            </div>
+            <div class="tool-footer">
+              <span class="tool-cat-label">${tool.categoryLabel}</span>
+              <span class="tool-open">
+                바로 열기
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        `;
+      })
+      .join('');
+  }
+
+  // Category Tab Handlers
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.category = btn.dataset.category;
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderTools();
+    });
+  });
+
+  // Kind Filter Handlers
+  kindChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      state.kind = chip.dataset.kind;
+      kindChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      renderTools();
+    });
+  });
+
+  // Search Input Handlers
+  searchInput.addEventListener('input', () => {
+    state.query = searchInput.value;
+    searchClear.hidden = state.query.length === 0;
+    renderTools();
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    state.query = '';
+    searchClear.hidden = true;
+    searchInput.focus();
+    renderTools();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    state.category = 'all';
+    state.kind = 'all';
+    state.query = '';
+    searchInput.value = '';
+    searchClear.hidden = true;
+    tabBtns.forEach((b) => {
+      const active = b.dataset.category === 'all';
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    kindChips.forEach((c) => c.classList.toggle('is-active', c.dataset.kind === 'all'));
+    renderTools();
+  });
+
+  // Header Search Trigger & "/" Keyboard Shortcut
+  const headerSearchBtn = document.getElementById('header-search-btn');
+  function focusSearch() {
+    document.getElementById('tools').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => searchInput.focus({ preventScroll: true }), 260);
+  }
+  headerSearchBtn.addEventListener('click', focusSearch);
+
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      e.preventDefault();
+      focusSearch();
+    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      focusSearch();
+    }
+  });
+
+  // Theme Toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  themeToggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    if (next === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    try {
+      localStorage.setItem('stocklab-theme', next);
+    } catch (e) {}
+    updateMiniLab();
+  });
+
+  // Mobile Menu Drawer
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  mobileBtn.addEventListener('click', () => {
+    const open = mobileBtn.getAttribute('aria-expanded') === 'true';
+    mobileBtn.setAttribute('aria-expanded', String(!open));
+    mobileDrawer.hidden = open;
+  });
+
+  mobileDrawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      mobileDrawer.hidden = true;
+    });
+  });
+
+  // Interactive Mini Lab: Leverage Volatility Drag Calculator
+  const volSlider = document.getElementById('vol-slider');
+  const yearsSlider = document.getElementById('years-slider');
+  const volOutput = document.getElementById('vol-output');
+  const yearsOutput = document.getElementById('years-output');
+  const kpi2x = document.getElementById('kpi-2x');
+  const kpi2xKrw = document.getElementById('kpi-2x-krw');
+  const kpi3x = document.getElementById('kpi-3x');
+  const kpi3xKrw = document.getElementById('kpi-3x-krw');
+  const chartTag = document.getElementById('chart-tag');
+  const dragChart = document.getElementById('drag-chart');
+
+  function calcRemaining(leverage, sigma, years) {
+    // Expected geometric drag when underlying total return = 0%
+    return Math.exp(-0.5 * leverage * (leverage - 1) * sigma * sigma * years);
+  }
+
+  function updateMiniLab() {
+    const volPct = Number(volSlider.value);
+    const years = Number(yearsSlider.value);
+    const sigma = volPct / 100;
+
+    volOutput.textContent = `${volPct}%`;
+    yearsOutput.textContent = `${years}년`;
+    chartTag.textContent = `σ=${volPct}% · T=${years}Y`;
+
+    const r1 = 1;
+    const r2 = calcRemaining(2, sigma, years);
+    const r3 = calcRemaining(3, sigma, years);
+
+    const loss2 = (r2 - 1) * 100;
+    const loss3 = (r3 - 1) * 100;
+
+    kpi2x.textContent = `${loss2.toFixed(1)}%`;
+    kpi2xKrw.textContent = `약 ${Math.round(r2 * 1000).toLocaleString('ko-KR')}만 원`;
+    kpi3x.textContent = `${loss3.toFixed(1)}%`;
+    kpi3xKrw.textContent = `약 ${Math.round(r3 * 1000).toLocaleString('ko-KR')}만 원`;
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const textMuted = isDark ? '#94a3b8' : '#64748b';
+    const textMain = isDark ? '#f1f5f9' : '#0f172a';
+    const trackBg = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.06)';
+    const c1 = isDark ? '#60a5fa' : '#1d4ed8';
+    const c2 = isDark ? '#fbbf24' : '#d97706';
+    const c3 = isDark ? '#f87171' : '#dc2626';
+
+    const rows = [
+      { label: '1배 지수', ratio: r1, color: c1, y: 24 },
+      { label: '2배 ETF', ratio: r2, color: c2, y: 74 },
+      { label: '3배 ETF', ratio: r3, color: c3, y: 124 }
+    ];
+
+    const barX = 76;
+    const maxW = 276;
+
+    dragChart.innerHTML = rows
+      .map((row) => {
+        const w = Math.max(8, Math.round(row.ratio * maxW));
+        const pctLabel = `${(row.ratio * 100).toFixed(1)}%`;
+        return `
+          <text x="0" y="${row.y + 16}" fill="${textMuted}" font-size="12" font-weight="600">${row.label}</text>
+          <rect x="${barX}" y="${row.y}" width="${maxW}" height="24" rx="7" fill="${trackBg}"/>
+          <rect x="${barX}" y="${row.y}" width="${w}" height="24" rx="7" fill="${row.color}"/>
+          <text x="${barX + maxW + 10}" y="${row.y + 16}" fill="${textMain}" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">${pctLabel}</text>
+        `;
+      })
+      .join('');
+  }
+
+  volSlider.addEventListener('input', updateMiniLab);
+  yearsSlider.addEventListener('input', updateMiniLab);
+
+  // Initial render
+  renderTools();
+  updateMiniLab();
+})();
