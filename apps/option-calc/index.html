@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>옵션 계산기 | 주식 실험실</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <a class="home-link" href="../../">‹ 도구 목록</a>
+    <header class="app-header">
+      <div>
+        <h1>옵션 계산기</h1>
+        <p class="subtitle">옵션의 이론 가격과 그릭스를 계산하고, 여러 옵션을 묶었을 때 만기 손익을 그림으로 봅니다.</p>
+      </div>
+      <div class="header-actions"><button id="theme-btn" type="button">다크</button></div>
+    </header>
+    <div class="disclaimer"><strong>안내:</strong> 이론 가격은 모형이 계산한 값이라 실제 시장 가격과 다릅니다. 처음 값은 예시이고, 수수료와 세금은 뺐습니다. 투자 권유가 아닙니다.</div>
+    <section class="card">
+      <h2>이론 가격</h2>
+      <div class="fields" id="fields"></div>
+      <p class="about" id="about"></p>
+      <div id="price" aria-live="polite"></div>
+    </section>
+    <section class="card">
+      <h2>전략 손익</h2>
+      <p class="about">옵션 값은 위에 넣은 가격·금리·변동성으로 블랙–숄즈–머튼 모형이 매깁니다. 금액은 1계약에 곱하는 수(승수)를 곱하기 전입니다.</p>
+      <div class="chips" id="chips" role="group" aria-label="전략 고르기"></div>
+      <div id="legs"></div>
+      <button type="button" id="add">줄 더하기</button>
+      <div class="result"><div id="chart"></div><div id="profile" aria-live="polite"></div></div>
+    </section>
+    <footer class="app-footer"><span>교육·연습용이며 투자 권유가 아닙니다.</span></footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

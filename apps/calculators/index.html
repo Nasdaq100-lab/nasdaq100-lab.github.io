@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>주식 계산기 5종 | 주식 실험실</title>
+  <meta name="description" content="개인투자자·커뮤니티를 위한 100% 브라우저 계산 유틸리티: 물타기·평단가 계산기, 수수료·세금 실수익 계산기, 환율 손익 민감도, 손익비·포지션 사이징, 인증 요약 카드 생성기" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+        </div>
+        <div class="brand-text">
+          <h1>주식 계산기 5종</h1>
+          <p>개인투자자용 로컬 계산기 · 서버 전송 없음</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm" id="paletteToggle" type="button" title="상승/하락 색상 전환">
+          <span id="paletteLabel">KR 빨강/파랑</span>
+        </button>
+        <button class="btn btn-icon" id="themeToggle" type="button" aria-label="다크/라이트 모드 전환" title="다크/라이트 모드 전환">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <button class="btn btn-sm btn-danger-ghost" id="resetBtn" type="button" title="저장값 초기화">초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-bar" aria-label="계산기 도구 선택">
+    <div class="container">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="avg" type="button">물타기·평단가</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tax" type="button">수수료·세금 실수익</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="fx" type="button">환율 민감도</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="risk" type="button">손익비·포지션</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="card" type="button">인증 요약 카드</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <a class="home-link" href="../../">‹ 도구 목록</a>
+    <div class="notice-bar" role="note">
+      <span aria-hidden="true">ℹ️</span>
+      <div>
+        <strong>투자 권유가 아닌 계산·기록용 도구</strong>이며, 세율·수수료는 변동될 수 있어 이용 중인 증권사·국세청 기준을 확인하세요. 모든 입력값은 브라우저(localStorage)에만 저장됩니다.
+      </div>
+    </div>
+
+    <!-- 1. 물타기·평단가·본전 계산기 -->
+    <section class="panel active" id="panel-avg" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">보유 현황 & 추가 매수 계획</h2>
+              <p class="card-sub">KRW/USD 전환과 단계별 분할 매수(물타기·불타기) 지원</p>
+            </div>
+            <div class="seg" role="group" aria-label="통화 선택">
+              <button type="button" data-avg-cur="KRW" class="active">KRW ₩</button>
+              <button type="button" data-avg-cur="USD">USD $</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="avgInitPrice">기존 평단가</label>
+              <div class="input-wrap">
+                <span class="prefix" id="avgCurPrefix1">₩</span>
+                <input id="avgInitPrice" class="has-prefix" type="number" step="any" min="0" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="avgInitQty">기존 보유수량</label>
+              <div class="input-wrap">
+                <input id="avgInitQty" class="has-suffix" type="number" step="any" min="0" />
+                <span class="suffix">주</span>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="avgCurrentPrice">현재가 (본전 상승률 기준 · 비워두면 마지막 매수가 사용)</label>
+              <div class="input-wrap">
+                <span class="prefix" id="avgCurPrefix2">₩</span>
+                <input id="avgCurrentPrice" class="has-prefix" type="number" step="any" min="0" placeholder="예: 58000" />
+              </div>
+            </div>
+          </div>
+
+          <div class="section-gap">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:13px;font-weight:700;">분할 매수 계획</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-sm" id="avgAddRow">+ 단계 추가</button>
+                <button type="button" class="btn btn-sm" id="avgPresetSplit">3단계 프리셋</button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:28px 1fr 1fr 32px;gap:7px;padding:6px 8px 0;font-size:11px;color:var(--text-subtle);font-weight:600;">
+              <span>#</span><span>매수 단가</span><span>매수 수량 (주)</span><span></span>
+            </div>
+            <div class="buy-list" id="avgBuyList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">평단가 · 본전 계산 결과</h2>
+              <p class="card-sub">단순 가격 기준 (수수료·세금 미반영)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="avgSendToCard">카드로 보내기</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi hero">
+              <div>
+                <div class="kpi-label">새 평균 단가</div>
+                <div class="kpi-val" id="avgNewPrice">-</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="kpi-label">평단 변화</div>
+                <div class="kpi-sub" id="avgDelta">-</div>
+              </div>
+            </div>
+            <div class="kpi" id="avgBreakevenBox">
+              <div class="kpi-label">본전까지 필요한 상승률</div>
+              <div class="kpi-val" id="avgBreakevenPct">-</div>
+              <div class="kpi-sub" id="avgRefPriceNote">-</div>
+            </div>
+            <div class="kpi" id="avgPnlBox">
+              <div class="kpi-label">현재가 기준 평가손익</div>
+              <div class="kpi-val" id="avgPnlVal">-</div>
+              <div class="kpi-sub" id="avgPnlPct">-</div>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <div class="br-row"><span>기존 매입금액</span><span id="avgInitCost">-</span></div>
+            <div class="br-row"><span>추가 매입금액</span><span id="avgAddCost">-</span></div>
+            <div class="br-row total"><span>총 매입금액</span><span id="avgTotalCost">-</span></div>
+            <div class="br-row"><span>총 보유수량</span><span id="avgTotalQty">-</span></div>
+          </div>
+
+          <div class="section-gap">
+            <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">단계별 누적 평단가 추이</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>단계</th>
+                    <th>매수가</th>
+                    <th>누적 수량</th>
+                    <th>누적 평단</th>
+                    <th>본전 필요</th>
+                  </tr>
+                </thead>
+                <tbody id="avgStepTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 수수료·세금 반영 실수익 계산기 -->
+    <section class="panel" id="panel-tax" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">매매 조건 & 세율·수수료 프리셋</h2>
+              <p class="card-sub">모든 요율은 수정 가능한 추정치입니다</p>
+            </div>
+            <div class="seg" role="group" aria-label="시장 선택">
+              <button type="button" data-tax-market="KR" class="active">국내주식 (KR)</button>
+              <button type="button" data-tax-market="US">해외주식 (US)</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="taxBuyPrice">매수 단가</label>
+              <div class="input-wrap">
+                <span class="prefix" id="taxPrefix1">₩</span>
+                <input id="taxBuyPrice" class="has-prefix" type="number" step="any" min="0" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="taxSellPrice">매도 단가</label>
+              <div class="input-wrap">
+                <span class="prefix" id="taxPrefix2">₩</span>
+                <input id="taxSellPrice" class="has-prefix" type="number" step="any" min="0" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="taxQty">매매 수량</label>
+              <div class="input-wrap">
+                <input id="taxQty" class="has-suffix" type="number" step="any" min="0" />
+                <span class="suffix">주</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="taxBuyFee">매수 수수료율 <span class="badge">수정 가능</span></label>
+              <div class="input-wrap">
+                <input id="taxBuyFee" class="has-suffix" type="number" step="0.0001" min="0" />
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="taxSellFee">매도 수수료율 <span class="badge">수정 가능</span></label>
+              <div class="input-wrap">
+                <input id="taxSellFee" class="has-suffix" type="number" step="0.0001" min="0" />
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="taxTradeTax"><span id="taxTradeLabel">증권거래세·농특세 (매도)</span></label>
+              <div class="input-wrap">
+                <input id="taxTradeTax" class="has-suffix" type="number" step="0.00001" min="0" />
+                <span class="suffix">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chip-row" id="taxPresetRow"></div>
+
+          <!-- US-specific CGT section -->
+          <div id="taxUsExtras" class="section-gap" style="display:none;">
+            <div style="border-top:1px solid var(--border);padding-top:12px;">
+              <div style="font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
+                해외주식 양도소득세 추정기 <span class="badge badge-primary">연 250만 원 공제 후 22%</span>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="taxFxRate">적용 환율 (USD/KRW)</label>
+                  <div class="input-wrap">
+                    <input id="taxFxRate" class="has-suffix" type="number" step="1" min="1" />
+                    <span class="suffix">원</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="taxFxSpread">환전 스프레드(편도)</label>
+                  <div class="input-wrap">
+                    <input id="taxFxSpread" class="has-suffix" type="number" step="0.01" min="0" />
+                    <span class="suffix">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="taxPriorGain">올해 기 실현 양도손익</label>
+                  <div class="input-wrap">
+                    <span class="prefix">₩</span>
+                    <input id="taxPriorGain" class="has-prefix" type="number" step="10000" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="taxCgtRate">양도소득세율 (지방세 포함)</label>
+                  <div class="input-wrap">
+                    <input id="taxCgtRate" class="has-suffix" type="number" step="0.1" min="0" />
+                    <span class="suffix">%</span>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="taxDeduction">연간 기본공제액 (합산 1회)</label>
+                  <div class="input-wrap">
+                    <span class="prefix">₩</span>
+                    <input id="taxDeduction" class="has-prefix" type="number" step="100000" min="0" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="card-sub" style="margin-top:12px;">
+            ※ 참고 기본값: 2026년 코스피 0.20%(거래세 0.05%+농특세 0.15%), 코스닥 0.20%, 코넥스 0.10%. 미국 SEC Fee 0.00206%(2026년 4월 적용, 최소 $0.01), 해외주식 양도세는 연 250만 원 기본공제 후 22%(국세 20%+지방세 2%) 추정 기준입니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">세후 실수익 · 제비용 분석</h2>
+              <p class="card-sub" id="taxSummarySubtitle">국내주식 매매 기준</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="taxSendToCard">카드로 보내기</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi hero" id="taxNetBox">
+              <div>
+                <div class="kpi-label" id="taxNetLabel">세후 순손익</div>
+                <div class="kpi-val" id="taxNetProfit">-</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="kpi-label">세후 수익률</div>
+                <div class="kpi-sub" id="taxNetPct">-</div>
+              </div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">손익분기 매도가 (제비용 반영)</div>
+              <div class="kpi-val" id="taxBreakevenSell">-</div>
+              <div class="kpi-sub" id="taxBreakevenGain">-</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">총 거래 비용 (수수료+세금)</div>
+              <div class="kpi-val" id="taxTotalCosts">-</div>
+              <div class="kpi-sub" id="taxCostPct">-</div>
+            </div>
+          </div>
+
+          <div class="breakdown" id="taxBreakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 환율(USD/KRW) 손익 민감도 시뮬레이터 -->
+    <section class="panel" id="panel-fx" role="tabpanel">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">환율(USD/KRW) 손익 민감도 설정</h2>
+            <p class="card-sub">주가 수익률(%) × 환율 변동률(%) 조합의 원화(KRW) 순수익률을 한눈에 확인합니다</p>
+          </div>
+          <span class="badge badge-primary">공식: (1+주가%)×(1+환율%) - 1</span>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));">
+          <div class="field">
+            <label for="fxPrincipal">투자 원금 (USD)</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input id="fxPrincipal" class="has-prefix" type="number" step="100" min="0" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fxBaseRate">매수 당시 환율</label>
+            <div class="input-wrap">
+              <input id="fxBaseRate" class="has-suffix" type="number" step="10" min="1" />
+              <span class="suffix">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fxStockCenter">기준 주가 수익률</label>
+            <div class="input-wrap">
+              <input id="fxStockCenter" class="has-suffix" type="number" step="1" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fxChangeCenter">기준 환율 변동률</label>
+            <div class="input-wrap">
+              <input id="fxChangeCenter" class="has-suffix" type="number" step="1" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fxStockStep">주가 간격 (%p)</label>
+            <select id="fxStockStep">
+              <option value="2">2%p</option>
+              <option value="5">5%p</option>
+              <option value="10">10%p</option>
+              <option value="15">15%p</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fxRateStep">환율 간격 (%p)</label>
+            <select id="fxRateStep">
+              <option value="1">1%p</option>
+              <option value="2">2%p</option>
+              <option value="3">3%p</option>
+              <option value="5">5%p</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">원화 환산 순수익률 히트맵</h2>
+            <p class="card-sub">행: 주가 수익률(%) · 열: 환율 변동률(%) · 셀을 탭하면 상세 원화 손익이 아래에 표시됩니다</p>
+          </div>
+          <div class="badge" id="fxSelectedBadge">기준 셀 선택됨</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="heatmap-table" id="fxHeatmap"></table>
+        </div>
+
+        <div class="kpi-grid section-gap" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));margin-bottom:0;">
+          <div class="kpi">
+            <div class="kpi-label">선택 시나리오</div>
+            <div class="kpi-val" style="font-size:17px;" id="fxDetailScenario">-</div>
+            <div class="kpi-sub" id="fxDetailRate">-</div>
+          </div>
+          <div class="kpi" id="fxDetailNetBox">
+            <div class="kpi-label">원화 순수익률</div>
+            <div class="kpi-val" id="fxDetailPct">-</div>
+            <div class="kpi-sub" id="fxDetailDiff">환차손익 효과 계산</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">원화 평가금액 / 손익</div>
+            <div class="kpi-val" style="font-size:18px;" id="fxDetailKrw">-</div>
+            <div class="kpi-sub" id="fxDetailProfit">-</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 손익비·포지션 사이징(리스크 룰) 계산기 -->
+    <section class="panel" id="panel-risk" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">리스크 룰 & 진입 가격 설정</h2>
+              <p class="card-sub">계좌 대비 최대 손실률(1%~2% 룰)로 권장 수량 산출</p>
+            </div>
+            <div class="seg" role="group" aria-label="통화 선택">
+              <button type="button" data-risk-cur="KRW" class="active">KRW ₩</button>
+              <button type="button" data-risk-cur="USD">USD $</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="riskAccount">계좌 총자산</label>
+              <div class="input-wrap">
+                <span class="prefix" id="riskPrefix1">₩</span>
+                <input id="riskAccount" class="has-prefix" type="number" step="any" min="0" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="riskMaxPct">1회 최대 허용 리스크</label>
+              <div class="input-wrap">
+                <input id="riskMaxPct" class="has-suffix" type="number" step="0.1" min="0.1" max="100" />
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <div class="field full">
+              <div class="chip-row" style="margin-top:0;">
+                <button type="button" class="chip" data-risk-preset="0.5">보수 0.5%</button>
+                <button type="button" class="chip" data-risk-preset="1">표준 1%</button>
+                <button type="button" class="chip" data-risk-preset="2">적극 2%</button>
+                <button type="button" class="chip" data-risk-preset="3">공격 3%</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="riskEntry">진입가 (Entry)</label>
+              <div class="input-wrap">
+                <span class="prefix" id="riskPrefix2">₩</span>
+                <input id="riskEntry" class="has-prefix" type="number" step="any" min="0" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="riskStop">손절가 (Stop Loss)</label>
+              <div class="input-wrap">
+                <span class="prefix" id="riskPrefix3">₩</span>
+                <input id="riskStop" class="has-prefix" type="number" step="any" min="0" />
+              </div>
+            </div>
+            <div class="field full">
+              <label for="riskTarget">목표가 (Target)</label>
+              <div class="input-wrap">
+                <span class="prefix" id="riskPrefix4">₩</span>
+                <input id="riskTarget" class="has-prefix" type="number" step="any" min="0" />
+              </div>
+            </div>
+          </div>
+
+          <div class="section-gap">
+            <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">손실 복구 필요 수익률 참고표 (Drawdown Recovery)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>계좌 손실률</th>
+                    <th>복구 필요 수익률</th>
+                    <th>남은 원금 비중</th>
+                  </tr>
+                </thead>
+                <tbody id="ddTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">권장 포지션 · 손익비 결과</h2>
+              <p class="card-sub">진입가 &gt; 손절가 기준 매수(Long) 시뮬레이션</p>
+            </div>
+          </div>
+
+          <div id="riskWarning" class="notice-bar" style="display:none;margin-bottom:12px;"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi hero">
+              <div>
+                <div class="kpi-label">권장 최대 매수 수량</div>
+                <div class="kpi-val" id="riskRecQty">-</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="kpi-label">투입 비중</div>
+                <div class="kpi-sub" id="riskAllocPct">-</div>
+              </div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">손익비 (Risk : Reward)</div>
+              <div class="kpi-val" id="riskRR">-</div>
+              <div class="kpi-sub" id="riskBeWinrate">-</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">손절 시 계좌 복구 필요</div>
+              <div class="kpi-val" id="riskRecovery">-</div>
+              <div class="kpi-sub" id="riskStopPct">-</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--text-subtle);">
+              <span id="rrLossLabel">손실폭</span>
+              <span id="rrGainLabel">목표 수익폭</span>
+            </div>
+            <div class="rr-bar">
+              <div class="rr-risk" id="rrBarRisk" style="width:33%;"></div>
+              <div class="rr-reward" id="rrBarReward" style="width:67%;"></div>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <div class="br-row"><span>최대 허용 손실금</span><span id="riskMaxLossAmt">-</span></div>
+            <div class="br-row"><span>주당 손실폭 (진입-손절)</span><span id="riskPerShare">-</span></div>
+            <div class="br-row"><span>권장 투입 금액</span><span id="riskAllocAmt">-</span></div>
+            <div class="br-row"><span>실제 손절 시 손실액</span><span class="txt-loss" id="riskActualLoss">-</span></div>
+            <div class="br-row total"><span>목표가 도달 시 예상 수익</span><span class="txt-gain" id="riskTargetProfit">-</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 커뮤니티 인증 요약 카드 생성기 -->
+    <section class="panel" id="panel-card" role="tabpanel">
+      <div class="grid-2 card-layout">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">인증 카드 입력 & 가림 옵션</h2>
+              <p class="card-sub">금액 노출 없이 수익률(%)만 깔끔하게 공유할 수 있습니다</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cardTicker">종목명 / 티커</label>
+              <input id="cardTicker" type="text" placeholder="종목 이름이나 티커" />
+            </div>
+            <div class="field">
+              <label for="cardMarket">시장 구분</label>
+              <select id="cardMarket">
+                <option value="KR">국내주식 (KRW)</option>
+                <option value="US">해외주식 (USD)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cardAvg">평균 매수가</label>
+              <input id="cardAvg" type="number" step="any" min="0" />
+            </div>
+            <div class="field">
+              <label for="cardCurr">현재가 / 매도가</label>
+              <input id="cardCurr" type="number" step="any" min="0" />
+            </div>
+            <div class="field">
+              <label for="cardQty">보유 / 매매 수량</label>
+              <input id="cardQty" type="number" step="any" min="0" />
+            </div>
+            <div class="field">
+              <label for="cardType">기록 유형</label>
+              <select id="cardType">
+                <option value="평가손익">보유 평가손익</option>
+                <option value="실현손익">매매 실현손익</option>
+                <option value="물타기계획">물타기 계획</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="cardMemo">한줄 메모 (선택)</label>
+              <input id="cardMemo" type="text" maxlength="60" placeholder="예: 분할 매수 후 본전 회복 대기 중" />
+            </div>
+          </div>
+
+          <div class="section-gap" style="display:flex;flex-direction:column;gap:8px;">
+            <label class="toggle-row">
+              <div>
+                <span>비율(%) 전용 모드</span>
+                <small>금액·단가·수량을 모두 숨기고 수익률과 배지만 표시합니다</small>
+              </div>
+              <span class="switch"><input type="checkbox" id="cardRatioOnly" /><span class="slider"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div>
+                <span>금액 가림 (모자이크)</span>
+                <small>수량·매입금·손익 금액을 *** 마스킹 처리합니다</small>
+              </div>
+              <span class="switch"><input type="checkbox" id="cardMaskAmt" /><span class="slider"></span></span>
+            </label>
+          </div>
+
+          <div class="section-gap" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12px;font-weight:600;color:var(--text-muted);">카드 테마</span>
+            <div class="seg" role="group" aria-label="카드 테마">
+              <button type="button" data-card-theme="dark" class="active">다크</button>
+              <button type="button" data-card-theme="light">라이트</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">카드 미리보기 & 내보내기</h2>
+              <p class="card-sub">PNG 이미지(1080×600) 또는 커뮤니티용 텍스트 복사</p>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="shareCanvas" width="1080" height="600"></canvas>
+          </div>
+
+          <div class="section-gap" style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-primary" id="downloadPngBtn">PNG 카드 다운로드</button>
+            <button type="button" class="btn" id="copyTextBtn">텍스트 복사</button>
+            <button type="button" class="btn" id="copyMdBtn">마크다운 복사</button>
+          </div>
+
+          <div class="text-preview" id="cardTextPreview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>면책 안내:</strong> 본 웹 앱은 투자 권유·자문이 아닌 계산·기록용 오픈소스 유틸리티입니다. 세율·수수료·환율은 변동될 수 있으므로 반드시 이용 증권사 및 국세청 기준을 확인하세요.</div>
+    </div>
+  </footer>
+
+  <!-- Reset confirm modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal">
+      <h3 id="resetModalTitle">저장된 계산값을 초기화할까요?</h3>
+      <p>브라우저(localStorage)에 저장된 모든 입력값이 기본 예시값으로 되돌아갑니다.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="resetCancel">취소</button>
+        <button type="button" class="btn btn-primary" id="resetConfirm">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
