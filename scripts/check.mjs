@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-const ALLOWED = ['https://arca.live/b/stock/191772600', 'http://www.w3.org/2000/svg'];
+const ALLOWED = ['https://arca.live/b/stock/191772600', 'http://www.w3.org/2000/svg', 'https://www.law.go.kr/'];
 const BANNED = [
   [/adsbygoogle|googlesyndication|ca-pub-|doubleclick/i, '광고'],
   [/google-analytics|googletagmanager|gtag\(|sendBeacon|document\.cookie/i, '방문 추적'],

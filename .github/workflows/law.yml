@@ -1,0 +1,32 @@
+name: law
+# 매주 월요일 아침(한국 시간) 세법이 바뀌었는지 확인합니다. 바뀌면 이슈로 알립니다.
+on:
+  schedule:
+    - cron: '20 22 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency: law
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/watch-law.mjs
+      - name: 바뀐 것이 있으면 이슈로 알리기
+        run: |
+          if [ -s law-report.md ]; then
+            gh issue create --title "세법 확인 필요 ($(date -u +%F))" --body-file law-report.md
+          fi
+      - name: 확인한 날짜 저장
+        run: |
+          git add apps/tax/status.js scripts/law-seen.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=stock-lab -c user.email=stock-lab@example.invalid commit -m "세법 원문 확인"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true

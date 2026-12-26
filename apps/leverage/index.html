@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>레버리지 ETF 실험 | 주식 실험실</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="../calc.css">
+</head>
+<body>
+  <div class="container">
+    <a class="home-link" href="../../">‹ 도구 목록</a>
+    <header class="app-header">
+      <div>
+        <h1>레버리지 ETF 실험</h1>
+        <p class="subtitle">지수가 제자리로 돌아와도 2배·3배 상품은 왜 손해가 나는지 봅니다.</p>
+      </div>
+      <div class="header-actions"><button id="theme-btn" type="button">다크</button></div>
+    </header>
+    <section class="card">
+      <h2>이틀이면 보입니다</h2>
+      <div id="two"></div>
+    </section>
+    <section class="card">
+      <h2>직접 해 보기</h2>
+      <div class="fields">
+        <label>상품<select id="L"><option value="2">2배</option><option value="3" selected>3배</option><option value="-1">인버스 (−1배)</option><option value="-2">곱버스 (−2배)</option></select></label>
+        <label>기간 (년)<input id="years" type="number" inputmode="decimal" step="any" min="0.1" max="10" value="1"></label>
+        <label>그동안 지수 수익률 (%)<input id="total" type="number" inputmode="decimal" step="any" min="-95" max="1000" value="0"></label>
+        <label>지수 변동성 (연 %)<input id="vol" type="number" inputmode="decimal" step="any" min="1" max="150" value="25"></label>
+        <label>상품 보수 (연 %)<input id="fee" type="number" inputmode="decimal" step="any" min="0" max="10" value="0.9"></label>
+        <label>빌리는 돈의 이자 (연 %)<input id="rate" type="number" inputmode="decimal" step="any" min="0" max="20" value="4"></label>
+      </div>
+      <p class="about">변동성이 클수록 많이 출렁입니다. 넓은 시장 지수는 대략 15~25%, 한 종목은 30~80%쯤인 때가 많습니다. 처음 값은 모두 예시입니다.</p>
+      <div id="out" aria-live="polite"></div>
+      <div class="wide" id="chart"></div>
+      <p><button type="button" id="again">다른 길로 다시 그리기</button></p>
+    </section>
+    <section class="card">
+      <h2>지수와 변동성에 따라 이렇게 달라집니다</h2>
+      <p class="about" id="grid-about"></p>
+      <div class="scroll" id="grid"></div>
+      <p class="about">지수가 한 방향으로 꾸준히 가면 배수보다 더 벌기도 합니다. 출렁임이 크고 오래 들고 있을수록 불리합니다. 실제 상품은 추적 오차와 환율 때문에 이 값과 다릅니다.</p>
+    </section>
+    <footer class="app-footer"><span>교육·연습용이며 투자 권유가 아닙니다.</span></footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
