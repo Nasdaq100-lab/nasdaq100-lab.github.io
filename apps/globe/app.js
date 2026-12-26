@@ -3,34 +3,68 @@
 
   window.StockLabShell.init('globe', '글로벌 금융 3D 지구본');
 
-  const HUBS = [
-    { iso: 'KOR', id: 'seoul', name: '서울', country: '대한민국', region: 'asia', lat: 37.56, lon: 126.97, tz: 'Asia/Seoul', exch: 'KRX', idx: 'KOSPI', cb: '한국은행 (BOK)', curr: 'KRW', open: [9, 0], close: [15, 30], night: [[18, 0], [5, 0]] },
-    { iso: 'USA', id: 'newyork', name: '뉴욕', country: '미국', region: 'americas', lat: 39.8, lon: -98.5, tz: 'America/New_York', exch: 'NYSE · NASDAQ', idx: 'S&P 500', cb: '미국 연준 (Fed)', curr: 'USD', open: [9, 30], close: [16, 0] },
-    { iso: 'JPN', id: 'tokyo', name: '도쿄', country: '일본', region: 'asia', lat: 36.2, lon: 138.25, tz: 'Asia/Tokyo', exch: 'JPX', idx: 'Nikkei 225', cb: '일본은행 (BOJ)', curr: 'JPY', open: [9, 0], close: [15, 30], lunch: [[11, 30], [12, 30]] },
-    { iso: 'CHN', id: 'shanghai', name: '상하이', country: '중국', region: 'asia', lat: 35.8, lon: 104.1, tz: 'Asia/Shanghai', exch: 'SSE', idx: 'SSE', cb: '중국인민은행 (PBoC)', curr: 'CNY', open: [9, 30], close: [15, 0], lunch: [[11, 30], [13, 0]] },
-    { iso: 'HKG', id: 'hongkong', name: '홍콩', country: '홍콩', region: 'asia', lat: 22.28, lon: 114.16, tz: 'Asia/Hong_Kong', exch: 'HKEX', idx: 'Hang Seng', cb: 'HKMA', curr: 'HKD', open: [9, 30], close: [16, 0], lunch: [[12, 0], [13, 0]] },
-    { iso: 'TWN', id: 'taipei', name: '타이베이', country: '대만', region: 'asia', lat: 23.7, lon: 121.0, tz: 'Asia/Taipei', exch: 'TWSE', idx: 'TAIEX', cb: '대만 중앙은행', curr: 'TWD', open: [9, 0], close: [13, 30] },
-    { iso: 'SGP', id: 'singapore', name: '싱가포르', country: '싱가포르', region: 'asia', lat: 1.35, lon: 103.82, tz: 'Asia/Singapore', exch: 'SGX', idx: 'STI', cb: 'MAS', curr: 'SGD', open: [9, 0], close: [17, 0] },
-    { iso: 'AUS', id: 'sydney', name: '시드니', country: '호주', region: 'asia', lat: -25.2, lon: 133.7, tz: 'Australia/Sydney', exch: 'ASX', idx: 'ASX 200', cb: '호주중앙은행 (RBA)', curr: 'AUD', open: [10, 0], close: [16, 0] },
-    { iso: 'IND', id: 'mumbai', name: '뭄바이', country: '인도', region: 'asia', lat: 21.1, lon: 79.0, tz: 'Asia/Kolkata', exch: 'NSE', idx: 'NIFTY 50', cb: '인도중앙은행 (RBI)', curr: 'INR', open: [9, 15], close: [15, 30] },
-    { iso: 'DEU', id: 'frankfurt', name: '프랑크푸르트', country: '독일', region: 'europe', lat: 51.1, lon: 10.4, tz: 'Europe/Berlin', exch: 'Xetra / Eurex', idx: 'DAX 40', cb: '유럽중앙은행 (ECB)', curr: 'EUR', open: [9, 0], close: [17, 30] },
-    { iso: 'GBR', id: 'london', name: '런던', country: '영국', region: 'europe', lat: 54.5, lon: -2.5, tz: 'Europe/London', exch: 'LSE', idx: 'FTSE 100', cb: '영란은행 (BOE)', curr: 'GBP', open: [8, 0], close: [16, 30] },
-    { iso: 'FRA', id: 'paris', name: '파리', country: '프랑스', region: 'europe', lat: 46.6, lon: 2.2, tz: 'Europe/Paris', exch: 'Euronext', idx: 'CAC 40', cb: '유럽중앙은행 (ECB)', curr: 'EUR', open: [9, 0], close: [17, 30] },
-    { iso: 'CHE', id: 'zurich', name: '취리히', country: '스위스', region: 'europe', lat: 46.8, lon: 8.2, tz: 'Europe/Zurich', exch: 'SIX · BIS 인접', idx: 'SMI', cb: '스위스국립은행 (SNB)', curr: 'CHF', open: [9, 0], close: [17, 30] },
-    { iso: 'CAN', id: 'toronto', name: '토론토', country: '캐나다', region: 'americas', lat: 56.1, lon: -106.3, tz: 'America/Toronto', exch: 'TSX', idx: 'TSX', cb: '캐나다은행 (BoC)', curr: 'CAD', open: [9, 30], close: [16, 0] },
-    { iso: 'BRA', id: 'saopaulo', name: '상파울루', country: '브라질', region: 'americas', lat: -14.2, lon: -51.9, tz: 'America/Sao_Paulo', exch: 'B3', idx: 'Bovespa', cb: '브라질중앙은행 (BCB)', curr: 'BRL', open: [10, 0], close: [17, 0] },
-    { iso: 'MEX', id: 'mexico', name: '멕시코시티', country: '멕시코', region: 'americas', lat: 23.6, lon: -102.5, tz: 'America/Mexico_City', exch: 'BMV', idx: 'IPC', cb: '멕시코은행 (Banxico)', curr: 'MXN', open: [8, 30], close: [15, 0] }
-  ];
+  const I18N = {
+    ko: {
+      title: '글로벌 금융 3D 지구본',
+      tf: { r1d: '일간 1D', r1w: '주간 1W', r1m: '월간 1M', r1y: '연간 1Y' },
+      regions: { all: '전체', top: '상승순', asia: '아시아', europe: '유럽', americas: '미주', mea: '중동·아프리카' },
+      toggles: { labels: '지수 라벨', spin: '자동 회전', arcs: '자본 아크', daynight: '주야간' },
+      hint: '드래그 회전 · 휠 확대 · 국가/라벨 클릭 시 상세 지수 & 금리 확인',
+      baro: '글로벌 24시간 실시간 바로미터',
+      links: '연계 분석 도구 바로 열기',
+      lnkTerm: 'OPEN TERMINAL 열기 →',
+      lnkDesk: '글로벌 라이브 데스크 →',
+      lnkLev: '실제 지수 레버리지 백테스트 →',
+      st: { open: '개장 중', night: '야간 파생', lunch: '점심 휴장', closed: '마감' },
+      kv: { rate: '중앙은행 기준금리 (BIS)', fx: '실시간 환율', gdp: 'GDP 성장률 (WB)', cpi: 'CPI 물가 (WB)', cb: '중앙은행', local: '현지', asof: '기준', base: '기축통화', loading: '조회 중' }
+    },
+    en: {
+      title: 'Global Finance 3D Globe',
+      tf: { r1d: '1D', r1w: '1W', r1m: '1M', r1y: '1Y' },
+      regions: { all: 'All', top: 'Top', asia: 'Asia', europe: 'Europe', americas: 'Americas', mea: 'MEA' },
+      toggles: { labels: 'Labels', spin: 'Auto Spin', arcs: 'Flows', daynight: 'Day/Night' },
+      hint: 'Drag to rotate · Scroll to zoom · Click any market for returns & policy rate',
+      baro: '24/7 Global Live Barometer',
+      links: 'Integrated Analytics Tools',
+      lnkTerm: 'Open OPEN TERMINAL →',
+      lnkDesk: 'Global Live Market Desk →',
+      lnkLev: 'Real-Index Leverage Backtest →',
+      st: { open: 'OPEN', night: 'NIGHT', lunch: 'LUNCH', closed: 'CLOSED' },
+      kv: { rate: 'Policy Rate (BIS)', fx: 'Live FX Rate', gdp: 'GDP Growth (WB)', cpi: 'CPI Inflation (WB)', cb: 'Central Bank', local: 'Local', asof: 'As of', base: 'Reserve Currency', loading: 'Loading' }
+    },
+    zh: {
+      title: '全球金融 3D 地球仪',
+      tf: { r1d: '日涨跌', r1w: '周涨跌', r1m: '月涨跌', r1y: '年涨跌' },
+      regions: { all: '全部', top: '涨幅榜', asia: '亚太', europe: '欧洲', americas: '美洲', mea: '中东非洲' },
+      toggles: { labels: '指数标签', spin: '自动旋转', arcs: '资金流', daynight: '昼夜阴影' },
+      hint: '拖动旋转 · 滚轮缩放 · 点击国家查看实时指数与央行利率',
+      baro: '全球 24 小时实时风向标',
+      links: '联动分析工具',
+      lnkTerm: '打开 OPEN TERMINAL →',
+      lnkDesk: '全球实时行情台 →',
+      lnkLev: '真实指数杠杆回测 →',
+      st: { open: '交易中', night: '夜盘', lunch: '午间休市', closed: '休市' },
+      kv: { rate: '央行基准利率 (BIS)', fx: '实时汇率', gdp: 'GDP 增速 (WB)', cpi: 'CPI 通胀 (WB)', cb: '中央银行', local: '当地', asof: '截至', base: '储备货币', loading: '加载中' }
+    }
+  };
 
   const ARCS = [
     ['USA', 'GBR'], ['GBR', 'DEU'], ['DEU', 'JPN'], ['JPN', 'KOR'],
     ['KOR', 'HKG'], ['HKG', 'SGP'], ['SGP', 'AUS'], ['USA', 'KOR'],
-    ['USA', 'JPN'], ['SGP', 'IND'], ['USA', 'BRA'], ['GBR', 'CHE']
+    ['USA', 'JPN'], ['SGP', 'IND'], ['USA', 'BRA'], ['GBR', 'CHE'],
+    ['DEU', 'SAU'], ['GBR', 'ZAF']
   ];
 
+  // Priority hubs always shown as floating labels even when zoomed out
+  const PRIORITY_ISOS = new Set(['USA', 'KOR', 'JPN', 'CHN', 'HKG', 'IND', 'AUS', 'GBR', 'DEU', 'FRA', 'CHE', 'CAN', 'BRA', 'SAU', 'ZAF', 'SGP', 'TWN']);
   const TF_SCALE = { r1d: 2.5, r1w: 5, r1m: 10, r1y: 30 };
 
+  let savedLang = 'ko';
+  try { savedLang = localStorage.getItem('stocklab-lang') || 'ko'; } catch (e) {}
+  if (!I18N[savedLang]) savedLang = 'ko';
+
   const state = {
+    lang: savedLang,
     selectedIso: 'KOR',
     tf: 'r1d',
     region: 'all',
@@ -38,7 +72,7 @@
     autoSpin: true,
     showArcs: true,
     showDayNight: true,
-    rotLon: -126.97 * Math.PI / 180,
+    rotLon: -127.8 * Math.PI / 180,
     rotLat: 24 * Math.PI / 180,
     targetLon: null,
     targetLat: null,
@@ -48,54 +82,84 @@
     lastY: 0,
     worldCountries: [],
     markets: {},
+    hubList: [],
     fxRates: {},
     macro: {},
     projectedHubs: []
   };
 
+  const t = () => I18N[state.lang] || I18N.ko;
+  const countryName = (m) => m[state.lang] || m.ko || m.en || m.iso;
+
+  function applyStaticI18n() {
+    const tr = t();
+    document.getElementById('ui-title').textContent = tr.title;
+    document.getElementById('tf-1d').textContent = tr.tf.r1d;
+    document.getElementById('tf-1w').textContent = tr.tf.r1w;
+    document.getElementById('tf-1m').textContent = tr.tf.r1m;
+    document.getElementById('tf-1y').textContent = tr.tf.r1y;
+    document.getElementById('rf-all').textContent = `${tr.regions.all} ${state.hubList.length || 42}`;
+    document.getElementById('rf-top').textContent = tr.regions.top;
+    document.getElementById('rf-asia').textContent = tr.regions.asia;
+    document.getElementById('rf-europe').textContent = tr.regions.europe;
+    document.getElementById('rf-americas').textContent = tr.regions.americas;
+    document.getElementById('rf-mea').textContent = tr.regions.mea;
+    document.getElementById('toggle-labels').textContent = tr.toggles.labels;
+    document.getElementById('toggle-spin').textContent = tr.toggles.spin;
+    document.getElementById('toggle-arcs').textContent = tr.toggles.arcs;
+    document.getElementById('toggle-daynight').textContent = tr.toggles.daynight;
+    document.getElementById('ui-hint').textContent = tr.hint;
+    document.getElementById('ui-baro-title').textContent = tr.baro;
+    document.getElementById('ui-links-title').textContent = tr.links;
+    document.getElementById('lnk-term').textContent = tr.lnkTerm;
+    document.getElementById('lnk-desk').textContent = tr.lnkDesk;
+    document.getElementById('lnk-lev').textContent = tr.lnkLev;
+    document.querySelectorAll('#lang-switch .lg-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.lang === state.lang));
+  }
+
   function getHeatColor(val, tf) {
     if (val === null || val === undefined || !Number.isFinite(val)) {
-      return { fill: 'rgba(30, 58, 95, 0.72)', stroke: 'rgba(148, 163, 184, 0.35)' };
+      return { fill: 'rgba(28, 52, 84, 0.72)', stroke: 'rgba(148, 163, 184, 0.30)' };
     }
     const cap = TF_SCALE[tf] || 5;
     const norm = Math.max(-1, Math.min(1, val / cap));
     if (norm >= 0) {
-      const a = 0.32 + norm * 0.58;
+      const a = 0.34 + norm * 0.56;
       const g = Math.round(145 + norm * 65);
       const b = Math.round(115 - norm * 35);
-      return { fill: `rgba(16, ${g}, ${b}, ${a.toFixed(2)})`, stroke: 'rgba(110, 231, 183, 0.75)' };
-    } else {
-      const intensity = -norm;
-      const a = 0.32 + intensity * 0.58;
-      const r = Math.round(195 + intensity * 45);
-      const g = Math.round(75 - intensity * 40);
-      return { fill: `rgba(${r}, ${g}, 72, ${a.toFixed(2)})`, stroke: 'rgba(252, 165, 165, 0.75)' };
+      return { fill: `rgba(16, ${g}, ${b}, ${a.toFixed(2)})`, stroke: 'rgba(110, 231, 183, 0.78)' };
     }
+    const intensity = -norm;
+    const a = 0.34 + intensity * 0.56;
+    const r = Math.round(195 + intensity * 45);
+    const g = Math.round(75 - intensity * 40);
+    return { fill: `rgba(${r}, ${g}, 72, ${a.toFixed(2)})`, stroke: 'rgba(252, 165, 165, 0.78)' };
   }
 
   function getHubStatus(hub, now) {
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: hub.tz, weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
-    }).formatToParts(now);
-    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-    const wk = map.weekday;
-    const mins = Number(map.hour) * 60 + Number(map.minute);
-    const isWeekend = wk === 'Sat' || wk === 'Sun';
-    const toM = ([h, m]) => h * 60 + m;
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: hub.tz, weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(now);
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      const wk = map.weekday;
+      const mins = Number(map.hour) * 60 + Number(map.minute);
+      const isWeekend = wk === 'Sat' || wk === 'Sun';
+      const toM = ([h, m]) => h * 60 + m;
 
-    let code = 'closed', label = '마감';
-    if (!isWeekend) {
-      if (mins >= toM(hub.open) && mins < toM(hub.close)) {
-        if (hub.lunch && mins >= toM(hub.lunch[0]) && mins < toM(hub.lunch[1])) {
-          code = 'lunch'; label = '점심 휴장';
-        } else {
-          code = 'open'; label = '개장 중';
+      let code = 'closed';
+      if (!isWeekend && hub.open && hub.close) {
+        if (mins >= toM(hub.open) && mins < toM(hub.close)) {
+          if (hub.lunch && mins >= toM(hub.lunch[0]) && mins < toM(hub.lunch[1])) code = 'lunch';
+          else code = 'open';
+        } else if (hub.night && (mins >= toM(hub.night[0]) || mins < toM(hub.night[1]))) {
+          code = 'night';
         }
-      } else if (hub.night && (mins >= toM(hub.night[0]) || mins < toM(hub.night[1]))) {
-        code = 'night'; label = '야간 파생';
       }
+      return { code, label: t().st[code], localTime: `${map.hour}:${map.minute}`, weekday: wk };
+    } catch {
+      return { code: 'closed', label: t().st.closed, localTime: '--:--', weekday: '' };
     }
-    return { code, label, localTime: `${map.hour}:${map.minute}`, weekday: wk };
   }
 
   function flyToHub(hub) {
@@ -115,30 +179,25 @@
 
   function renderHubList() {
     const now = new Date();
-    let list = HUBS.filter((h) => {
+    let list = state.hubList.filter((h) => {
       if (state.region === 'all' || state.region === 'top') return true;
       return h.region === state.region;
     });
     if (state.region === 'top') {
-      list = [...list].sort((a, b) => {
-        const va = state.markets[a.iso]?.[state.tf] ?? -999;
-        const vb = state.markets[b.iso]?.[state.tf] ?? -999;
-        return vb - va;
-      });
+      list = [...list].sort((a, b) => (b[state.tf] ?? -999) - (a[state.tf] ?? -999));
     }
 
     const wrap = document.getElementById('hub-list');
     wrap.innerHTML = list.map((h) => {
-      const m = state.markets[h.iso] || {};
-      const val = m[state.tf];
+      const val = h[state.tf];
       const st = getHubStatus(h, now);
       const active = h.iso === state.selectedIso ? 'is-active' : '';
       const retCls = val > 0 ? 'c-good' : val < 0 ? 'c-bad' : '';
       return `
         <button type="button" class="hub-item ${active}" data-iso="${h.iso}">
           <div>
-            <strong>${h.country} · ${h.idx}</strong>
-            <small class="mono">${m.price ? m.price.toLocaleString('ko-KR') : st.localTime} · ${st.label}</small>
+            <strong>${countryName(h)} · ${h.label}</strong>
+            <small class="mono">${h.price ? h.price.toLocaleString('en-US') : st.localTime} · ${st.label}</small>
           </div>
           <span class="mono ${retCls}" style="font-size:12.5px; font-weight:800;">${fmtRet(val)}</span>
         </button>
@@ -147,27 +206,28 @@
 
     wrap.querySelectorAll('.hub-item').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const hub = HUBS.find((x) => x.iso === btn.dataset.iso);
+        const hub = state.markets[btn.dataset.iso];
         if (hub) flyToHub(hub);
       });
     });
   }
 
   function renderDetail() {
-    const hub = HUBS.find((h) => h.iso === state.selectedIso) || HUBS[0];
-    const m = state.markets[hub.iso] || {};
+    const hub = state.markets[state.selectedIso] || state.hubList[0];
+    if (!hub) return;
+    const tr = t();
     const st = getHubStatus(hub, new Date());
     const fxVal = hub.curr === 'USD'
-      ? '1.0000 (기축)'
-      : (state.fxRates[hub.curr] ? `${Number(state.fxRates[hub.curr]).toLocaleString('ko-KR', { maximumFractionDigits: 2 })} ${hub.curr}/$` : '조회 중');
+      ? `1.0000 (${tr.kv.base})`
+      : (state.fxRates[hub.curr] ? `${Number(state.fxRates[hub.curr]).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${hub.curr}/$` : tr.kv.loading);
     const wb = state.macro[hub.iso] || {};
-    const gdpStr = wb.gdp != null ? `${wb.gdp >= 0 ? '+' : ''}${Number(wb.gdp).toFixed(2)}%` : '조회 중';
-    const cpiStr = wb.cpi != null ? `${Number(wb.cpi).toFixed(2)}%` : '조회 중';
-    const polStr = m.policyRate != null ? `${m.policyRate.toFixed(2)}%` : '-';
+    const gdpStr = wb.gdp != null ? `${wb.gdp >= 0 ? '+' : ''}${Number(wb.gdp).toFixed(2)}%` : tr.kv.loading;
+    const cpiStr = wb.cpi != null ? `${Number(wb.cpi).toFixed(2)}%` : tr.kv.loading;
+    const polStr = hub.policyRate != null ? `${hub.policyRate.toFixed(2)}%` : '-';
 
     const tfDefs = [['r1d', '1D'], ['r1w', '1W'], ['r1m', '1M'], ['r1y', '1Y']];
     const retGrid = tfDefs.map(([k, lbl]) => {
-      const v = m[k];
+      const v = hub[k];
       const cls = v > 0 ? 'c-good' : v < 0 ? 'c-bad' : '';
       const cur = state.tf === k ? 'is-cur' : '';
       return `<div class="ret-pill ${cur}"><span>${lbl}</span><strong class="mono ${cls}">${fmtRet(v)}</strong></div>`;
@@ -176,64 +236,41 @@
     document.getElementById('hub-detail-card').innerHTML = `
       <div class="detail-city-head">
         <div>
-          <span class="rail-kicker mono">${hub.exch} · ${m.symbol || hub.idx}</span>
-          <h2>${hub.country} (${hub.name})</h2>
+          <span class="rail-kicker mono">${hub.exch} · ${hub.symbol}</span>
+          <h2>${countryName(hub)}</h2>
         </div>
         <span class="st-dot ${st.code}">${st.label}</span>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
-        <strong class="mono" style="font-size:22px; color:var(--accent);">${m.price ? m.price.toLocaleString('ko-KR') : '--'}</strong>
-        <span class="mono" style="font-size:11px; color:var(--text-muted);">${hub.idx} · 기준 ${m.asOf || '-'}</span>
+        <strong class="mono" style="font-size:22px; color:var(--accent);">${hub.price ? hub.price.toLocaleString('en-US') : '--'}</strong>
+        <span class="mono" style="font-size:11px; color:var(--text-muted);">${hub.label} · ${tr.kv.asof} ${hub.asOf || '-'}</span>
       </div>
       <div class="ret-4grid">${retGrid}</div>
       <div class="detail-meta-grid">
-        <div class="detail-kv"><span>중앙은행 기준금리 (BIS)</span><strong class="mono c-accent">${polStr}</strong></div>
-        <div class="detail-kv"><span>실시간 환율 (${hub.curr})</span><strong class="mono">${fxVal}</strong></div>
-        <div class="detail-kv"><span>GDP 성장률 (WB)</span><strong class="mono">${gdpStr}</strong></div>
-        <div class="detail-kv"><span>CPI 물가 (WB)</span><strong class="mono">${cpiStr}</strong></div>
+        <div class="detail-kv"><span>${tr.kv.rate}</span><strong class="mono c-accent">${polStr}</strong></div>
+        <div class="detail-kv"><span>${tr.kv.fx} (${hub.curr})</span><strong class="mono">${fxVal}</strong></div>
+        <div class="detail-kv"><span>${tr.kv.gdp}</span><strong class="mono">${gdpStr}</strong></div>
+        <div class="detail-kv"><span>${tr.kv.cpi}</span><strong class="mono">${cpiStr}</strong></div>
       </div>
-      <div style="font-size:12px; color:var(--text-muted);">중앙은행: <strong>${hub.cb}</strong> · 현지 ${st.localTime} (${st.weekday})</div>
+      <div style="font-size:12px; color:var(--text-muted);">${tr.kv.cb}: <strong>${hub.cb}</strong> · ${tr.kv.local} ${st.localTime} (${st.weekday})</div>
     `;
   }
 
-  // Load Local Real World GeoJSON + Live Yahoo/BIS Market Snapshot + Live Browser APIs
-  async function loadAllData() {
+  async function loadLiveFeeds() {
     try {
-      const [geoRes, mktRes] = await Promise.all([
-        fetch('./world-110m.json'),
-        fetch('./market-data.json')
-      ]);
-      if (geoRes.ok) {
-        const gj = await geoRes.json();
-        state.worldCountries = gj.countries || [];
-      }
-      if (mktRes.ok) {
-        const md = await mktRes.json();
-        state.markets = md.countries || {};
-        if (md.updatedDate) {
-          document.getElementById('data-asof').textContent = `YAHOO · BIS · 기준 ${md.updatedDate}`;
-        }
-        renderHubList();
-        renderDetail();
-      }
-    } catch (e) {}
-
-    // Live ECB FX
-    try {
-      const r = await fetch('https://api.frankfurter.app/latest?from=USD&to=KRW,JPY,EUR,GBP,CNY,AUD,CHF,SGD,HKD,INR,CAD,BRL,MXN');
+      const r = await fetch('https://api.frankfurter.app/latest?from=USD&to=KRW,JPY,EUR,GBP,CNY,AUD,CHF,SGD,HKD,INR,CAD,BRL,MXN,NZD,IDR,MYR,THB,PHP,SEK,NOK,DKK,PLN,TRY,ILS,ZAR');
       if (r.ok) {
         const d = await r.json();
         if (d.rates) {
           state.fxRates = d.rates;
-          document.getElementById('g-krw').textContent = `${Number(d.rates.KRW).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}원`;
-          document.getElementById('g-jpy').textContent = `${Number(d.rates.JPY).toFixed(2)}엔`;
+          document.getElementById('g-krw').textContent = `${Number(d.rates.KRW).toLocaleString('en-US', { maximumFractionDigits: 1 })}`;
+          document.getElementById('g-jpy').textContent = `${Number(d.rates.JPY).toFixed(2)}`;
           document.getElementById('g-eur').textContent = (1 / Number(d.rates.EUR)).toFixed(4);
           renderDetail();
         }
       }
     } catch (e) {}
 
-    // Live Bybit 24h
     const pairs = [['EWYUSDT', 'g-ewy', 2], ['BTCUSDT', 'g-btc', 0], ['PAXGUSDT', 'g-gold', 1]];
     await Promise.all(pairs.map(async ([sym, id, dec]) => {
       try {
@@ -249,13 +286,39 @@
         el.style.color = pct >= 0 ? 'var(--good)' : 'var(--bad)';
       } catch (e) {}
     }));
+  }
 
-    // Live World Bank Macro
+  async function loadAllData() {
     try {
-      const isos = 'KOR;JPN;HKG;CHN;SGP;AUS;IND;DEU;GBR;FRA;CHE;USA;CAN;BRA;MEX';
+      const [geoRes, mktRes] = await Promise.all([
+        fetch('./world-110m.json'),
+        fetch('./market-data.json')
+      ]);
+      if (geoRes.ok) {
+        const gj = await geoRes.json();
+        state.worldCountries = gj.countries || [];
+      }
+      if (mktRes.ok) {
+        const md = await mktRes.json();
+        state.markets = md.countries || {};
+        state.hubList = Object.values(state.markets);
+        if (md.updatedDate) {
+          document.getElementById('data-asof').textContent = `YAHOO · BIS · ${md.okCount}/${md.totalCount} · ${md.updatedDate}`;
+        }
+        applyStaticI18n();
+        renderHubList();
+        renderDetail();
+      }
+    } catch (e) {}
+
+    await loadLiveFeeds();
+
+    // Live World Bank Macro for all tracked countries
+    try {
+      const isos = state.hubList.map((h) => h.iso).filter((c) => c !== 'TWN').join(';');
       const [gRes, cRes] = await Promise.all([
-        fetch(`https://api.worldbank.org/v2/country/${isos}/indicator/NY.GDP.MKTP.KD.ZG?format=json&mrv=1`),
-        fetch(`https://api.worldbank.org/v2/country/${isos}/indicator/FP.CPI.TOTL.ZG?format=json&mrv=1`)
+        fetch(`https://api.worldbank.org/v2/country/${isos}/indicator/NY.GDP.MKTP.KD.ZG?format=json&mrv=1&per_page=100`),
+        fetch(`https://api.worldbank.org/v2/country/${isos}/indicator/FP.CPI.TOTL.ZG?format=json&mrv=1&per_page=100`)
       ]);
       if (gRes.ok && cRes.ok) {
         const [, gRows] = await gRes.json();
@@ -337,7 +400,7 @@
 
     ctx.clearRect(0, 0, w, h);
 
-    // Earth Atmospheric Halo
+    // Atmosphere
     const glow = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.18);
     glow.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
     glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
@@ -346,7 +409,7 @@
     ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2);
     ctx.fill();
 
-    // Realistic Deep Ocean Sphere
+    // Ocean
     const ocean = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.28, R * 0.08, cx, cy, R);
     ocean.addColorStop(0, '#133763');
     ocean.addColorStop(0.55, '#0b2242');
@@ -361,7 +424,7 @@
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.clip();
 
-    // Subtle Graticule
+    // Graticule
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';
     ctx.lineWidth = 0.7;
     for (let lat = -60; lat <= 60; lat += 30) {
@@ -385,7 +448,7 @@
       ctx.stroke();
     }
 
-    // Real 176-Country Choropleth Polygons (Natural Earth 110m)
+    // 176 Real Country Polygons (42 colored with live heatmap!)
     for (let cIdx = 0; cIdx < state.worldCountries.length; cIdx++) {
       const c = state.worldCountries[cIdx];
       const m = state.markets[c.iso];
@@ -395,7 +458,7 @@
 
       ctx.fillStyle = style.fill;
       ctx.strokeStyle = isSel ? '#f59e0b' : style.stroke;
-      ctx.lineWidth = isSel ? 1.8 : 0.75;
+      ctx.lineWidth = isSel ? 1.8 : 0.7;
 
       for (let pIdx = 0; pIdx < c.polys.length; pIdx++) {
         const ring = c.polys[pIdx];
@@ -415,13 +478,13 @@
       }
     }
 
-    // Day/Night Solar Terminator
+    // Day/Night Terminator
     if (state.showDayNight) {
       const sun = getSunVector(new Date());
       const shadeGrad = ctx.createRadialGradient(cx + sun.x * R * 0.75, cy - sun.y * R * 0.75, R * 0.25, cx, cy, R * 1.12);
       shadeGrad.addColorStop(0, 'rgba(255, 250, 230, 0.08)');
       shadeGrad.addColorStop(0.6, 'rgba(0, 0, 0, 0)');
-      shadeGrad.addColorStop(1, 'rgba(2, 6, 15, 0.46)');
+      shadeGrad.addColorStop(1, 'rgba(2, 6, 15, 0.44)');
       ctx.fillStyle = shadeGrad;
       ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     }
@@ -429,24 +492,24 @@
     // Capital Flow Arcs
     if (state.showArcs) {
       ARCS.forEach(([isoA, isoB], idx) => {
-        const a = HUBS.find((h) => h.iso === isoA);
-        const b = HUBS.find((h) => h.iso === isoB);
+        const a = state.markets[isoA];
+        const b = state.markets[isoB];
         if (!a || !b) return;
         const pA = project(a.lat, a.lon, cx, cy, R);
         const pB = project(b.lat, b.lon, cx, cy, R);
         if (!pA.visible && !pB.visible) return;
         const pM = project((a.lat + b.lat) / 2, (a.lon + b.lon) / 2, cx, cy, R * 1.14);
 
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.28)';
-        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.25)';
+        ctx.lineWidth = 1.05;
         ctx.beginPath();
         ctx.moveTo(pA.x, pA.y);
         ctx.quadraticCurveTo(pM.x, pM.y, pB.x, pB.y);
         ctx.stroke();
 
-        const t = (pulseT * 0.22 + idx * 0.17) % 1;
-        const px = (1 - t) * (1 - t) * pA.x + 2 * (1 - t) * t * pM.x + t * t * pB.x;
-        const py = (1 - t) * (1 - t) * pA.y + 2 * (1 - t) * t * pM.y + t * t * pB.y;
+        const u = (pulseT * 0.22 + idx * 0.17) % 1;
+        const px = (1 - u) * (1 - u) * pA.x + 2 * (1 - u) * u * pM.x + u * u * pB.x;
+        const py = (1 - u) * (1 - u) * pA.y + 2 * (1 - u) * u * pM.y + u * u * pB.y;
         ctx.fillStyle = '#7dd3fc';
         ctx.beginPath();
         ctx.arc(px, py, 2, 0, Math.PI * 2);
@@ -456,20 +519,26 @@
 
     ctx.restore();
 
-    // Rim highlight
     ctx.strokeStyle = 'rgba(125, 211, 252, 0.42)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Floating Country Index Badges above each visible country
+    // Floating Country Index Badges (collision-avoided + zoom-responsive)
     state.projectedHubs = [];
-    HUBS.forEach((hub) => {
+    const placedBoxes = [];
+
+    const orderedHubs = [...state.hubList].sort((a, b) => {
+      if (a.iso === state.selectedIso) return -1;
+      if (b.iso === state.selectedIso) return 1;
+      return (PRIORITY_ISOS.has(b.iso) ? 1 : 0) - (PRIORITY_ISOS.has(a.iso) ? 1 : 0);
+    });
+
+    orderedHubs.forEach((hub) => {
       const p = project(hub.lat, hub.lon, cx, cy, R);
       if (!p.visible || p.z < 0.12) return;
-      const m = state.markets[hub.iso] || {};
-      const val = m[state.tf];
+      const val = hub[state.tf];
       const isSel = hub.iso === state.selectedIso;
       const dotCol = isSel ? '#f59e0b' : (val > 0 ? '#34d399' : val < 0 ? '#f87171' : '#94a3b8');
 
@@ -477,30 +546,35 @@
 
       ctx.fillStyle = dotCol;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, isSel ? 5 : 3.6, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, isSel ? 4.8 : 3.2, 0, Math.PI * 2);
       ctx.fill();
 
-      if (state.showLabels) {
-        const retText = val != null ? `${val >= 0 ? '+' : ''}${val.toFixed(1)}%` : '';
-        const text = `${hub.idx} ${retText}`.trim();
-        ctx.font = `${isSel ? '700 11px' : '600 10.5px'} ui-monospace, Menlo, sans-serif`;
-        const tw = ctx.measureText(text).width;
-        const bx = p.x - tw / 2 - 6;
-        const by = p.y - 24;
-        const bw = tw + 12;
-        const bh = 18;
+      if (!state.showLabels) return;
+      if (!isSel && !PRIORITY_ISOS.has(hub.iso) && state.zoom < 1.18) return;
 
-        ctx.fillStyle = isSel ? 'rgba(245, 158, 11, 0.92)' : 'rgba(9, 13, 18, 0.82)';
-        ctx.strokeStyle = isSel ? '#fef3c7' : dotCol;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.roundRect(bx, by, bw, bh, 6);
-        ctx.fill();
-        ctx.stroke();
+      const retText = val != null ? `${val >= 0 ? '+' : ''}${val.toFixed(1)}%` : '';
+      const text = `${hub.label} ${retText}`.trim();
+      ctx.font = `${isSel ? '700 11px' : '600 10px'} ui-monospace, Menlo, sans-serif`;
+      const tw = ctx.measureText(text).width;
+      const bx = p.x - tw / 2 - 5;
+      const by = p.y - 23;
+      const bw = tw + 10;
+      const bh = 17;
 
-        ctx.fillStyle = isSel ? '#090d12' : (val > 0 ? '#6ee7b7' : val < 0 ? '#fca5a5' : '#e2e8f0');
-        ctx.fillText(text, bx + 6, by + 12.5);
-      }
+      const overlaps = !isSel && placedBoxes.some((b) => !(bx + bw < b.x || bx > b.x + b.w || by + bh < b.y || by > b.y + b.h));
+      if (overlaps) return;
+      placedBoxes.push({ x: bx - 2, y: by - 2, w: bw + 4, h: bh + 4 });
+
+      ctx.fillStyle = isSel ? 'rgba(245, 158, 11, 0.94)' : 'rgba(9, 13, 18, 0.82)';
+      ctx.strokeStyle = isSel ? '#fef3c7' : dotCol;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = isSel ? '#090d12' : (val > 0 ? '#6ee7b7' : val < 0 ? '#fca5a5' : '#e2e8f0');
+      ctx.fillText(text, bx + 5, by + 12);
     });
 
     requestAnimationFrame(drawFrame);
@@ -534,9 +608,9 @@
       const rect = canvas.getBoundingClientRect();
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
-      let hit = null, bestD = 28;
+      let hit = null, bestD = 26;
       state.projectedHubs.forEach((ph) => {
-        const d = Math.min(Math.hypot(ph.x - mx, ph.y - my), Math.hypot(ph.x - mx, (ph.y - 15) - my));
+        const d = Math.min(Math.hypot(ph.x - mx, ph.y - my), Math.hypot(ph.x - mx, (ph.y - 14) - my));
         if (d < bestD) { bestD = d; hit = ph.hub; }
       });
       if (hit) flyToHub(hit);
@@ -545,10 +619,21 @@
 
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
-    state.zoom = Math.max(0.75, Math.min(1.75, state.zoom - e.deltaY * 0.0008));
+    state.zoom = Math.max(0.75, Math.min(2.1, state.zoom - e.deltaY * 0.0008));
   }, { passive: false });
 
-  // Timeframe Switcher (1D / 1W / 1M / 1Y)
+  // Language Switcher (KO / EN / ZH)
+  document.querySelectorAll('#lang-switch .lg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.lang = btn.dataset.lang;
+      try { localStorage.setItem('stocklab-lang', state.lang); } catch (e) {}
+      applyStaticI18n();
+      renderHubList();
+      renderDetail();
+    });
+  });
+
+  // Timeframe Switcher
   document.querySelectorAll('#tf-bar .tf-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.tf = btn.dataset.tf;
@@ -562,22 +647,11 @@
   });
 
   // Toggles & Filters
-  document.getElementById('toggle-labels').addEventListener('click', (e) => {
-    state.showLabels = !state.showLabels;
-    e.currentTarget.classList.toggle('is-on', state.showLabels);
-  });
-  document.getElementById('toggle-spin').addEventListener('click', (e) => {
-    state.autoSpin = !state.autoSpin;
-    e.currentTarget.classList.toggle('is-on', state.autoSpin);
-  });
-  document.getElementById('toggle-arcs').addEventListener('click', (e) => {
-    state.showArcs = !state.showArcs;
-    e.currentTarget.classList.toggle('is-on', state.showArcs);
-  });
-  document.getElementById('toggle-daynight').addEventListener('click', (e) => {
-    state.showDayNight = !state.showDayNight;
-    e.currentTarget.classList.toggle('is-on', state.showDayNight);
-  });
+  document.getElementById('toggle-labels').addEventListener('click', (e) => { state.showLabels = !state.showLabels; e.currentTarget.classList.toggle('is-on', state.showLabels); });
+  document.getElementById('toggle-spin').addEventListener('click', (e) => { state.autoSpin = !state.autoSpin; e.currentTarget.classList.toggle('is-on', state.autoSpin); });
+  document.getElementById('toggle-arcs').addEventListener('click', (e) => { state.showArcs = !state.showArcs; e.currentTarget.classList.toggle('is-on', state.showArcs); });
+  document.getElementById('toggle-daynight').addEventListener('click', (e) => { state.showDayNight = !state.showDayNight; e.currentTarget.classList.toggle('is-on', state.showDayNight); });
+  document.getElementById('btn-live-refresh').addEventListener('click', loadLiveFeeds);
 
   document.querySelectorAll('#region-filters .rf-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -594,10 +668,11 @@
     document.getElementById('stage-clock').textContent = `UTC ${utc} · KST ${kst}`;
   }
 
+  applyStaticI18n();
   tickClock();
   setInterval(tickClock, 1000);
-  renderHubList();
-  renderDetail();
+  setInterval(loadLiveFeeds, 60000);
+  setInterval(() => { renderHubList(); renderDetail(); }, 30000);
   loadAllData();
   requestAnimationFrame(drawFrame);
 })();

@@ -2,7 +2,8 @@ name: Daily Quant Pulse Update
 
 on:
   schedule:
-    # Every day at 22:30 UTC (07:30 KST)
+    # Every 3 hours on weekdays for fresh global market heatmap + daily 07:30 KST
+    - cron: '0 */3 * * 1-5'
     - cron: '30 22 * * *'
   workflow_dispatch:
 

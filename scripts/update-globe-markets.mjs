@@ -1,25 +1,65 @@
-// Fetches real Yahoo Finance 1D/1W/1M/1Y index returns & BIS official Central Bank Policy Rates
-// Outputs static apps/globe/market-data.json (run locally or via GitHub Actions)
+// Fetches real Yahoo Finance 1D/1W/1M/1Y index returns for 42 global markets & BIS Central Bank Policy Rates
+// Outputs static apps/globe/market-data.json
 import { writeFileSync } from 'node:fs';
 
 const INDICES = [
-  { iso: 'KOR', city: '서울', country: '대한민국', symbol: '^KS11', label: 'KOSPI', bis: 'KR', lat: 37.56, lon: 126.97 },
-  { iso: 'USA', city: '뉴욕', country: '미국', symbol: '^GSPC', label: 'S&P 500', bis: 'US', lat: 39.8, lon: -98.5 },
-  { iso: 'JPN', city: '도쿄', country: '일본', symbol: '^N225', label: 'Nikkei 225', bis: 'JP', lat: 36.2, lon: 138.25 },
-  { iso: 'CHN', city: '상하이', country: '중국', symbol: '000001.SS', label: 'SSE', bis: 'CN', lat: 35.8, lon: 104.1 },
-  { iso: 'HKG', city: '홍콩', country: '홍콩', symbol: '^HSI', label: 'Hang Seng', bis: 'HK', lat: 22.28, lon: 114.16 },
-  { iso: 'TWN', city: '타이베이', country: '대만', symbol: '^TWII', label: 'TAIEX', bis: 'TW', lat: 23.7, lon: 121.0 },
-  { iso: 'SGP', city: '싱가포르', country: '싱가포르', symbol: '^STI', label: 'STI', bis: 'SG', lat: 1.35, lon: 103.82 },
-  { iso: 'AUS', city: '시드니', country: '호주', symbol: '^AXJO', label: 'ASX 200', bis: 'AU', lat: -25.2, lon: 133.7 },
-  { iso: 'IND', city: '뭄바이', country: '인도', symbol: '^NSEI', label: 'NIFTY 50', bis: 'IN', lat: 21.1, lon: 79.0 },
-  { iso: 'DEU', city: '프랑크푸르트', country: '독일', symbol: '^GDAXI', label: 'DAX 40', bis: 'XM', lat: 51.1, lon: 10.4 },
-  { iso: 'GBR', city: '런던', country: '영국', symbol: '^FTSE', label: 'FTSE 100', bis: 'GB', lat: 54.5, lon: -2.5 },
-  { iso: 'FRA', city: '파리', country: '프랑스', symbol: '^FCHI', label: 'CAC 40', bis: 'XM', lat: 46.6, lon: 2.2 },
-  { iso: 'CHE', city: '취리히', country: '스위스', symbol: '^SSMI', label: 'SMI', bis: 'CH', lat: 46.8, lon: 8.2 },
-  { iso: 'CAN', city: '토론토', country: '캐나다', symbol: '^GSPTSE', label: 'TSX', bis: 'CA', lat: 56.1, lon: -106.3 },
-  { iso: 'BRA', city: '상파울루', country: '브라질', symbol: '^BVSP', label: 'Bovespa', bis: 'BR', lat: -14.2, lon: -51.9 },
-  { iso: 'MEX', city: '멕시코시티', country: '멕시코', symbol: '^MXX', label: 'IPC', bis: 'MX', lat: 23.6, lon: -102.5 }
+  // Asia-Pacific (14)
+  { iso: 'KOR', ko: '대한민국', en: 'South Korea', zh: '韩国', region: 'asia', symbol: '^KS11', label: 'KOSPI', exch: 'KRX', cb: 'BOK', bis: 'KR', curr: 'KRW', tz: 'Asia/Seoul', lat: 36.5, lon: 127.8, open: [9,0], close: [15,30], night: [[18,0],[5,0]] },
+  { iso: 'JPN', ko: '일본', en: 'Japan', zh: '日本', region: 'asia', symbol: '^N225', label: 'Nikkei 225', exch: 'JPX', cb: 'BOJ', bis: 'JP', curr: 'JPY', tz: 'Asia/Tokyo', lat: 36.2, lon: 138.25, open: [9,0], close: [15,30], lunch: [[11,30],[12,30]] },
+  { iso: 'CHN', ko: '중국', en: 'China', zh: '中国', region: 'asia', symbol: '000001.SS', label: 'SSE', exch: 'SSE', cb: 'PBoC', bis: 'CN', curr: 'CNY', tz: 'Asia/Shanghai', lat: 35.8, lon: 104.1, open: [9,30], close: [15,0], lunch: [[11,30],[13,0]] },
+  { iso: 'HKG', ko: '홍콩', en: 'Hong Kong', zh: '中国香港', region: 'asia', symbol: '^HSI', label: 'Hang Seng', exch: 'HKEX', cb: 'HKMA', bis: 'HK', curr: 'HKD', tz: 'Asia/Hong_Kong', lat: 22.28, lon: 114.16, open: [9,30], close: [16,0], lunch: [[12,0],[13,0]] },
+  { iso: 'TWN', ko: '대만', en: 'Taiwan', zh: '中国台湾', region: 'asia', symbol: '^TWII', label: 'TAIEX', exch: 'TWSE', cb: 'CBC', bis: 'TW', curr: 'TWD', tz: 'Asia/Taipei', lat: 23.7, lon: 121.0, open: [9,0], close: [13,30] },
+  { iso: 'SGP', ko: '싱가포르', en: 'Singapore', zh: '新加坡', region: 'asia', symbol: '^STI', label: 'STI', exch: 'SGX', cb: 'MAS', bis: 'SG', curr: 'SGD', tz: 'Asia/Singapore', lat: 1.35, lon: 103.82, open: [9,0], close: [17,0] },
+  { iso: 'AUS', ko: '호주', en: 'Australia', zh: '澳大利亚', region: 'asia', symbol: '^AXJO', label: 'ASX 200', exch: 'ASX', cb: 'RBA', bis: 'AU', curr: 'AUD', tz: 'Australia/Sydney', lat: -25.2, lon: 133.7, open: [10,0], close: [16,0] },
+  { iso: 'NZL', ko: '뉴질랜드', en: 'New Zealand', zh: '新西兰', region: 'asia', symbol: '^NZ50', label: 'NZX 50', exch: 'NZX', cb: 'RBNZ', bis: 'NZ', curr: 'NZD', tz: 'Pacific/Auckland', lat: -41.5, lon: 172.5, open: [10,0], close: [16,45] },
+  { iso: 'IND', ko: '인도', en: 'India', zh: '印度', region: 'asia', symbol: '^NSEI', label: 'NIFTY 50', exch: 'NSE', cb: 'RBI', bis: 'IN', curr: 'INR', tz: 'Asia/Kolkata', lat: 21.1, lon: 79.0, open: [9,15], close: [15,30] },
+  { iso: 'IDN', ko: '인도네시아', en: 'Indonesia', zh: '印度尼西亚', region: 'asia', symbol: '^JKSE', label: 'IDX', exch: 'IDX', cb: 'BI', bis: 'ID', curr: 'IDR', tz: 'Asia/Jakarta', lat: -2.5, lon: 118.0, open: [9,0], close: [16,0] },
+  { iso: 'MYS', ko: '말레이시아', en: 'Malaysia', zh: '马来西亚', region: 'asia', symbol: '^KLSE', label: 'KLCI', exch: 'Bursa', cb: 'BNM', bis: 'MY', curr: 'MYR', tz: 'Asia/Kuala_Lumpur', lat: 4.2, lon: 102.0, open: [9,0], close: [17,0] },
+  { iso: 'THA', ko: '태국', en: 'Thailand', zh: '泰国', region: 'asia', symbol: 'THD', label: 'MSCI TH', exch: 'SET', cb: 'BOT', bis: 'TH', curr: 'THB', tz: 'Asia/Bangkok', lat: 15.8, lon: 101.0, open: [10,0], close: [16,30] },
+  { iso: 'PHL', ko: '필리핀', en: 'Philippines', zh: '菲律宾', region: 'asia', symbol: 'EPHE', label: 'MSCI PH', exch: 'PSE', cb: 'BSP', bis: 'PH', curr: 'PHP', tz: 'Asia/Manila', lat: 12.8, lon: 121.8, open: [9,30], close: [15,0] },
+  { iso: 'VNM', ko: '베트남', en: 'Vietnam', zh: '越南', region: 'asia', symbol: 'VNM', label: 'Vietnam ETF', exch: 'HOSE', cb: 'SBV', bis: 'VN', curr: 'VND', tz: 'Asia/Ho_Chi_Minh', lat: 16.0, lon: 107.8, open: [9,0], close: [14,45] },
+
+  // Europe (15)
+  { iso: 'DEU', ko: '독일', en: 'Germany', zh: '德国', region: 'europe', symbol: '^GDAXI', label: 'DAX 40', exch: 'Xetra', cb: 'ECB', bis: 'XM', curr: 'EUR', tz: 'Europe/Berlin', lat: 51.1, lon: 10.4, open: [9,0], close: [17,30] },
+  { iso: 'GBR', ko: '영국', en: 'United Kingdom', zh: '英国', region: 'europe', symbol: '^FTSE', label: 'FTSE 100', exch: 'LSE', cb: 'BOE', bis: 'GB', curr: 'GBP', tz: 'Europe/London', lat: 54.5, lon: -2.5, open: [8,0], close: [16,30] },
+  { iso: 'FRA', ko: '프랑스', en: 'France', zh: '法国', region: 'europe', symbol: '^FCHI', label: 'CAC 40', exch: 'Euronext', cb: 'ECB', bis: 'XM', curr: 'EUR', tz: 'Europe/Paris', lat: 46.6, lon: 2.2, open: [9,0], close: [17,30] },
+  { iso: 'CHE', ko: '스위스', en: 'Switzerland', zh: '瑞士', region: 'europe', symbol: '^SSMI', label: 'SMI', exch: 'SIX', cb: 'SNB', bis: 'CH', curr: 'CHF', tz: 'Europe/Zurich', lat: 46.8, lon: 8.2, open: [9,0], close: [17,30] },
+  { iso: 'NLD', ko: '네덜란드', en: 'Netherlands', zh: '荷兰', region: 'europe', symbol: '^AEX', label: 'AEX', exch: 'Euronext', cb: 'ECB', bis: 'XM', curr: 'EUR', tz: 'Europe/Amsterdam', lat: 52.2, lon: 5.3, open: [9,0], close: [17,30] },
+  { iso: 'ESP', ko: '스페인', en: 'Spain', zh: '西班牙', region: 'europe', symbol: '^IBEX', label: 'IBEX 35', exch: 'BME', cb: 'ECB', bis: 'XM', curr: 'EUR', tz: 'Europe/Madrid', lat: 40.4, lon: -3.7, open: [9,0], close: [17,30] },
+  { iso: 'ITA', ko: '이탈리아', en: 'Italy', zh: '意大利', region: 'europe', symbol: 'FTSEMIB.MI', label: 'FTSE MIB', exch: 'Borsa IT', cb: 'ECB', bis: 'XM', curr: 'EUR', tz: 'Europe/Rome', lat: 42.8, lon: 12.6, open: [9,0], close: [17,30] },
+  { iso: 'SWE', ko: '스웨덴', en: 'Sweden', zh: '瑞典', region: 'europe', symbol: '^OMX', label: 'OMXS30', exch: 'Nasdaq STH', cb: 'Riksbank', bis: 'SE', curr: 'SEK', tz: 'Europe/Stockholm', lat: 62.0, lon: 15.0, open: [9,0], close: [17,30] },
+  { iso: 'NOR', ko: '노르웨이', en: 'Norway', zh: '挪威', region: 'europe', symbol: 'ENOR', label: 'MSCI NO', exch: 'Oslo Bors', cb: 'Norges Bank', bis: 'NO', curr: 'NOK', tz: 'Europe/Oslo', lat: 61.5, lon: 9.0, open: [9,0], close: [16,25] },
+  { iso: 'DNK', ko: '덴마크', en: 'Denmark', zh: '丹麦', region: 'europe', symbol: '^OMXC25', label: 'OMXC25', exch: 'Nasdaq CPH', cb: 'Danmarks NB', bis: 'DK', curr: 'DKK', tz: 'Europe/Copenhagen', lat: 56.0, lon: 10.0, open: [9,0], close: [17,0] },
+  { iso: 'POL', ko: '폴란드', en: 'Poland', zh: '波兰', region: 'europe', symbol: 'EPOL', label: 'MSCI PL', exch: 'GPW', cb: 'NBP', bis: 'PL', curr: 'PLN', tz: 'Europe/Warsaw', lat: 52.0, lon: 19.5, open: [9,0], close: [17,0] },
+  { iso: 'BEL', ko: '벨기에', en: 'Belgium', zh: '比利时', region: 'europe', symbol: '^BFX', label: 'BEL 20', exch: 'Euronext', cb: 'ECB', bis: 'XM', curr: 'EUR', tz: 'Europe/Brussels', lat: 50.8, lon: 4.4, open: [9,0], close: [17,30] },
+  { iso: 'AUT', ko: '오스트리아', en: 'Austria', zh: '奥地利', region: 'europe', symbol: '^ATX', label: 'ATX', exch: 'Wiener', cb: 'ECB', bis: 'XM', curr: 'EUR', tz: 'Europe/Vienna', lat: 47.5, lon: 14.5, open: [9,0], close: [17,30] },
+  { iso: 'IRL', ko: '아일랜드', en: 'Ireland', zh: '爱尔兰', region: 'europe', symbol: '^ISEQ', label: 'ISEQ', exch: 'Euronext', cb: 'ECB', bis: 'XM', curr: 'EUR', tz: 'Europe/Dublin', lat: 53.3, lon: -8.0, open: [8,0], close: [16,30] },
+  { iso: 'TUR', ko: '튀르키예', en: 'Turkey', zh: '土耳其', region: 'europe', symbol: 'XU100.IS', label: 'BIST 100', exch: 'Borsa IST', cb: 'CBRT', bis: 'TR', curr: 'TRY', tz: 'Europe/Istanbul', lat: 39.0, lon: 35.2, open: [10,0], close: [18,0] },
+
+  // Americas (7)
+  { iso: 'USA', ko: '미국', en: 'United States', zh: '美国', region: 'americas', symbol: '^GSPC', label: 'S&P 500', exch: 'NYSE · NASDAQ', cb: 'Fed', bis: 'US', curr: 'USD', tz: 'America/New_York', lat: 39.8, lon: -98.5, open: [9,30], close: [16,0] },
+  { iso: 'CAN', ko: '캐나다', en: 'Canada', zh: '加拿大', region: 'americas', symbol: '^GSPTSE', label: 'TSX', exch: 'TSX', cb: 'BoC', bis: 'CA', curr: 'CAD', tz: 'America/Toronto', lat: 56.1, lon: -106.3, open: [9,30], close: [16,0] },
+  { iso: 'BRA', ko: '브라질', en: 'Brazil', zh: '巴西', region: 'americas', symbol: '^BVSP', label: 'Bovespa', exch: 'B3', cb: 'BCB', bis: 'BR', curr: 'BRL', tz: 'America/Sao_Paulo', lat: -14.2, lon: -51.9, open: [10,0], close: [17,0] },
+  { iso: 'MEX', ko: '멕시코', en: 'Mexico', zh: '墨西哥', region: 'americas', symbol: '^MXX', label: 'IPC', exch: 'BMV', cb: 'Banxico', bis: 'MX', curr: 'MXN', tz: 'America/Mexico_City', lat: 23.6, lon: -102.5, open: [8,30], close: [15,0] },
+  { iso: 'ARG', ko: '아르헨티나', en: 'Argentina', zh: '阿根廷', region: 'americas', symbol: 'ARGT', label: 'MSCI AR', exch: 'BYMA', cb: 'BCRA', bis: 'AR', curr: 'ARS', tz: 'America/Argentina/Buenos_Aires', lat: -35.0, lon: -64.0, open: [11,0], close: [17,0] },
+  { iso: 'CHL', ko: '칠레', en: 'Chile', zh: '智利', region: 'americas', symbol: 'ECH', label: 'MSCI CL', exch: 'BCS', cb: 'BCCh', bis: 'CL', curr: 'CLP', tz: 'America/Santiago', lat: -33.4, lon: -70.6, open: [9,30], close: [16,0] },
+  { iso: 'COL', ko: '콜롬비아', en: 'Colombia', zh: '哥伦比亚', region: 'americas', symbol: 'ICOL', label: 'MSCI CO', exch: 'BVC', cb: 'BanRep', bis: 'CO', curr: 'COP', tz: 'America/Bogota', lat: 4.6, lon: -74.1, open: [9,30], close: [16,0] },
+
+  // Middle East & Africa (6)
+  { iso: 'SAU', ko: '사우디아라비아', en: 'Saudi Arabia', zh: '沙特阿拉伯', region: 'mea', symbol: 'KSA', label: 'MSCI SA', exch: 'Tadawul', cb: 'SAMA', bis: 'SA', curr: 'SAR', tz: 'Asia/Riyadh', lat: 24.0, lon: 45.0, open: [10,0], close: [15,0] },
+  { iso: 'ISR', ko: '이스라엘', en: 'Israel', zh: '以色列', region: 'mea', symbol: '^TA125.TA', label: 'TA-125', exch: 'TASE', cb: 'BOI', bis: 'IL', curr: 'ILS', tz: 'Asia/Jerusalem', lat: 31.5, lon: 34.8, open: [10,0], close: [17,25] },
+  { iso: 'ARE', ko: '아랍에미리트', en: 'UAE', zh: '阿联酋', region: 'mea', symbol: 'UAE', label: 'MSCI UAE', exch: 'ADX/DFM', cb: 'CBUAE', bis: 'AE', curr: 'AED', tz: 'Asia/Dubai', lat: 24.2, lon: 54.4, open: [10,0], close: [14,45] },
+  { iso: 'ZAF', ko: '남아프리카공화국', en: 'South Africa', zh: '南非', region: 'mea', symbol: 'EZA', label: 'MSCI ZA', exch: 'JSE', cb: 'SARB', bis: 'ZA', curr: 'ZAR', tz: 'Africa/Johannesburg', lat: -29.0, lon: 24.0, open: [9,0], close: [17,0] },
+  { iso: 'EGY', ko: '이집트', en: 'Egypt', zh: '埃及', region: 'mea', symbol: '^CASE30', label: 'EGX 30', exch: 'EGX', cb: 'CBE', bis: 'EG', curr: 'EGP', tz: 'Africa/Cairo', lat: 26.8, lon: 30.8, open: [10,0], close: [14,30] },
+  { iso: 'QAT', ko: '카타르', en: 'Qatar', zh: '卡塔尔', region: 'mea', symbol: 'QAT', label: 'MSCI QA', exch: 'QSE', cb: 'QCB', bis: 'QA', curr: 'QAR', tz: 'Asia/Qatar', lat: 25.3, lon: 51.2, open: [9,30], close: [13,15] }
 ];
+
+const FALLBACK_POLICY_RATES = {
+  US: 4.38, KR: 3.00, JP: 0.50, XM: 3.15, GB: 4.75, CH: 0.50, CN: 3.10, AU: 4.35, NZ: 4.25,
+  IN: 6.50, ID: 6.00, MY: 3.00, TH: 2.25, PH: 5.75, VN: 4.50, HK: 4.75, TW: 2.00, SG: 3.10,
+  SE: 2.50, NO: 4.50, DK: 2.85, PL: 5.75, TR: 47.50, CA: 3.25, BR: 12.25, MX: 10.00,
+  AR: 32.00, CL: 5.00, CO: 9.50, SA: 5.00, IL: 4.50, AE: 4.40, ZA: 7.75, EG: 27.25, QA: 4.60
+};
 
 async function fetchYahoo(symbol) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1y&interval=1d`;
@@ -34,16 +74,12 @@ async function fetchYahoo(symbol) {
   const timestamps = res?.timestamp || [];
   const clean = [];
   for (let i = 0; i < rawCloses.length; i++) {
-    if (Number.isFinite(rawCloses[i]) && rawCloses[i] > 0) {
-      clean.push({ ts: timestamps[i], c: rawCloses[i] });
-    }
+    if (Number.isFinite(rawCloses[i]) && rawCloses[i] > 0) clean.push({ ts: timestamps[i], c: rawCloses[i] });
   }
-  if (clean.length < 2) throw new Error('insufficient points');
-
+  if (clean.length < 2) throw new Error('insufficient');
   const last = clean[clean.length - 1];
-  const atBack = (tradingDays) => clean[Math.max(0, clean.length - 1 - tradingDays)].c;
+  const atBack = (n) => clean[Math.max(0, clean.length - 1 - n)].c;
   const pct = (prev) => Number((((last.c / prev) - 1) * 100).toFixed(2));
-
   return {
     price: Number(last.c.toFixed(2)),
     asOf: new Date(last.ts * 1000).toISOString().slice(0, 10),
@@ -57,21 +93,20 @@ async function fetchYahoo(symbol) {
 async function fetchBisPolicyRates() {
   const rates = {};
   try {
-    const url = 'https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.KR+US+JP+XM+GB+CH+CN+AU+IN+CA+BR+MX+HK?lastNObservations=1&format=sdmx-json';
-    const r = await fetch(url, { headers: { 'user-agent': 'nasdaq100-lab/1.0' }, signal: AbortSignal.timeout(20000) });
+    const areas = [...new Set(INDICES.map((i) => i.bis))].join('+');
+    const url = `https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.${areas}?lastNObservations=1&format=sdmx-json`;
+    const r = await fetch(url, { headers: { 'user-agent': 'nasdaq100-lab/1.0' }, signal: AbortSignal.timeout(18000) });
     if (!r.ok) throw new Error(`BIS HTTP ${r.status}`);
     const j = await r.json();
-    const areaDim = j?.data?.structures?.[0]?.dimensions?.series?.find((d) => d.id === 'REF_AREA');
-    const areaVals = areaDim?.values || [];
+    const dims = j?.data?.structures?.[0]?.dimensions?.series || [];
+    const areaIdx = dims.findIndex((d) => d.id === 'REF_AREA');
+    const areaVals = dims[areaIdx]?.values || [];
     const series = j?.data?.dataSets?.[0]?.series || {};
-    const areaIdx = j?.data?.structures?.[0]?.dimensions?.series?.findIndex((d) => d.id === 'REF_AREA');
-
     for (const [k, s] of Object.entries(series)) {
-      const parts = k.split(':');
-      const code = areaVals[Number(parts[areaIdx])]?.id;
+      const code = areaVals[Number(k.split(':')[areaIdx])]?.id;
       const obs = s.observations || {};
-      const firstKey = Object.keys(obs)[0];
-      const val = firstKey !== undefined ? Number(obs[firstKey]?.[0]) : null;
+      const fk = Object.keys(obs)[0];
+      const val = fk !== undefined ? Number(obs[fk]?.[0]) : null;
       if (code && Number.isFinite(val)) rates[code] = Number(val.toFixed(2));
     }
   } catch (e) {
@@ -80,43 +115,42 @@ async function fetchBisPolicyRates() {
   return rates;
 }
 
-// Fallback reference policy rates when BIS SDMX API is temporarily 503
-const FALLBACK_POLICY_RATES = {
-  US: 4.38, KR: 3.00, JP: 0.50, XM: 3.15, GB: 4.75, CH: 0.50,
-  CN: 3.10, AU: 4.35, IN: 6.50, CA: 3.25, BR: 12.25, MX: 10.00, HK: 4.75, TW: 2.00
-};
-
 const bisRates = await fetchBisPolicyRates();
 const countries = {};
 let okCount = 0;
 
-for (const item of INDICES) {
-  let y = null;
-  try {
-    y = await fetchYahoo(item.symbol);
-    okCount++;
-  } catch (e) {
-    console.warn(`Yahoo failed for ${item.symbol}:`, e.message);
-  }
-  const liveBis = bisRates[item.bis];
-  countries[item.iso] = {
-    ...item,
-    price: y?.price ?? null,
-    asOf: y?.asOf ?? null,
-    r1d: y?.r1d ?? null,
-    r1w: y?.r1w ?? null,
-    r1m: y?.r1m ?? null,
-    r1y: y?.r1y ?? null,
-    policyRate: liveBis ?? FALLBACK_POLICY_RATES[item.bis] ?? null,
-    policyRateSource: liveBis != null ? 'BIS Live' : 'BIS Ref'
-  };
+// Fetch in parallel batches of 6 for speed & politeness
+for (let i = 0; i < INDICES.length; i += 6) {
+  const batch = INDICES.slice(i, i + 6);
+  await Promise.all(batch.map(async (item) => {
+    let y = null;
+    try {
+      y = await fetchYahoo(item.symbol);
+      okCount++;
+    } catch (e) {
+      console.warn(`Yahoo failed for ${item.symbol}: ${e.message}`);
+    }
+    const liveBis = bisRates[item.bis];
+    countries[item.iso] = {
+      ...item,
+      price: y?.price ?? null,
+      asOf: y?.asOf ?? null,
+      r1d: y?.r1d ?? null,
+      r1w: y?.r1w ?? null,
+      r1m: y?.r1m ?? null,
+      r1y: y?.r1y ?? null,
+      policyRate: liveBis ?? FALLBACK_POLICY_RATES[item.bis] ?? null,
+      policyRateSource: liveBis != null ? 'BIS Live' : 'BIS Ref'
+    };
+  }));
 }
 
 const out = {
   updatedAt: new Date().toISOString(),
   updatedDate: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10),
-  source: 'Yahoo Finance (1D/1W/1M/1Y) · BIS WS_CBPOL Policy Rates',
+  source: 'Yahoo Finance (42 Markets · 1D/1W/1M/1Y) · BIS Policy Rates',
   okCount,
+  totalCount: INDICES.length,
   bisCount: Object.keys(bisRates).length,
   countries
 };
