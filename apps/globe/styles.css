@@ -1,0 +1,308 @@
+/* 3D Global Financial Globe Layout */
+.globe-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 330px;
+  gap: 14px;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 14px clamp(12px, 2vw, 22px) 28px;
+  min-height: calc(100vh - 64px);
+}
+
+.globe-rail, .globe-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.globe-rail {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rail-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.rail-title {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.live-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.rail-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.rf-btn {
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rf-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+[data-theme="dark"] .rf-btn.is-active { color: #090d12; }
+
+.hub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: calc(100vh - 220px);
+  padding-right: 2px;
+}
+
+.hub-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.hub-item:hover, .hub-item.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.hub-item strong { display: block; font-size: 13px; }
+.hub-item small { display: block; font-size: 11px; color: var(--text-muted); }
+
+.st-dot {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.st-dot.open { background: var(--good-soft); color: var(--good); }
+.st-dot.night { background: var(--accent-soft); color: var(--accent); }
+.st-dot.lunch { background: var(--warn-soft); color: var(--warn); }
+.st-dot.closed { background: var(--surface-subtle); color: var(--text-muted); }
+
+/* Center 3D Stage */
+.globe-stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 45%, #111c2e 0%, #070b12 75%);
+  overflow: hidden;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .globe-stage {
+  background: radial-gradient(circle at 50% 45%, #1e3252 0%, #0c1626 80%);
+}
+
+#globe-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+#globe-canvas:active { cursor: grabbing; }
+
+.stage-overlay-top, .stage-overlay-bottom {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.stage-overlay-top { top: 14px; }
+.stage-overlay-bottom { bottom: 14px; }
+
+.stage-clock {
+  pointer-events: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(9, 13, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  backdrop-filter: blur(8px);
+}
+
+.stage-toggles {
+  pointer-events: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.st-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(9, 13, 18, 0.68);
+  color: #94a3b8;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.st-btn.is-on {
+  border-color: #60a5fa;
+  background: rgba(59, 130, 246, 0.25);
+  color: #f8fafc;
+}
+
+.stage-hint {
+  font-size: 11.5px;
+  color: rgba(226, 232, 240, 0.78);
+  background: rgba(9, 13, 18, 0.62);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.stage-legend {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  color: #e2e8f0;
+  background: rgba(9, 13, 18, 0.68);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.stage-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.dot-open { background: #34d399; }
+.dot-night { background: #60a5fa; }
+.dot-closed { background: #94a3b8; }
+
+/* Right Intelligence Rail */
+.detail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-sec-title {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.detail-city-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.detail-city-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.detail-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.detail-kv {
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.detail-kv span { display: block; font-size: 11px; color: var(--text-muted); }
+.detail-kv strong { display: block; font-size: 14px; font-weight: 800; margin-top: 2px; }
+
+.baro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.baro-box {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.baro-box span { display: block; font-size: 10.5px; color: var(--text-muted); }
+.baro-box strong { font-size: 13px; font-weight: 700; }
+
+.detail-links {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+@media (max-width: 1120px) {
+  .globe-shell {
+    grid-template-columns: 1fr;
+  }
+  .globe-stage { min-height: 440px; order: -1; }
+  .hub-list { max-height: 240px; }
+}

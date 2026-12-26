@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>글로벌 금융 3D 지구본 | 주식 실험실</title>
+  <meta name="description" content="전 세계 14대 금융 허브의 실시간 개장 상태, 태양 주야간 경계선, 자본 흐름 아크, 실시간 환율(ECB)과 국가별 GDP·CPI 거시 지표를 3D 지구본으로 탐색합니다.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.frankfurter.app https://api.worldbank.org https://api.bybit.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="../modern.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-topbar" id="app-topbar"></header>
+
+  <main class="globe-shell">
+    <!-- Left Rail: 14 Financial Hubs Directory -->
+    <aside class="globe-rail">
+      <div class="rail-head">
+        <div>
+          <span class="rail-kicker mono">14 GLOBAL HUBS</span>
+          <h1 class="rail-title">글로벌 금융 3D 지구본</h1>
+        </div>
+        <span class="live-pill mono" id="globe-live-badge">LIVE</span>
+      </div>
+
+      <div class="rail-filters" id="region-filters">
+        <button type="button" class="rf-btn is-active" data-region="all">전체 14</button>
+        <button type="button" class="rf-btn" data-region="open">개장 중</button>
+        <button type="button" class="rf-btn" data-region="asia">아시아</button>
+        <button type="button" class="rf-btn" data-region="europe">유럽</button>
+        <button type="button" class="rf-btn" data-region="americas">미주</button>
+      </div>
+
+      <div class="hub-list" id="hub-list"></div>
+    </aside>
+
+    <!-- Center 3D Interactive Canvas Stage -->
+    <section class="globe-stage">
+      <canvas id="globe-canvas" aria-label="인터랙티브 3D 글로벌 금융 지구본"></canvas>
+
+      <div class="stage-overlay-top">
+        <div class="stage-clock mono" id="stage-clock">UTC --:--:-- · KST --:--:--</div>
+        <div class="stage-toggles">
+          <button type="button" class="st-btn is-on" id="toggle-spin">자동 회전</button>
+          <button type="button" class="st-btn is-on" id="toggle-arcs">자본 아크</button>
+          <button type="button" class="st-btn is-on" id="toggle-daynight">주야간 음영</button>
+        </div>
+      </div>
+
+      <div class="stage-overlay-bottom">
+        <span class="stage-hint">드래그로 회전 · 휠로 확대/축소 · 빛나는 금융 허브를 클릭해 상세 정보 확인</span>
+        <div class="stage-legend">
+          <span><i class="dot-open"></i>개장 중</span>
+          <span><i class="dot-night"></i>야간/휴장</span>
+          <span><i class="dot-closed"></i>마감</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Rail: Selected Financial Hub Intelligence -->
+    <aside class="globe-detail">
+      <div class="detail-card" id="hub-detail-card"></div>
+
+      <div class="detail-card">
+        <h2 class="detail-sec-title">글로벌 24시간 실시간 바로미터</h2>
+        <div class="baro-grid">
+          <div class="baro-box"><span>USD / KRW</span><strong class="mono" id="g-krw">--</strong></div>
+          <div class="baro-box"><span>USD / JPY</span><strong class="mono" id="g-jpy">--</strong></div>
+          <div class="baro-box"><span>EUR / USD</span><strong class="mono" id="g-eur">--</strong></div>
+          <div class="baro-box"><span>EWY 24h (한국)</span><strong class="mono" id="g-ewy">--</strong></div>
+          <div class="baro-box"><span>BTC / USD</span><strong class="mono" id="g-btc">--</strong></div>
+          <div class="baro-box"><span>GOLD (PAXG)</span><strong class="mono" id="g-gold">--</strong></div>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <h2 class="detail-sec-title">연계 분석 도구 바로 열기</h2>
+        <div class="detail-links">
+          <a class="btn btn-primary btn-sm" href="../terminal/">OPEN TERMINAL 열기 →</a>
+          <a class="btn btn-secondary btn-sm" href="../live-market-desk/">글로벌 라이브 데스크 →</a>
+          <a class="btn btn-secondary btn-sm" href="../research-radar/">퀀트 논문·리포트 레이더 →</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@ const ALLOWED_BASE = [
   'https://www.law.go.kr/'
 ];
 
-const LIVE_MARKET_APPS = ['apps/terminal/', 'apps/live-market-desk/', 'apps/research-radar/'];
+const LIVE_MARKET_APPS = ['apps/terminal/', 'apps/live-market-desk/', 'apps/research-radar/', 'apps/globe/'];
 const ALLOWED_LIVE_ORIGINS = [
   'https://api.openalex.org',
   'https://api.frankfurter.app',

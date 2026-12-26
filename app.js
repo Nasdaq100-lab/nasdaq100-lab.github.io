@@ -3,7 +3,7 @@
 
   // Relative paths for direct GitHub Pages deployment
   const APP_BASE = '';
-  const LOCAL_APPS = new Set(['research-radar', 'terminal', 'live-market-desk', 'sql-screener', 'leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
+  const LOCAL_APPS = new Set(['globe', 'research-radar', 'terminal', 'live-market-desk', 'sql-screener', 'leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
 
   const TOOLS = [
     // 계산기 (3)
@@ -223,6 +223,17 @@
       href: 'apps/research-radar/',
       keywords: ['논문', '퀀트', 'OpenAlex', 'arXiv', '리포트', '증권사', '변동성 타겟팅', '켈리', 'AI'],
       icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
+    },
+    {
+      id: 'globe',
+      name: '글로벌 금융 3D 지구본',
+      desc: '전 세계 14대 금융 허브의 실시간 개장 상태, 태양 주야간 경계선, 자본 흐름 아크, 환율·GDP·CPI를 3D 지구본으로 탐색합니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '실시간 공개 API',
+      href: 'apps/globe/',
+      keywords: ['3D', '지구본', '글로벌', '금융허브', '개장', '환율', 'GDP', 'CPI', '뉴욕', '런던', '서울', '도쿄'],
+      icon: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
     },
 
     // 게임 (4)
