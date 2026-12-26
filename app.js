@@ -3,7 +3,7 @@
 
   // Relative paths for direct GitHub Pages deployment
   const APP_BASE = '';
-  const LOCAL_APPS = new Set(['leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
+  const LOCAL_APPS = new Set(['terminal', 'live-market-desk', 'leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
 
   const TOOLS = [
     // 계산기 (3)
@@ -176,6 +176,28 @@
       href: 'apps/bond-curve/',
       keywords: ['채권', 'QuantLib', '듀레이션', '볼록성', '금리 커브', 'YTM', 'TLT', '국채', 'DV01'],
       icon: '<path d="M3 18c4-1 8-9 18-12"/><circle cx="8" cy="15" r="2"/><circle cx="16" cy="8" r="2"/>'
+    },
+    {
+      id: 'terminal',
+      name: 'OPEN TERMINAL (금융 터미널)',
+      desc: '커맨드 바(>), 무료 실시간 API(환율·Bybit·World Bank·심리지수), TradingView 차트·기술적 신호, BIS 리서치 통합 터미널.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '실시간 공개 API',
+      href: 'apps/terminal/',
+      keywords: ['터미널', '블룸버그', '로이터', '실시간', 'BIS', 'WorldBank', '환율', 'TradingView', 'NVDA', '삼성전자'],
+      icon: '<rect x="2" y="3" width="20" height="18" rx="2"/><polyline points="7 9 10 12 7 15"/><line x1="12" y1="15" x2="17" y2="15"/>'
+    },
+    {
+      id: 'live-market-desk',
+      name: '글로벌 라이브 마켓 데스크',
+      desc: '아시아·유럽·미국 현물지수, 24시간 무기한 선물(EWY·니케이·항셍·영국), 거래소 개장 상태판을 실시간으로 봅니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '실시간 공개 API',
+      href: 'apps/live-market-desk/',
+      keywords: ['실시간', '글로벌', '시황', '거래시간', 'KRX', 'JPX', 'EWY', 'KOSPI', 'DAX', '야간선물'],
+      icon: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
     },
 
     // 게임 (4)

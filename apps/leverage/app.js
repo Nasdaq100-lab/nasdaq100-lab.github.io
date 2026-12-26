@@ -3,6 +3,8 @@
 
   window.StockLabShell.init('leverage', '레버리지 ETF 실험');
 
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
   const SERIES_META = [
     { key: '1',  mult: 1,  label: '1배 기초지수', colorLight: '#1d4ed8', colorDark: '#60a5fa' },
     { key: '2',  mult: 2,  label: '2배 레버리지', colorLight: '#059669', colorDark: '#34d399' },
@@ -210,7 +212,7 @@
 
     // Insight Banner
     document.getElementById('regime-insight').innerHTML =
-      `<strong>${ds.indexName} (${ds.periodLabel})</strong> — ${ds.summary}`;
+      `<strong>${esc(ds.indexName)} (${esc(ds.periodLabel)})</strong> — ${esc(ds.summary)}`;
 
     // KPI Cards (1x, 2x, 3x, -2x)
     const r = state.lastBacktest.results;

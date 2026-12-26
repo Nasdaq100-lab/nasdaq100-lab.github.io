@@ -3,6 +3,8 @@
 
   window.StockLabShell.init('ledger', '복식부기 플레인텍스트 원장');
 
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
   const STORAGE_KEY = 'stocklab-ledger-v1';
   const DEMO_TX = [
     { id: 1, date: '2026-12-01', desc: '기초 통장 잔액 세팅', from: 'Equity:Opening', to: 'Assets:Checking', amt: 12000000 },
@@ -87,12 +89,12 @@
     const sorted = [...transactions].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
     document.getElementById('journal-tbody').innerHTML = sorted.map((tx) => `
       <tr>
-        <td class="mono">${tx.date}</td>
-        <td><strong>${tx.desc}</strong></td>
-        <td class="mono">${tx.from}</td>
-        <td class="mono">${tx.to}</td>
+        <td class="mono">${esc(tx.date)}</td>
+        <td><strong>${esc(tx.desc)}</strong></td>
+        <td class="mono">${esc(tx.from)}</td>
+        <td class="mono">${esc(tx.to)}</td>
         <td class="mono c-accent"><strong>${window.StockLabShell.fmtKRW(tx.amt)}</strong></td>
-        <td><button type="button" class="del-btn" data-id="${tx.id}">삭제</button></td>
+        <td><button type="button" class="del-btn" data-id="${Number(tx.id)}">삭제</button></td>
       </tr>
     `).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">거래 내역이 없습니다.</td></tr>';
 
