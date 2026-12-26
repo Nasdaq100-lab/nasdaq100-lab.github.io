@@ -602,6 +602,56 @@ button, input {
   display: block;
 }
 
+/* Daily Operated Live Pulse Strip */
+.pulse-strip {
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+  padding: 14px 0;
+}
+
+.pulse-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.pulse-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.pulse-desc {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.pulse-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pulse-links a {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.pulse-links a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
 /* ==========================================================================
    Shared Sections
    ========================================================================== */

@@ -10,6 +10,7 @@
   } catch (e) {}
 
   const REDESIGNED_APPS = [
+    { id: 'research-radar', name: '퀀트 논문·리서치 레이더', href: '../research-radar/', tag: '실시간 논문' },
     { id: 'terminal', name: 'OPEN TERMINAL', href: '../terminal/', tag: '실시간 터미널' },
     { id: 'live-market-desk', name: '글로벌 라이브 데스크', href: '../live-market-desk/', tag: '개장·시세' },
     { id: 'sql-screener', name: 'SQL 금융 스크리너', href: '../sql-screener/', tag: 'SQL·검증' },

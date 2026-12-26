@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퀀트 논문 · 리서치 레이더 | 주식 실험실</title>
+  <meta name="description" content="OpenAlex 실시간 최신 퀀트 논문 조회, 공개 증권사·기관 리포트 허브, 핵심 논문 모델(변동성 타겟팅·OU 반감기·부분 켈리) 브라우저 즉시 실행기">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.openalex.org; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="../modern.css">
+  <style>
+    .paper-list { display: flex; flex-direction: column; gap: 10px; }
+    .paper-card {
+      padding: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-subtle);
+      display: flex; flex-direction: column; gap: 6px; transition: border-color 0.16s ease;
+    }
+    .paper-card:hover { border-color: var(--accent); }
+    .paper-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .paper-title { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+    .paper-title a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-meta { font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 10px; }
+    .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .report-card {
+      padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg);
+      display: flex; flex-direction: column; gap: 4px; transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .report-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .report-card strong { font-size: 13.5px; color: var(--text); }
+    .report-card span { font-size: 12px; color: var(--text-muted); }
+    .prompt-box {
+      margin: 0; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-topbar" id="app-topbar"></header>
+
+  <main class="lab-wrap">
+    <div class="lab-hero">
+      <div>
+        <div class="lab-kicker">LIVE QUANT PAPERS · PUBLIC RESEARCH HUB · EXECUTABLE MODELS</div>
+        <h1 class="lab-title">퀀트 논문 · 리서치 레이더</h1>
+        <p class="lab-sub">
+          최신 퀀트·금융 AI 논문을 OpenAlex 공개 API로 실시간 조회하고,
+          실무에서 자주 쓰는 핵심 논문 모델(변동성 타겟팅·평균회귀 반감기·부분 켈리)을 브라우저에서 바로 실행해 볼 수 있습니다.
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <span class="mono" id="radar-status" style="font-size:12px; font-weight:700; padding:5px 11px; border-radius:999px; background:var(--good-soft); color:var(--good);">실시간 연동 준비</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-reload-papers">최신 논문 새로고침</button>
+      </div>
+    </div>
+
+    <div class="lab-tabs" role="tablist">
+      <button type="button" class="lab-tab is-active" data-tab="papers">1. 실시간 최신 퀀트 논문</button>
+      <button type="button" class="lab-tab" data-tab="models">2. 논문 핵심 모델 바로 실행</button>
+      <button type="button" class="lab-tab" data-tab="reports">3. 공개 증권사·기관 리포트 허브</button>
+    </div>
+
+    <!-- TAB 1: LIVE PAPERS -->
+    <section id="tab-papers" class="stack">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div class="pill-group" id="topic-pills">
+            <button type="button" class="pill-btn is-active" data-q="quantitative finance portfolio backtesting">퀀트 포트폴리오</button>
+            <button type="button" class="pill-btn" data-q="factor investing momentum asset pricing">팩터 · 모멘텀</button>
+            <button type="button" class="pill-btn" data-q="options pricing implied volatility derivatives">옵션 · 변동성</button>
+            <button type="button" class="pill-btn" data-q="large language model financial forecasting stock">금융 AI · LLM</button>
+            <button type="button" class="pill-btn" data-q="macroeconomic monetary policy inflation central bank">거시 · 중앙은행</button>
+          </div>
+          <span class="mono" id="paper-count" style="font-size:12px; color:var(--text-muted);">로딩 중...</span>
+        </div>
+        <div class="paper-list" id="paper-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXECUTABLE PAPER MODELS -->
+    <section id="tab-models" class="layout-sidebar" hidden>
+      <aside class="card stack">
+        <div>
+          <h2 class="card-title">실무 퀀트 논문 모델 선택</h2>
+          <p class="card-sub">파라미터를 바꾸면 수식과 차트가 실시간 계산됩니다.</p>
+          <div class="stack" style="gap:7px;" id="model-selector">
+            <button type="button" class="pill-btn is-active" data-m="voltarget" style="text-align:left; border-radius:10px;">
+              1. 변동성 타겟팅 (Barroso &amp; Santa-Clara, 2015)
+            </button>
+            <button type="button" class="pill-btn" data-m="ou" style="text-align:left; border-radius:10px;">
+              2. 평균회귀 반감기 (Ornstein-Uhlenbeck)
+            </button>
+            <button type="button" class="pill-btn" data-m="kelly" style="text-align:left; border-radius:10px;">
+              3. 팻테일 부분 켈리 비중 (Thorp / MacLean)
+            </button>
+          </div>
+        </div>
+
+        <div id="model-controls"></div>
+
+        <div>
+          <h3 class="card-title" style="font-size:13.5px;">AI 리서치 확장용 프롬프트</h3>
+          <pre class="prompt-box" id="ai-prompt-box"></pre>
+          <button type="button" class="btn btn-secondary btn-sm" id="copy-prompt-btn" style="margin-top:8px; width:100%;">AI 프롬프트 복사</button>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <div class="grid-3" id="model-kpis"></div>
+        <div class="card">
+          <h2 class="card-title" id="model-chart-title">모델 실행 결과</h2>
+          <p class="card-sub" id="model-chart-desc"></p>
+          <div class="chart-box">
+            <svg class="chart-svg" id="model-svg" viewBox="0 0 760 280" role="img" aria-label="퀀트 논문 모델 실행 차트"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PUBLIC REPORTS HUB -->
+    <section id="tab-reports" class="stack" hidden>
+      <div class="card">
+        <h2 class="card-title">국내 공개 증권사 · 국책 연구기관 리포트</h2>
+        <p class="card-sub">회원가입이나 유료 결제 없이 누구나 바로 열람할 수 있는 1차 공식 리서치 창구입니다.</p>
+        <div class="report-grid">
+          <a class="report-card" href="https://finance.naver.com/research/" target="_blank" rel="noopener noreferrer"><strong>네이버 금융 리서치 ↗</strong><span>국내 주요 증권사 종목·산업·시황·채권 무료 PDF 리포트</span></a>
+          <a class="report-card" href="https://consensus.hankyung.com/" target="_blank" rel="noopener noreferrer"><strong>한경 컨센서스 ↗</strong><span>증권사 목표주가·투자의견·기업분석 원문 공개 아카이브</span></a>
+          <a class="report-card" href="https://www.bok.or.kr/" target="_blank" rel="noopener noreferrer"><strong>한국은행 (BOK) 조사연구 ↗</strong><span>통화신용정책보고서·금융안정보고서·BOK 이슈노트</span></a>
+          <a class="report-card" href="https://www.kdi.re.kr/" target="_blank" rel="noopener noreferrer"><strong>KDI 한국개발연구원 ↗</strong><span>KDI 경제전망·거시정책·산업 분석 보고서</span></a>
+          <a class="report-card" href="https://www.kcmi.re.kr/" target="_blank" rel="noopener noreferrer"><strong>자본시장연구원 (KCMI) ↗</strong><span>국내 ETF·연금·파생·자본시장 제도 이슈보고서</span></a>
+          <a class="report-card" href="https://dart.fss.or.kr/" target="_blank" rel="noopener noreferrer"><strong>금융감독원 DART 전자공시 ↗</strong><span>사업보고서·분기실적·주요사항보고서 1차 원문</span></a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">글로벌 퀀트 논문 · 중앙은행 · 밸류에이션 원문</h2>
+        <p class="card-sub">최신 퀀트 전략과 거시경제 연구가 가장 먼저 공개되는 글로벌 오픈 아카이브입니다.</p>
+        <div class="report-grid">
+          <a class="report-card" href="https://arxiv.org/list/q-fin/recent" target="_blank" rel="noopener noreferrer"><strong>arXiv Quantitative Finance ↗</strong><span>최신 퀀트·포트폴리오·파생·미시구조 프리프린트</span></a>
+          <a class="report-card" href="https://www.bis.org/wpapers/index.htm" target="_blank" rel="noopener noreferrer"><strong>BIS Working Papers ↗</strong><span>국제결제은행 거시금융·금리·유동성 연구 논문</span></a>
+          <a class="report-card" href="https://pages.stern.nyu.edu/~adamodar/" target="_blank" rel="noopener noreferrer"><strong>Aswath Damodaran (NYU) ↗</strong><span>글로벌 ERP·업종 베타·DCF 밸류에이션 공개 데이터</span></a>
+          <a class="report-card" href="https://www.federalreserve.gov/econres.htm" target="_blank" rel="noopener noreferrer"><strong>Federal Reserve FEDS ↗</strong><span>미국 연준 이코노미스트 거시·통화정책 워킹페이퍼</span></a>
+          <a class="report-card" href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener noreferrer"><strong>미국 SEC EDGAR ↗</strong><span>미국 상장사 10-K·10-Q·13F 기관 보유 공시 원문</span></a>
+          <a class="report-card" href="https://www.aqr.com/Insights/Research" target="_blank" rel="noopener noreferrer"><strong>AQR Capital Research ↗</strong><span>팩터·트렌드팔로잉·변동성 타겟팅 실무 퀀트 백서</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

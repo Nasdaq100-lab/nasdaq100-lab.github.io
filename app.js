@@ -3,7 +3,7 @@
 
   // Relative paths for direct GitHub Pages deployment
   const APP_BASE = '';
-  const LOCAL_APPS = new Set(['terminal', 'live-market-desk', 'sql-screener', 'leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
+  const LOCAL_APPS = new Set(['research-radar', 'terminal', 'live-market-desk', 'sql-screener', 'leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
 
   const TOOLS = [
     // 계산기 (3)
@@ -210,6 +210,17 @@
       href: 'apps/sql-screener/',
       keywords: ['SQL', '스크리너', 'Quadratic', 'Koyfin', 'TIKR', 'PER', 'PBR', 'ROE', 'CSV', '무결성'],
       icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>'
+    },
+    {
+      id: 'research-radar',
+      name: '퀀트 논문 · 리서치 레이더',
+      desc: 'OpenAlex 실시간 최신 퀀트 논문 조회, 공개 증권사·기관 리포트 허브, 핵심 논문 모델(변동성 타겟팅·OU·켈리) 실행기.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '실시간 공개 API',
+      href: 'apps/research-radar/',
+      keywords: ['논문', '퀀트', 'OpenAlex', 'arXiv', '리포트', '증권사', '변동성 타겟팅', '켈리', 'AI'],
+      icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
     },
 
     // 게임 (4)

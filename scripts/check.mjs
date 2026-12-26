@@ -11,8 +11,9 @@ const ALLOWED_BASE = [
   'https://www.law.go.kr/'
 ];
 
-const LIVE_MARKET_APPS = ['apps/terminal/', 'apps/live-market-desk/'];
+const LIVE_MARKET_APPS = ['apps/terminal/', 'apps/live-market-desk/', 'apps/research-radar/'];
 const ALLOWED_LIVE_ORIGINS = [
+  'https://api.openalex.org',
   'https://api.frankfurter.app',
   'https://api.bybit.com',
   'https://api.worldbank.org',
@@ -44,7 +45,17 @@ const ALLOWED_LIVE_ORIGINS = [
   'https://www.ft.com',
   'https://www.ons.gov.uk',
   'https://www.stat.go.jp',
-  'https://fred.stlouisfed.org'
+  'https://fred.stlouisfed.org',
+  'https://finance.naver.com',
+  'https://consensus.hankyung.com',
+  'https://www.kdi.re.kr',
+  'https://www.kcmi.re.kr',
+  'https://dart.fss.or.kr',
+  'https://arxiv.org',
+  'https://www.bis.org',
+  'https://pages.stern.nyu.edu',
+  'https://www.sec.gov',
+  'https://www.aqr.com'
 ];
 
 const BANNED_ALWAYS = [

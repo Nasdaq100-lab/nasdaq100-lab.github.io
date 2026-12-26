@@ -1,0 +1,26 @@
+{
+  "updatedDate": "2026-12-26",
+  "updatedAt": "2026-12-26T06:00:10.422Z",
+  "fx": {
+    "usdKrw": 1334.75,
+    "date": "2026-12-24"
+  },
+  "sentiment": {
+    "value": 15,
+    "label": "Extreme Fear"
+  },
+  "latestPapers": [
+    {
+      "title": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "date": "2027-12-10"
+    },
+    {
+      "title": "A survey of macroeconomic nowcasting applications",
+      "date": "2027-11-18"
+    },
+    {
+      "title": "Risk committees and corporate disclosure: Evidence on risk and sustainability reporting with governance moderation",
+      "date": "2027-10-04"
+    }
+  ]
+}
