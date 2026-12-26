@@ -51,7 +51,8 @@ const BANNED_ALWAYS = [
   [/adsbygoogle|googlesyndication|ca-pub-|doubleclick/i, '광고'],
   [/google-analytics|googletagmanager|gtag\(|sendBeacon|document\.cookie/i, '방문 추적'],
   [/mailto:|tel:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i, '연락처/이메일'],
-  [/\beval\(|new Function\(/, '동적 코드 실행(eval)']
+  [/\beval\(|new Function\(/, '동적 코드 실행(eval)'],
+  [/stock-tools-hub/i, '외부 허브 참조 금지']
 ];
 
 const BANNED_OFFLINE = [
