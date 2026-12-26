@@ -151,6 +151,7 @@
       category: 'analysis',
       categoryLabel: '연습과 분석',
       kind: '시뮬레이션',
+      hiddenByDefault: true,
       href: 'apps/fiscal-model/',
       keywords: ['국민연금', '재정준칙', '기금', '소득대체율', '출산율', '거시경제', '연금'],
       icon: '<path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="8"/>'
@@ -162,6 +163,7 @@
       category: 'analysis',
       categoryLabel: '연습과 분석',
       kind: '시뮬레이션',
+      hiddenByDefault: true,
       href: 'apps/ecos-rg/',
       keywords: ['국가채무', '금리', 'GDP', 'ECOS', '몬테카를로', '재정수지', 'r-g'],
       icon: '<path d="M3 3v18h18"/><path d="M7 15c3-5 6-2 10-9"/><path d="M7 18c3-3 6 0 10-4" opacity="0.5"/>'
@@ -291,6 +293,7 @@
     const q = state.query.trim().toLowerCase();
 
     const filtered = TOOLS.filter((tool) => {
+      if (tool.hiddenByDefault && !q) return false;
       if (state.category !== 'all' && tool.category !== state.category) return false;
       if (state.kind !== 'all') {
         if (state.kind === 'CSV') {

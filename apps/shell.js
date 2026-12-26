@@ -23,8 +23,6 @@
     { id: 'calculators', name: '주식 계산기 5종', href: '../calculators/', tag: '직접 입력' },
     { id: 'option-calc', name: '옵션 계산기', href: '../option-calc/', tag: '그릭스·손익' },
     { id: 'kr-policy', name: '한국 경제정책 시뮬', href: '../kr-policy/', tag: '게임' },
-    { id: 'fiscal-model', name: '재정준칙·국민연금', href: '../fiscal-model/', tag: '거시 분석' },
-    { id: 'ecos-rg', name: '거시 r−g 국가채무', href: '../ecos-rg/', tag: '몬테카를로' },
     { id: 'empire', name: '금융제국', href: '../empire/', tag: '게임' }
   ];
 

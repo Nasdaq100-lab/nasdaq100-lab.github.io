@@ -1,5 +1,5 @@
 /* SPX 0DTE Quant Bot — Full Browser Quant Engine & Interactive Lab
- * Original Strategy Specification Attribution: 최하영 (https://arca.live/b/stock/191772600?category=Docs&p=1)
+ * Original Strategy Specification Attribution: https://arca.live/b/stock/191772600?category=Docs&p=1
  */
 (function () {
   "use strict";
