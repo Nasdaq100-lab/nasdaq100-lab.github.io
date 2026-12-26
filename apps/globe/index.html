@@ -6,7 +6,7 @@
   <title>글로벌 금융 3D 지구본 — 55개국 수익률 히트맵 | 주식 실험실</title>
   <meta name="description" content="실제 176개국 지형 3D 지구본에서 55개국 대표 지수·시장의 일간·주간·월간·연간 수익률 히트맵, 실시간 지수 배지, BIS 중앙은행 기준금리, ECB 환율, World Bank 거시 지표를 한국어·영어·중국어로 탐색합니다.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.frankfurter.app https://api.worldbank.org https://api.bybit.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.frankfurter.app https://api.worldbank.org https://api.bybit.com; frame-src https://s.tradingview.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="stylesheet" href="../modern.css">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -99,6 +99,28 @@
       </div>
     </aside>
   </main>
+
+  <!-- TradingView Interactive Chart & Technical Analysis Modal -->
+  <div class="tv-modal" id="tv-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tv-modal-title">
+    <div class="tv-modal-dialog">
+      <div class="tv-modal-head">
+        <div>
+          <span class="rail-kicker mono" id="tv-modal-sym">KRX:KOSPI</span>
+          <h2 id="tv-modal-title">대한민국 · KOSPI</h2>
+        </div>
+        <div class="tv-modal-controls">
+          <div class="tv-modal-tabs" role="tablist">
+            <button type="button" class="tv-tab is-active" data-tvtab="chart" id="tv-tab-chart">고급 차트</button>
+            <button type="button" class="tv-tab" data-tvtab="tech" id="tv-tab-tech">기술적 분석</button>
+            <button type="button" class="tv-tab" data-tvtab="mini" id="tv-tab-mini">요약 차트</button>
+          </div>
+          <a class="btn btn-secondary btn-sm" id="tv-modal-ext" href="https://www.tradingview.com/chart/?symbol=KRX:KOSPI" target="_blank" rel="noopener noreferrer">TradingView ↗</a>
+          <button type="button" class="tv-close" id="tv-modal-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="tv-modal-stage" id="tv-modal-stage"></div>
+    </div>
+  </div>
 
   <script src="../shell.js"></script>
   <script src="app.js"></script>

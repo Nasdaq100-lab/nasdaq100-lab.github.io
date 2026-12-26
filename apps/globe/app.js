@@ -9,12 +9,17 @@
       tf: { r1d: '일간 1D', r1w: '주간 1W', r1m: '월간 1M', r1y: '연간 1Y' },
       regions: { all: '전체', top: '상승순', asia: '아시아', europe: '유럽', americas: '미주', mea: '중동·아프리카' },
       toggles: { labels: '지수 라벨', spin: '자동 회전', arcs: '자본 아크', daynight: '주야간' },
-      hint: '드래그 회전 · 휠 확대 · 국가/라벨 클릭 시 상세 지수 & 금리 확인',
+      hint: '드래그 회전 · 휠 확대 · 클릭 상세 / 더블클릭 TradingView 차트 열기',
       baro: '글로벌 24시간 실시간 바로미터',
       links: '연계 분석 도구 바로 열기',
       lnkTerm: 'OPEN TERMINAL 열기 →',
       lnkDesk: '글로벌 라이브 데스크 →',
       lnkLev: '실제 지수 레버리지 백테스트 →',
+      tvChartBtn: '📈 인터랙티브 차트',
+      tvExtBtn: 'TradingView ↗',
+      tvTabs: { chart: '고급 차트', tech: '기술적 분석', mini: '요약 차트' },
+      tvSigTitle: 'TV 기술적 신호',
+      tvSig: { STRONG_BUY: '강력 매수', BUY: '매수', NEUTRAL: '중립', SELL: '매도', STRONG_SELL: '강력 매도' },
       st: { open: '개장 중', night: '야간 파생', lunch: '점심 휴장', closed: '마감' },
       kv: { rate: '중앙은행 기준금리 (BIS)', fx: '실시간 환율', gdp: 'GDP 성장률 (WB)', cpi: 'CPI 물가 (WB)', cb: '중앙은행', local: '현지', asof: '기준', base: '기축통화', loading: '조회 중' }
     },
@@ -23,12 +28,17 @@
       tf: { r1d: '1D', r1w: '1W', r1m: '1M', r1y: '1Y' },
       regions: { all: 'All', top: 'Top', asia: 'Asia', europe: 'Europe', americas: 'Americas', mea: 'MEA' },
       toggles: { labels: 'Labels', spin: 'Auto Spin', arcs: 'Flows', daynight: 'Day/Night' },
-      hint: 'Drag to rotate · Scroll to zoom · Click any market for returns & policy rate',
+      hint: 'Drag to rotate · Scroll to zoom · Click for details / Double-click for TradingView chart',
       baro: '24/7 Global Live Barometer',
       links: 'Integrated Analytics Tools',
       lnkTerm: 'Open OPEN TERMINAL →',
       lnkDesk: 'Global Live Market Desk →',
       lnkLev: 'Real-Index Leverage Backtest →',
+      tvChartBtn: '📈 Interactive Chart',
+      tvExtBtn: 'TradingView ↗',
+      tvTabs: { chart: 'Advanced Chart', tech: 'Technical Analysis', mini: 'Overview' },
+      tvSigTitle: 'TV Tech Signal',
+      tvSig: { STRONG_BUY: 'Strong Buy', BUY: 'Buy', NEUTRAL: 'Neutral', SELL: 'Sell', STRONG_SELL: 'Strong Sell' },
       st: { open: 'OPEN', night: 'NIGHT', lunch: 'LUNCH', closed: 'CLOSED' },
       kv: { rate: 'Policy Rate (BIS)', fx: 'Live FX Rate', gdp: 'GDP Growth (WB)', cpi: 'CPI Inflation (WB)', cb: 'Central Bank', local: 'Local', asof: 'As of', base: 'Reserve Currency', loading: 'Loading' }
     },
@@ -37,12 +47,17 @@
       tf: { r1d: '日涨跌', r1w: '周涨跌', r1m: '月涨跌', r1y: '年涨跌' },
       regions: { all: '全部', top: '涨幅榜', asia: '亚太', europe: '欧洲', americas: '美洲', mea: '中东非洲' },
       toggles: { labels: '指数标签', spin: '自动旋转', arcs: '资金流', daynight: '昼夜阴影' },
-      hint: '拖动旋转 · 滚轮缩放 · 点击国家查看实时指数与央行利率',
+      hint: '拖动旋转 · 滚轮缩放 · 单击详情 / 双击打开 TradingView 图表',
       baro: '全球 24 小时实时风向标',
       links: '联动分析工具',
       lnkTerm: '打开 OPEN TERMINAL →',
       lnkDesk: '全球实时行情台 →',
       lnkLev: '真实指数杠杆回测 →',
+      tvChartBtn: '📈 交互式图表',
+      tvExtBtn: 'TradingView ↗',
+      tvTabs: { chart: '高级图表', tech: '技术分析', mini: '概览图表' },
+      tvSigTitle: 'TV 技术评级',
+      tvSig: { STRONG_BUY: '强力买入', BUY: '买入', NEUTRAL: '中立', SELL: '卖出', STRONG_SELL: '强力卖出' },
       st: { open: '交易中', night: '夜盘', lunch: '午间休市', closed: '休市' },
       kv: { rate: '央行基准利率 (BIS)', fx: '实时汇率', gdp: 'GDP 增速 (WB)', cpi: 'CPI 通胀 (WB)', cb: '中央银行', local: '当地', asof: '截至', base: '储备货币', loading: '加载中' }
     }
@@ -114,6 +129,9 @@
     document.getElementById('lnk-term').textContent = tr.lnkTerm;
     document.getElementById('lnk-desk').textContent = tr.lnkDesk;
     document.getElementById('lnk-lev').textContent = tr.lnkLev;
+    document.getElementById('tv-tab-chart').textContent = tr.tvTabs.chart;
+    document.getElementById('tv-tab-tech').textContent = tr.tvTabs.tech;
+    document.getElementById('tv-tab-mini').textContent = tr.tvTabs.mini;
     document.querySelectorAll('#lang-switch .lg-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.lang === state.lang));
   }
 
@@ -233,10 +251,19 @@
       return `<div class="ret-pill ${cur}"><span>${lbl}</span><strong class="mono ${cls}">${fmtRet(v)}</strong></div>`;
     }).join('');
 
+    const tvSym = hub.tv || hub.symbol;
+    const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSym)}`;
+    const sigHtml = hub.tvSignal
+      ? `<div class="tv-signal-row">
+           <span>${tr.tvSigTitle} <strong class="mono">${hub.tvRsi != null ? `· RSI ${hub.tvRsi}` : ''}</strong></span>
+           <span class="tv-sig-badge ${hub.tvSignal}">${tr.tvSig[hub.tvSignal] || hub.tvSignal}</span>
+         </div>`
+      : '';
+
     document.getElementById('hub-detail-card').innerHTML = `
       <div class="detail-city-head">
         <div>
-          <span class="rail-kicker mono">${hub.exch} · ${hub.symbol}</span>
+          <span class="rail-kicker mono">${hub.exch} · ${tvSym}</span>
           <h2>${countryName(hub)}</h2>
         </div>
         <span class="st-dot ${st.code}">${st.label}</span>
@@ -246,6 +273,7 @@
         <span class="mono" style="font-size:11px; color:var(--text-muted);">${hub.label} · ${tr.kv.asof} ${hub.asOf || '-'}</span>
       </div>
       <div class="ret-4grid">${retGrid}</div>
+      ${sigHtml}
       <div class="detail-meta-grid">
         <div class="detail-kv"><span>${tr.kv.rate}</span><strong class="mono c-accent">${polStr}</strong></div>
         <div class="detail-kv"><span>${tr.kv.fx} (${hub.curr})</span><strong class="mono">${fxVal}</strong></div>
@@ -253,8 +281,73 @@
         <div class="detail-kv"><span>${tr.kv.cpi}</span><strong class="mono">${cpiStr}</strong></div>
       </div>
       <div style="font-size:12px; color:var(--text-muted);">${tr.kv.cb}: <strong>${hub.cb}</strong> · ${tr.kv.local} ${st.localTime} (${st.weekday})</div>
+      <div class="detail-tv-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-open-tv-chart">${tr.tvChartBtn}</button>
+        <a class="btn btn-secondary btn-sm" href="${tvUrl}" target="_blank" rel="noopener noreferrer">${tr.tvExtBtn}</a>
+      </div>
     `;
+
+    const openBtn = document.getElementById('btn-open-tv-chart');
+    if (openBtn) openBtn.addEventListener('click', () => openTvModal(hub, 'chart'));
   }
+
+  // --- TradingView Interactive Chart & Technical Analysis Modal ---
+  let activeTvHub = null;
+  let activeTvTab = 'chart';
+  const tvModal = document.getElementById('tv-modal');
+  const tvStage = document.getElementById('tv-modal-stage');
+
+  function tvLocale() {
+    if (state.lang === 'en') return 'en';
+    if (state.lang === 'zh') return 'zh_CN';
+    return 'kr';
+  }
+
+  function renderTvStage() {
+    if (!activeTvHub) return;
+    const tvSym = activeTvHub.tv || activeTvHub.symbol;
+    const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const loc = tvLocale();
+    let src = '';
+    if (activeTvTab === 'chart') {
+      src = `https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(tvSym)}&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&theme=${theme}&style=1&timezone=Asia%2FSeoul&locale=${loc}`;
+    } else if (activeTvTab === 'tech') {
+      const cfg = encodeURIComponent(JSON.stringify({ interval: '1D', width: '100%', isTransparent: false, height: '100%', symbol: tvSym, showIntervalTabs: true, displayMode: 'single', locale: loc, colorTheme: theme }));
+      src = `https://s.tradingview.com/embed-widget/technical-analysis/?locale=${loc}#${cfg}`;
+    } else {
+      const cfg = encodeURIComponent(JSON.stringify({ symbol: tvSym, width: '100%', height: '100%', locale: loc, dateRange: '12M', colorTheme: theme, isTransparent: false, autosize: true }));
+      src = `https://s.tradingview.com/embed-widget/mini-symbol-overview/?locale=${loc}#${cfg}`;
+    }
+    tvStage.innerHTML = `<iframe title="${tvSym} ${activeTvTab}" src="${src}" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="no-referrer" allowtransparency="true"></iframe>`;
+  }
+
+  function openTvModal(hub, tab) {
+    activeTvHub = hub;
+    activeTvTab = tab || 'chart';
+    const tvSym = hub.tv || hub.symbol;
+    document.getElementById('tv-modal-sym').textContent = `${hub.exch} · ${tvSym}`;
+    document.getElementById('tv-modal-title').textContent = `${countryName(hub)} · ${hub.label}`;
+    document.getElementById('tv-modal-ext').href = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSym)}`;
+    document.querySelectorAll('.tv-tab').forEach((b) => b.classList.toggle('is-active', b.dataset.tvtab === activeTvTab));
+    tvModal.hidden = false;
+    renderTvStage();
+  }
+
+  function closeTvModal() {
+    tvModal.hidden = true;
+    tvStage.innerHTML = '';
+  }
+
+  document.getElementById('tv-modal-close').addEventListener('click', closeTvModal);
+  tvModal.addEventListener('click', (e) => { if (e.target === tvModal) closeTvModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tvModal.hidden) closeTvModal(); });
+  document.querySelectorAll('.tv-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTvTab = btn.dataset.tvtab;
+      document.querySelectorAll('.tv-tab').forEach((b) => b.classList.toggle('is-active', b === btn));
+      renderTvStage();
+    });
+  });
 
   async function loadLiveFeeds() {
     try {
@@ -303,7 +396,7 @@
         state.markets = md.countries || {};
         state.hubList = Object.values(state.markets);
         if (md.updatedDate) {
-          document.getElementById('data-asof').textContent = `YAHOO · BIS · ${md.okCount}/${md.totalCount} · ${md.updatedDate}`;
+          document.getElementById('data-asof').textContent = `TV · YAHOO · BIS · ${md.okCount}/${md.totalCount} · ${md.updatedDate}`;
         }
         applyStaticI18n();
         renderHubList();
@@ -614,6 +707,21 @@
         if (d < bestD) { bestD = d; hit = ph.hub; }
       });
       if (hit) flyToHub(hit);
+    }
+  });
+
+  canvas.addEventListener('dblclick', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    let hit = null, bestD = 32;
+    state.projectedHubs.forEach((ph) => {
+      const d = Math.min(Math.hypot(ph.x - mx, ph.y - my), Math.hypot(ph.x - mx, (ph.y - 14) - my));
+      if (d < bestD) { bestD = d; hit = ph.hub; }
+    });
+    if (hit) {
+      flyToHub(hit);
+      openTvModal(hit, 'chart');
     }
   });
 
