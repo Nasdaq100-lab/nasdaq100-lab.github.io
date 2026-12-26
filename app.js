@@ -3,7 +3,7 @@
 
   // Relative paths for direct GitHub Pages deployment
   const APP_BASE = '';
-  const LOCAL_APPS = new Set(['terminal', 'live-market-desk', 'leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
+  const LOCAL_APPS = new Set(['terminal', 'live-market-desk', 'sql-screener', 'leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
 
   const TOOLS = [
     // 계산기 (3)
@@ -198,6 +198,18 @@
       href: 'apps/live-market-desk/',
       keywords: ['실시간', '글로벌', '시황', '거래시간', 'KRX', 'JPX', 'EWY', 'KOSPI', 'DAX', '야간선물'],
       icon: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
+    },
+    {
+      id: 'sql-screener',
+      name: 'SQL 금융 스크리너 · 무결성 검증',
+      desc: 'eval 없는 안전 SQL 엔진으로 한·미 종목 멀티플과 내 CSV를 필터링·집계하고 이상 데이터를 사전 감사합니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '예시 자료 또는 내 CSV',
+      csv: true,
+      href: 'apps/sql-screener/',
+      keywords: ['SQL', '스크리너', 'Quadratic', 'Koyfin', 'TIKR', 'PER', 'PBR', 'ROE', 'CSV', '무결성'],
+      icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>'
     },
 
     // 게임 (4)

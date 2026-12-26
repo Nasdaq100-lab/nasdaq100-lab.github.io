@@ -12,6 +12,7 @@
   const REDESIGNED_APPS = [
     { id: 'terminal', name: 'OPEN TERMINAL', href: '../terminal/', tag: '실시간 터미널' },
     { id: 'live-market-desk', name: '글로벌 라이브 데스크', href: '../live-market-desk/', tag: '개장·시세' },
+    { id: 'sql-screener', name: 'SQL 금융 스크리너', href: '../sql-screener/', tag: 'SQL·검증' },
     { id: 'damodaran', name: '다모다란 DCF · WACC', href: '../damodaran/', tag: '밸류에이션' },
     { id: 'leverage', name: '레버리지 ETF 실험', href: '../leverage/', tag: '실제 지수 백테스트' },
     { id: 'bond-curve', name: '채권·금리 커브 랩', href: '../bond-curve/', tag: 'QuantLib' },
