@@ -9,13 +9,19 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="stylesheet" href="../modern.css">
   <style>
+    .tax-layout {
+      display: grid;
+      grid-template-columns: 368px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
     .law-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px 16px;
+      gap: 8px 14px;
+      padding: 11px 16px;
       border-radius: 12px;
       border: 1px solid rgba(5, 150, 105, 0.28);
       background: var(--good-soft);
@@ -26,10 +32,71 @@
       border-color: rgba(217, 119, 6, 0.3);
       background: var(--warn-soft);
     }
+    .num-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .num-head label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .num-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .num-input-wrap input {
+      width: 96px;
+      height: 34px;
+      padding: 0 9px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .num-unit {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 28px;
+    }
+    .summary-callout {
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(29, 78, 216, 0.25);
+      background: var(--accent-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .summary-callout-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .elig-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .elig-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
     .scheme-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
     .scheme-card {
       padding: 16px;
@@ -46,10 +113,10 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .scheme-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .scheme-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
     .law-link {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -58,8 +125,17 @@
       white-space: nowrap;
     }
     .law-link:hover { text-decoration: underline; }
-    .scheme-card p { margin: 0; font-size: 13px; color: var(--text-secondary); }
-    .scheme-meta { font-size: 12px; color: var(--text-muted); }
+    .scheme-points {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .scheme-points strong { color: var(--text); }
     .check-row {
       display: flex;
       align-items: center;
@@ -68,8 +144,18 @@
       font-weight: 600;
       color: var(--text-secondary);
       padding-top: 4px;
+      cursor: pointer;
     }
-    @media (max-width: 760px) {
+    .mix-note {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: -6px;
+    }
+    @media (max-width: 1024px) {
+      .tax-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
       .scheme-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -83,25 +169,25 @@
         <div class="lab-kicker">STATUTORY TAX OPTIMIZER · MODEL.JS + LAW.GO.KR</div>
         <h1 class="lab-title">절세 계좌 찾기</h1>
         <p class="lab-sub">
-          ISA, 생산적금융 ISA, 연금저축, IRP, 일반 계좌에 연간 투자금을 어떻게 나눠 담으면 세후 수령액이 가장 큰지
-          실제 세법 조문과 누진소득세율표 기반으로 최적 배분을 계산합니다.
+          ISA · 생산적금융 ISA · 연금저축 · IRP · 일반 계좌 중 어디에 얼마나 나눠 담으면 세금이 가장 적은지
+          2027년 시행 세법 조문 기준으로 즉시 계산합니다.
         </p>
       </div>
     </div>
 
     <div class="law-banner" id="law-status-banner"></div>
 
-    <section class="layout-sidebar">
+    <section class="tax-layout">
       <aside class="card stack">
         <div>
-          <h2 class="card-title">내 조건 입력</h2>
-          <p class="card-sub">단위는 모두 만 원입니다. 변경 즉시 최적 배분을 다시 탐색합니다.</p>
+          <h2 class="card-title">내 조건 입력 (직접 숫자 입력 가능)</h2>
+          <p class="card-sub">숫자 칸에 바로 입력하거나 아래 슬라이더로 조절하세요.</p>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label for="f-age">만 나이</label>
-            <input class="input mono" id="f-age" type="number" min="15" max="80" value="34">
+            <label for="f-age">만 나이 (세)</label>
+            <input class="input mono" id="f-age" type="number" min="15" max="90" value="34">
           </div>
           <div class="field">
             <label for="f-type">소득 유형</label>
@@ -114,50 +200,65 @@
         </div>
 
         <div class="field">
-          <div class="field-row">
-            <label for="f-income">연 소득 (총급여/종합소득)</label>
-            <span class="field-val mono" id="v-income">5,500만 원</span>
+          <div class="num-head">
+            <label for="n-income">연 소득</label>
+            <div class="num-input-wrap">
+              <input class="input mono" id="n-income" type="number" min="0" max="50000" step="100" value="5500">
+              <span class="num-unit">만 원</span>
+            </div>
           </div>
-          <input type="range" id="f-income" min="0" max="15000" step="100" value="5500">
+          <input type="range" id="f-income" min="0" max="15000" step="100" value="5500" aria-label="연 소득 슬라이더">
         </div>
 
         <div class="field">
-          <div class="field-row">
-            <label for="f-money">연간 투자 금액</label>
-            <span class="field-val mono" id="v-money">2,000만 원</span>
+          <div class="num-head">
+            <label for="n-money">연간 투자 금액</label>
+            <div class="num-input-wrap">
+              <input class="input mono" id="n-money" type="number" min="100" max="50000" step="100" value="2000">
+              <span class="num-unit">만 원</span>
+            </div>
           </div>
-          <input type="range" id="f-money" min="200" max="6000" step="100" value="2000">
+          <input type="range" id="f-money" min="200" max="6000" step="100" value="2000" aria-label="연간 투자 금액 슬라이더">
         </div>
 
         <div class="field">
-          <div class="field-row">
-            <label for="f-lock">55세까지 묶어둘 수 있는 연금 한도</label>
-            <span class="field-val mono" id="v-lock">900만 원</span>
+          <div class="num-head">
+            <label for="n-lock">연금 묶어둘 한도 (55세까지)</label>
+            <div class="num-input-wrap">
+              <input class="input mono" id="n-lock" type="number" min="0" max="1800" step="100" value="900">
+              <span class="num-unit">만 원</span>
+            </div>
           </div>
-          <input type="range" id="f-lock" min="0" max="1800" step="100" value="900">
+          <input type="range" id="f-lock" min="0" max="1800" step="100" value="900" aria-label="연금 한도 슬라이더">
         </div>
 
         <div class="field">
-          <div class="field-row">
-            <label for="f-years">투자 기간</label>
-            <span class="field-val mono" id="v-years">5년</span>
+          <div class="num-head">
+            <label for="n-years">투자 기간</label>
+            <div class="num-input-wrap">
+              <input class="input mono" id="n-years" type="number" min="1" max="40" step="1" value="5">
+              <span class="num-unit">년</span>
+            </div>
           </div>
-          <input type="range" id="f-years" min="3" max="20" step="1" value="5">
+          <input type="range" id="f-years" min="3" max="20" step="1" value="5" aria-label="투자 기간 슬라이더">
         </div>
 
-        <div class="grid-3">
-          <div class="field">
-            <label for="f-kr">국내주식 %</label>
-            <input class="input mono" id="f-kr" type="number" min="0" max="100" value="40">
+        <div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="f-kr">국내주식 %</label>
+              <input class="input mono" id="f-kr" type="number" min="0" max="100" value="40">
+            </div>
+            <div class="field">
+              <label for="f-global">해외주식 %</label>
+              <input class="input mono" id="f-global" type="number" min="0" max="100" value="40">
+            </div>
+            <div class="field">
+              <label for="f-bond">채권·예금 %</label>
+              <input class="input mono" id="f-bond" type="number" min="0" max="100" value="20">
+            </div>
           </div>
-          <div class="field">
-            <label for="f-global">해외주식 %</label>
-            <input class="input mono" id="f-global" type="number" min="0" max="100" value="40">
-          </div>
-          <div class="field">
-            <label for="f-bond">채권·예금 %</label>
-            <input class="input mono" id="f-bond" type="number" min="0" max="100" value="20">
-          </div>
+          <div class="mix-note mono" id="mix-sum-note">자산 비중 합계: 100%</div>
         </div>
 
         <label class="check-row">
@@ -167,11 +268,17 @@
       </aside>
 
       <div class="stack">
+        <!-- 1-Line At-a-Glance Summary -->
+        <div class="summary-callout" id="tax-summary-callout">
+          <h2 class="summary-callout-title" id="tax-headline">계산 중...</h2>
+          <div class="elig-chips" id="tax-elig-chips"></div>
+        </div>
+
         <div class="grid-3" id="tax-kpis"></div>
 
         <div class="card">
           <h2 class="card-title">최적 절세 계좌 배분표 (연간 납입 기준)</h2>
-          <p class="card-sub" id="tax-elig-note"></p>
+          <p class="card-sub">가장 세후 수령액이 큰 계좌 조합입니다. 금액이 0인 계좌는 흐리게 표시됩니다.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -189,8 +296,8 @@
         </div>
 
         <div class="card">
-          <h2 class="card-title">근거 법령 및 주요 절세 제도 8종</h2>
-          <p class="card-sub">매주 국가법령정보센터(law.go.kr) 원문과 대조해 조문 문구 변동 여부를 확인합니다.</p>
+          <h2 class="card-title">근거 법령 · 주요 절세 제도 8종 한눈에 보기</h2>
+          <p class="card-sub">매주 국가법령정보센터(law.go.kr) 원문과 대조해 조문 문구 변동 여부를 자동 점검합니다.</p>
           <div class="scheme-grid" id="scheme-grid"></div>
         </div>
       </div>
