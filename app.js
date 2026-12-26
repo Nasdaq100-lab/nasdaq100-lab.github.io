@@ -3,7 +3,7 @@
 
   // Relative paths for direct GitHub Pages deployment
   const APP_BASE = '';
-  const LOCAL_APPS = new Set(['leverage', 'dca', 'calculators', 'tax', 'option-calc', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
+  const LOCAL_APPS = new Set(['leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
 
   const TOOLS = [
     // 계산기 (3)
@@ -39,6 +39,28 @@
       href: 'apps/option-calc/',
       keywords: ['옵션', '그릭스', '블랙숄즈', '만기 손익', '콜', '풋', '스트래들', '아이언 콘도르'],
       icon: '<path d="M3 17h6l4-10h8"/><circle cx="9" cy="17" r="2"/><circle cx="13" cy="7" r="2"/>'
+    },
+    {
+      id: 'damodaran',
+      name: '다모다란 DCF · WACC 연구실',
+      desc: '2단계 FCFF 적정주가, CRP 기반 WACC, 5×5 민감도 히트맵, 시장 기대성장률(Reverse DCF)을 계산합니다.',
+      category: 'calc',
+      categoryLabel: '계산기',
+      kind: '직접 입력',
+      href: 'apps/damodaran/',
+      keywords: ['다모다란', 'DCF', 'WACC', '밸류에이션', '적정주가', 'FCFF', 'Reverse DCF', '기업가치', '밸리'],
+      icon: '<path d="M12 20V10M18 20V4M6 20v-4"/>'
+    },
+    {
+      id: 'ledger',
+      name: '복식부기 플레인텍스트 원장',
+      desc: 'GnuCash·Beancount 방식의 100% 로컬 복식부기 자산관리·가계부(.beancount 내보내기 지원).',
+      category: 'calc',
+      categoryLabel: '계산기',
+      kind: '내 기록',
+      href: 'apps/ledger/',
+      keywords: ['복식부기', '가계부', '회계', '원장', 'Beancount', 'Ledger', 'GnuCash', '순자산', '저축률'],
+      icon: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'
     },
 
     // 연습과 분석 (7)
@@ -143,6 +165,17 @@
       href: 'apps/ecos-rg/',
       keywords: ['국가채무', '금리', 'GDP', 'ECOS', '몬테카를로', '재정수지', 'r-g'],
       icon: '<path d="M3 3v18h18"/><path d="M7 15c3-5 6-2 10-9"/><path d="M7 18c3-3 6 0 10-4" opacity="0.5"/>'
+    },
+    {
+      id: 'bond-curve',
+      name: '채권·금리 커브·듀레이션 랩',
+      desc: 'QuantLib 스타일 채권 이론가, 수정 듀레이션·볼록성(Convexity)·DV01과 장단기 수익률 곡선을 봅니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '시뮬레이션',
+      href: 'apps/bond-curve/',
+      keywords: ['채권', 'QuantLib', '듀레이션', '볼록성', '금리 커브', 'YTM', 'TLT', '국채', 'DV01'],
+      icon: '<path d="M3 18c4-1 8-9 18-12"/><circle cx="8" cy="15" r="2"/><circle cx="16" cy="8" r="2"/>'
     },
 
     // 게임 (4)

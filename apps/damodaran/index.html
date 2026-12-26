@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>다모다란 DCF · WACC 밸류에이션 연구실 | 주식 실험실</title>
+  <meta name="description" content="NYU Stern 다모다란(Aswath Damodaran) 2단계 FCFF 현금흐름할인법, WACC 자본비용, 5x5 민감도 히트맵, Reverse DCF 역산 도구">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="../modern.css">
+  <style>
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .heat-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .heat-table th, .heat-table td { padding: 9px 8px; text-align: center; border: 1px solid var(--border); }
+    .heat-table th { background: var(--surface-subtle); font-weight: 700; color: var(--text-muted); }
+    .heat-cell-up { background: var(--good-soft); color: var(--good); font-weight: 700; }
+    .heat-cell-mid { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .heat-cell-dn { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+    .heat-center { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .wf-bar-row { display: grid; grid-template-columns: 120px 1fr 90px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12.5px; }
+    .wf-track { height: 14px; border-radius: 6px; background: var(--surface-subtle); overflow: hidden; }
+    .wf-fill { height: 100%; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header class="app-topbar" id="app-topbar"></header>
+
+  <main class="lab-wrap">
+    <div class="lab-hero">
+      <div>
+        <div class="lab-kicker">DAMODARAN FCFF VALUATION · WACC · REVERSE DCF</div>
+        <h1 class="lab-title">다모다란 DCF · WACC 밸류에이션 연구실</h1>
+        <p class="lab-sub">
+          Aswath Damodaran 교수의 2단계 FCFF(기업잉여현금흐름) 할인 모델과 국가위험프리미엄(CRP) 기반 WACC,
+          5×5 민감도 히트맵, 시장 반영 기대성장률(Reverse DCF)을 브라우저에서 즉시 분석합니다.
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="export-md-btn">Markdown 리포트 저장</button>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>참고:</strong> 다모다란(NYU Stern) 공개 밸류에이션 프레임워크를 기반으로 한 교육·리서치용 모델입니다. 입력 가정(성장률·영업이익률·할인율)에 따라 적정주가가 크게 달라지며, 투자 권유가 아닙니다.
+    </div>
+
+    <section class="layout-sidebar">
+      <aside class="card stack">
+        <div>
+          <h2 class="card-title">업종 · 기업 프리셋</h2>
+          <p class="card-sub">대표 유형을 불러온 뒤 수치를 자유롭게 수정하세요.</p>
+          <div class="preset-row" id="dcf-presets">
+            <button type="button" class="pill-btn is-active" data-preset="bigtech">미국 빅테크 (성장)</button>
+            <button type="button" class="pill-btn" data-preset="kr_semi">국내 반도체 (사이클)</button>
+            <button type="button" class="pill-btn" data-preset="value">성숙 가치주</button>
+            <button type="button" class="pill-btn" data-preset="saas">고성장 AI/SaaS</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="card-title" style="font-size:14px; margin-bottom:10px;">1. 기본 재무 입력 (단위: 억원 또는 $M)</h3>
+          <div class="grid-2">
+            <div class="field"><label for="d-rev">현재 연매출</label><input class="input mono" id="d-rev" type="number" value="10000"></div>
+            <div class="field"><label for="d-price">현재 주가</label><input class="input mono" id="d-price" type="number" value="150"></div>
+            <div class="field"><label for="d-shares">발행주식수</label><input class="input mono" id="d-shares" type="number" value="200"></div>
+            <div class="field"><label for="d-cash">보유 현금성자산</label><input class="input mono" id="d-cash" type="number" value="2500"></div>
+            <div class="field"><label for="d-debt">총 차입금(부채)</label><input class="input mono" id="d-debt" type="number" value="1200"></div>
+            <div class="field"><label for="d-tax">유효 법인세율 (%)</label><input class="input mono" id="d-tax" type="number" value="21"></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="card-title" style="font-size:14px; margin-bottom:10px;">2. 성장 · 수익성 · 재투자 가정</h3>
+          <div class="field">
+            <div class="field-row"><label for="d-g5">향후 5년 연평균 매출성장률</label><span class="field-val mono" id="v-g5">15.0%</span></div>
+            <input type="range" id="d-g5" min="-5" max="45" step="0.5" value="15">
+          </div>
+          <div class="field">
+            <div class="field-row"><label for="d-opm">목표 영업이익률 (EBIT Margin)</label><span class="field-val mono" id="v-opm">28.0%</span></div>
+            <input type="range" id="d-opm" min="3" max="55" step="0.5" value="28">
+          </div>
+          <div class="field">
+            <div class="field-row"><label for="d-stc">매출 / 투하자본 비율 (Sales-to-Capital)</label><span class="field-val mono" id="v-stc">2.2x</span></div>
+            <input type="range" id="d-stc" min="0.6" max="5.0" step="0.1" value="2.2">
+          </div>
+          <div class="field">
+            <div class="field-row"><label for="d-tg">영구 성장률 (Terminal g)</label><span class="field-val mono" id="v-tg">3.0%</span></div>
+            <input type="range" id="d-tg" min="0.5" max="5.0" step="0.25" value="3.0">
+          </div>
+        </div>
+
+        <div>
+          <h3 class="card-title" style="font-size:14px; margin-bottom:10px;">3. 다모다란 WACC (CAPM + CRP)</h3>
+          <div class="grid-2">
+            <div class="field"><label for="d-rf">무위험이자율 Rf (%)</label><input class="input mono" id="d-rf" type="number" step="0.1" value="4.2"></div>
+            <div class="field"><label for="d-erp">주식위험프리미엄 ERP (%)</label><input class="input mono" id="d-erp" type="number" step="0.1" value="4.6"></div>
+            <div class="field"><label for="d-crp">국가위험프리미엄 CRP (%)</label><input class="input mono" id="d-crp" type="number" step="0.1" value="0.0"></div>
+            <div class="field"><label for="d-beta">베타 (Beta)</label><input class="input mono" id="d-beta" type="number" step="0.05" value="1.15"></div>
+            <div class="field"><label for="d-kd">세전 부채비용 Kd (%)</label><input class="input mono" id="d-kd" type="number" step="0.1" value="5.2"></div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <div class="grid-4" id="dcf-kpis"></div>
+
+        <!-- Value Bridge & Reverse DCF -->
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">기업가치 → 주주가치 브릿지 (Value Bridge)</h2>
+            <p class="card-sub">영업가치(PV of FCFF + 영구가치)에서 부채를 빼고 현금을 더해 주주가치를 산출합니다.</p>
+            <div id="value-bridge"></div>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Reverse DCF · 시장 반영 기대치 역산</h2>
+            <p class="card-sub">현재 주가가 정당화되려면 향후 5년간 매출이 매년 얼마나 성장해야 하는지 역산합니다.</p>
+            <div id="reverse-dcf-box"></div>
+          </div>
+        </div>
+
+        <!-- 5x5 Sensitivity Heatmap -->
+        <div class="card">
+          <h2 class="card-title">WACC × 영구성장률(g) 적정주가 민감도 매트릭스</h2>
+          <p class="card-sub">초록색은 현재 주가 대비 저평가(상승 여력), 빨간색은 고평가 구간을 뜻합니다.</p>
+          <div class="table-wrap" id="sensitivity-wrap"></div>
+        </div>
+
+        <!-- 5-Year FCFF Projection Table -->
+        <div class="card">
+          <h2 class="card-title">5년 추정 현금흐름 (FCFF) 및 현재가치 표</h2>
+          <p class="card-sub">다모다란 방식: 재투자액 = 매출 증가분 ÷ (Sales-to-Capital), FCFF = 세후영업이익(NOPAT) − 재투자액</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>연도</th>
+                  <th>추정 매출</th>
+                  <th>세후영업이익 (NOPAT)</th>
+                  <th>재투자액</th>
+                  <th>FCFF</th>
+                  <th>할인 현재가치 (PV)</th>
+                </tr>
+              </thead>
+              <tbody id="fcff-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>복식부기 플레인텍스트 원장 | 주식 실험실</title>
+  <meta name="description" content="Beancount · Ledger · GnuCash 방식의 100% 브라우저 로컬 복식부기 자산관리·가계부·순자산 대시보드">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="../modern.css">
+  <style>
+    .beancount-pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      max-height: 240px;
+      overflow: auto;
+      white-space: pre;
+    }
+    .del-btn {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--bad);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-topbar" id="app-topbar"></header>
+
+  <main class="lab-wrap">
+    <div class="lab-hero">
+      <div>
+        <div class="lab-kicker">PLAIN-TEXT DOUBLE-ENTRY ACCOUNTING · BEANCOUNT / LEDGER</div>
+        <h1 class="lab-title">복식부기 플레인텍스트 원장</h1>
+        <p class="lab-sub">
+          GnuCash·Firefly III·Beancount/Ledger의 복식부기 원리를 브라우저에 구현했습니다.
+          모든 거래는 내 브라우저(<code>localStorage</code>)에만 저장되며, Git으로 관리할 수 있는 <code>.beancount</code> 텍스트 원장으로 바로 내보낼 수 있습니다.
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="load-demo-btn">예시 원장 불러오기</button>
+        <button type="button" class="btn btn-primary btn-sm" id="export-bean-btn">.beancount 내보내기</button>
+      </div>
+    </div>
+
+    <section class="layout-sidebar">
+      <aside class="card stack">
+        <div>
+          <h2 class="card-title">새 분개 (거래) 기록</h2>
+          <p class="card-sub">출금 계정(대변)에서 입금 계정(차변)으로 금액이 이동합니다.</p>
+        </div>
+
+        <form id="tx-form" class="stack" style="gap:12px;">
+          <div class="field"><label for="tx-date">날짜</label><input class="input mono" id="tx-date" type="date" required></div>
+          <div class="field"><label for="tx-desc">적요 (설명)</label><input class="input" id="tx-desc" type="text" placeholder="예: 월급 입금, QQQ 적립 매수, 식비" required></div>
+          <div class="field">
+            <label for="tx-from">출금 계정 (From / 대변)</label>
+            <select class="select mono" id="tx-from">
+              <option value="Income:Salary">Income:Salary (근로소득)</option>
+              <option value="Income:Dividend">Income:Dividend (배당·이자)</option>
+              <option value="Assets:Checking" selected>Assets:Checking (입출금 통장)</option>
+              <option value="Assets:Brokerage">Assets:Brokerage (증권 예수금)</option>
+              <option value="Liabilities:Card">Liabilities:Card (신용카드)</option>
+              <option value="Liabilities:Loan">Liabilities:Loan (대출)</option>
+              <option value="Equity:Opening">Equity:Opening (기초 잔액)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tx-to">입금 계정 (To / 차변)</label>
+            <select class="select mono" id="tx-to">
+              <option value="Assets:Checking">Assets:Checking (입출금 통장)</option>
+              <option value="Assets:Brokerage">Assets:Brokerage (증권 예수금)</option>
+              <option value="Assets:Stock:ETF" selected>Assets:Stock:ETF (주식·ETF)</option>
+              <option value="Assets:ISA">Assets:ISA (절세 계좌)</option>
+              <option value="Expenses:Living">Expenses:Living (생활·식비)</option>
+              <option value="Expenses:Housing">Expenses:Housing (주거·공과금)</option>
+              <option value="Liabilities:Card">Liabilities:Card (카드 대금 상환)</option>
+              <option value="Liabilities:Loan">Liabilities:Loan (대출 상환)</option>
+            </select>
+          </div>
+          <div class="field"><label for="tx-amt">금액 (원)</label><input class="input mono" id="tx-amt" type="number" min="1" step="1000" value="500000" required></div>
+          <button type="submit" class="btn btn-primary">원장에 분개 추가</button>
+        </form>
+      </aside>
+
+      <div class="stack">
+        <div class="grid-4" id="ledger-kpis"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">계정별 잔액 (재무상태표 · 손익계산서)</h2>
+            <p class="card-sub">자산 = 부채 + 순자산(자본 + 당기순이익) 항등식이 자동 유지됩니다.</p>
+            <div class="table-wrap">
+              <table class="data-table" style="min-width:0;">
+                <thead><tr><th>계정 (Account)</th><th>잔액</th></tr></thead>
+                <tbody id="balance-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Beancount 플레인텍스트 원장 미리보기</h2>
+            <p class="card-sub">Git 버전 관리나 Beancount/Fava에서 바로 열 수 있는 표준 포맷입니다.</p>
+            <pre class="beancount-pre" id="beancount-preview"></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+            <div>
+              <h2 class="card-title">거래 분개장 (Journal)</h2>
+              <p class="card-sub" style="margin:0;">최근 기록 순으로 표시됩니다.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="clear-all-btn">전체 비우기</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>날짜</th><th>적요</th><th>출금 (From)</th><th>입금 (To)</th><th>금액</th><th></th></tr></thead>
+              <tbody id="journal-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -10,7 +10,10 @@
   } catch (e) {}
 
   const REDESIGNED_APPS = [
+    { id: 'damodaran', name: '다모다란 DCF · WACC', href: '../damodaran/', tag: '밸류에이션' },
     { id: 'leverage', name: '레버리지 ETF 실험', href: '../leverage/', tag: '실제 지수 백테스트' },
+    { id: 'bond-curve', name: '채권·금리 커브 랩', href: '../bond-curve/', tag: 'QuantLib' },
+    { id: 'ledger', name: '복식부기 원장', href: '../ledger/', tag: 'Beancount' },
     { id: 'tax', name: '절세 계좌 찾기', href: '../tax/', tag: '2027 세법 조문' },
     { id: 'dca', name: '적립식 투자 비교', href: '../dca/', tag: '시뮬레이션' },
     { id: 'calculators', name: '주식 계산기 5종', href: '../calculators/', tag: '직접 입력' },
