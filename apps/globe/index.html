@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>글로벌 금융 3D 지구본 | 주식 실험실</title>
-  <meta name="description" content="전 세계 14대 금융 허브의 실시간 개장 상태, 태양 주야간 경계선, 자본 흐름 아크, 실시간 환율(ECB)과 국가별 GDP·CPI 거시 지표를 3D 지구본으로 탐색합니다.">
+  <title>글로벌 금융 3D 지구본 — 국가별 수익률 히트맵 | 주식 실험실</title>
+  <meta name="description" content="실제 176개국 지형 3D 지구본에서 16개국 대표 지수의 일간·주간·월간·연간 수익률 히트맵, 실시간 지수 배지, BIS 중앙은행 기준금리, ECB 환율, World Bank 거시 지표를 탐색합니다.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.frankfurter.app https://api.worldbank.org https://api.bybit.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="stylesheet" href="../modern.css">
@@ -14,19 +14,27 @@
   <header class="app-topbar" id="app-topbar"></header>
 
   <main class="globe-shell">
-    <!-- Left Rail: 14 Financial Hubs Directory -->
+    <!-- Left Rail: Country Return Leaderboard -->
     <aside class="globe-rail">
       <div class="rail-head">
         <div>
-          <span class="rail-kicker mono">14 GLOBAL HUBS</span>
+          <span class="rail-kicker mono" id="data-asof">YAHOO · BIS · NATURAL EARTH</span>
           <h1 class="rail-title">글로벌 금융 3D 지구본</h1>
         </div>
-        <span class="live-pill mono" id="globe-live-badge">LIVE</span>
+        <span class="live-pill mono" id="globe-live-badge">16 MARKETS</span>
+      </div>
+
+      <!-- Timeframe Switcher (1D / 1W / 1M / 1Y) -->
+      <div class="tf-bar" id="tf-bar" role="tablist" aria-label="수익률 기간 선택">
+        <button type="button" class="tf-btn is-active" data-tf="r1d">일간 1D</button>
+        <button type="button" class="tf-btn" data-tf="r1w">주간 1W</button>
+        <button type="button" class="tf-btn" data-tf="r1m">월간 1M</button>
+        <button type="button" class="tf-btn" data-tf="r1y">연간 1Y</button>
       </div>
 
       <div class="rail-filters" id="region-filters">
-        <button type="button" class="rf-btn is-active" data-region="all">전체 14</button>
-        <button type="button" class="rf-btn" data-region="open">개장 중</button>
+        <button type="button" class="rf-btn is-active" data-region="all">전체 16</button>
+        <button type="button" class="rf-btn" data-region="top">상승순</button>
         <button type="button" class="rf-btn" data-region="asia">아시아</button>
         <button type="button" class="rf-btn" data-region="europe">유럽</button>
         <button type="button" class="rf-btn" data-region="americas">미주</button>
@@ -35,30 +43,31 @@
       <div class="hub-list" id="hub-list"></div>
     </aside>
 
-    <!-- Center 3D Interactive Canvas Stage -->
+    <!-- Center 3D Earth Heatmap Stage -->
     <section class="globe-stage">
-      <canvas id="globe-canvas" aria-label="인터랙티브 3D 글로벌 금융 지구본"></canvas>
+      <canvas id="globe-canvas" aria-label="실제 지형 3D 글로벌 금융 히트맵 지구본"></canvas>
 
       <div class="stage-overlay-top">
         <div class="stage-clock mono" id="stage-clock">UTC --:--:-- · KST --:--:--</div>
         <div class="stage-toggles">
+          <button type="button" class="st-btn is-on" id="toggle-labels">지수 라벨</button>
           <button type="button" class="st-btn is-on" id="toggle-spin">자동 회전</button>
           <button type="button" class="st-btn is-on" id="toggle-arcs">자본 아크</button>
-          <button type="button" class="st-btn is-on" id="toggle-daynight">주야간 음영</button>
+          <button type="button" class="st-btn is-on" id="toggle-daynight">주야간</button>
         </div>
       </div>
 
       <div class="stage-overlay-bottom">
-        <span class="stage-hint">드래그로 회전 · 휠로 확대/축소 · 빛나는 금융 허브를 클릭해 상세 정보 확인</span>
-        <div class="stage-legend">
-          <span><i class="dot-open"></i>개장 중</span>
-          <span><i class="dot-night"></i>야간/휴장</span>
-          <span><i class="dot-closed"></i>마감</span>
+        <span class="stage-hint">드래그 회전 · 휠 확대 · 국가/라벨 클릭 시 상세 지수 &amp; 금리 확인</span>
+        <div class="heatmap-legend" id="heatmap-legend">
+          <span class="mono" id="leg-min">-5%</span>
+          <i class="hm-bar"></i>
+          <span class="mono" id="leg-max">+5%</span>
         </div>
       </div>
     </section>
 
-    <!-- Right Rail: Selected Financial Hub Intelligence -->
+    <!-- Right Rail: Selected Country Index, 1D/1W/1M/1Y & BIS Rate -->
     <aside class="globe-detail">
       <div class="detail-card" id="hub-detail-card"></div>
 
@@ -79,7 +88,7 @@
         <div class="detail-links">
           <a class="btn btn-primary btn-sm" href="../terminal/">OPEN TERMINAL 열기 →</a>
           <a class="btn btn-secondary btn-sm" href="../live-market-desk/">글로벌 라이브 데스크 →</a>
-          <a class="btn btn-secondary btn-sm" href="../research-radar/">퀀트 논문·리포트 레이더 →</a>
+          <a class="btn btn-secondary btn-sm" href="../leverage/">실제 지수 레버리지 백테스트 →</a>
         </div>
       </div>
     </aside>
