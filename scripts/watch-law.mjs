@@ -44,7 +44,7 @@ const day = (s) => `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}`;
 
 async function main() {
   const seen = existsSync(SEEN) ? JSON.parse(readFileSync(SEEN, 'utf8')) : { laws: {}, saving: null };
-  const next = { laws: {}, saving: seen.saving };
+  const next = { laws: Object.fromEntries(Object.keys(LAWS).map((k) => [k, null])), saving: seen.saving };
   const wrong = []; // 계산이 틀릴 수 있음
   const news = []; // 확인해 볼 것
   const watch = [...SCHEMES, ...EXTRA_WATCH];
