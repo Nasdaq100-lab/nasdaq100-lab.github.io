@@ -1,0 +1,16 @@
+[package]
+name = "quant-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-dependency Rust/WebAssembly quantitative finance core engine for Nasdaq100-lab"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

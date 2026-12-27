@@ -13,6 +13,7 @@
 
   const REDESIGNED_APPS = [
     { id: 'globe', name: '글로벌 금융 3D 지구본', href: '../globe/', tag: '3D 실시간' },
+    { id: 'portfolio-opt', name: '효율적 투자선 · 리스크 패리티', href: '../portfolio-opt/', tag: 'Rust WASM' },
     { id: 'research-radar', name: '퀀트 논문·리서치 레이더', href: '../research-radar/', tag: '실시간 논문' },
     { id: 'terminal', name: 'OPEN TERMINAL', href: '../terminal/', tag: '실시간 터미널' },
     { id: 'live-market-desk', name: '글로벌 라이브 데스크', href: '../live-market-desk/', tag: '개장·시세' },

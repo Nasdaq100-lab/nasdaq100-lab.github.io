@@ -3,7 +3,11 @@
 
   // Relative paths for direct GitHub Pages deployment
   const APP_BASE = '';
-  const LOCAL_APPS = new Set(['globe', 'research-radar', 'terminal', 'live-market-desk', 'sql-screener', 'leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
+  const LOCAL_APPS = new Set(['globe', 'research-radar', 'terminal', 'live-market-desk', 'sql-screener', 'portfolio-opt', 'leverage', 'dca', 'calculators', 'tax', 'option-calc', 'damodaran', 'bond-curve', 'ledger', 'kr-policy', 'fiscal-model', 'ecos-rg', 'empire']);
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
 
   const TOOLS = [
     // 계산기 (3)
@@ -225,6 +229,17 @@
       icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
     },
     {
+      id: 'portfolio-opt',
+      name: '효율적 투자선 · 리스크 패리티 (Rust WASM)',
+      desc: '순수 Rust WebAssembly 엔진으로 30,000개 포트폴리오 효율적 투자선, 최대 샤프, 최소 변동성, 리스크 패리티(ERC), 10년 GBM CVaR을 밀리초 단위로 계산합니다.',
+      category: 'analysis',
+      categoryLabel: '연습과 분석',
+      kind: '시뮬레이션',
+      href: 'apps/portfolio-opt/',
+      keywords: ['Rust', 'WASM', 'WebAssembly', '효율적 투자선', '리스크 패리티', 'ERC', '샤프', '포트폴리오', '최적화', '몬테카를로', 'CVaR'],
+      icon: '<path d="M3 3v18h18"/><circle cx="9" cy="14" r="2"/><circle cx="13" cy="9" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 17c3-6 7-10 13-11"/>'
+    },
+    {
       id: 'globe',
       name: '글로벌 금융 3D 지구본',
       desc: '전 세계 14대 금융 허브의 실시간 개장 상태, 태양 주야간 경계선, 자본 흐름 아크, 환율·GDP·CPI를 3D 지구본으로 탐색합니다.',
@@ -339,26 +354,26 @@
         const badgeClass = tool.csv ? 'tool-badge csv' : 'tool-badge';
         const redesignedBadge = isLocal ? '<span class="tool-badge" style="background:var(--accent-soft);color:var(--accent);border-color:transparent;">리디자인</span>' : '';
         return `
-          <a class="tool-card" href="${url}"${targetAttr}>
+          <a class="tool-card" href="${escapeHtml(url)}"${targetAttr}>
             <div>
               <div class="tool-card-top">
-                <span class="tool-icon cat-${tool.category}" aria-hidden="true">
+                <span class="tool-icon cat-${escapeHtml(tool.category)}" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     ${tool.icon}
                   </svg>
                 </span>
                 <div class="tool-badges">
                   ${redesignedBadge}
-                  <span class="${badgeClass}">${tool.kind}</span>
+                  <span class="${badgeClass}">${escapeHtml(tool.kind)}</span>
                 </div>
               </div>
               <div class="tool-body" style="margin-top: 16px;">
-                <h3>${tool.name}</h3>
-                <p>${tool.desc}</p>
+                <h3>${escapeHtml(tool.name)}</h3>
+                <p>${escapeHtml(tool.desc)}</p>
               </div>
             </div>
             <div class="tool-footer">
-              <span class="tool-cat-label">${tool.categoryLabel}</span>
+              <span class="tool-cat-label">${escapeHtml(tool.categoryLabel)}</span>
               <span class="tool-open">
                 바로 열기
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
