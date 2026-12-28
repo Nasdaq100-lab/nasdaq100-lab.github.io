@@ -1,12 +1,12 @@
 {
-  "updatedDate": "2026-12-27",
-  "updatedAt": "2026-12-27T03:17:31.656Z",
+  "updatedDate": "2026-12-28",
+  "updatedAt": "2026-12-28T02:16:13.867Z",
   "fx": {
     "usdKrw": 1334.75,
     "date": "2026-12-24"
   },
   "sentiment": {
-    "value": 16,
+    "value": 13,
     "label": "Extreme Fear"
   },
   "latestPapers": [
